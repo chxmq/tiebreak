@@ -1,0 +1,5 @@
+# The Linux runner's Dockerfile (docker/Dockerfile.linux-runner) copies only the requirements files.
+# Send nothing else to the Docker daemon: build/ (about 3 GB), archive/ and .venv*/ would otherwise be uploaded.
+*
+!requirements.txt
+!requirements.lock

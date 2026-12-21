@@ -1,0 +1,33 @@
+# Exact versions of the full dependency closure of requirements.txt, as installed in the CPython 3.12.13
+# interpreter that produced the original results (macOS, arm64). Recorded 2026-11-24.
+#
+# How it was made: `python3 -m pip show` on each package in requirements.txt, following "Requires" recursively,
+# with versions taken from `python3 -m pip freeze`. The same list is in pins.json ("packages").
+# Platform-conditional dependencies that are not installed on CPython 3.12 under macOS/Linux (for example
+# colorama on Windows) are not listed.
+#
+# Hashes are not included: the machine was offline when this file was written. A maintainer with network access
+# should replace this file with a hashed version, keeping these exact versions:
+#
+#   python3.12 -m pip install pip-tools
+#   cp requirements.lock requirements.lock.in
+#   pip-compile --generate-hashes --strip-extras --output-file=requirements.lock requirements.lock.in
+#   rm requirements.lock.in
+#
+# Run pip-compile under CPython 3.12 so that environment markers resolve as they did here. Then install with
+#   python3 -m pip install --require-hashes -r requirements.lock
+attrs==26.1.0
+boto3==1.43.62
+botocore==1.43.62
+hypothesis==6.122.3
+iniconfig==2.3.0
+jmespath==1.1.0
+packaging==26.2
+pluggy==1.6.0
+pygments==2.20.0
+pytest==9.1.1
+python-dateutil==2.9.0.post0
+s3transfer==0.19.2
+six==1.17.0
+sortedcontainers==2.4.0
+urllib3==2.7.0

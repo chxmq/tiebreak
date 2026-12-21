@@ -1,0 +1,25 @@
+# Third-party sources, binaries, virtualenvs and store scratch data (rebuild with scripts/build_prefix_stores.sh
+# and scripts/fetch_suites.sh; identities are in pins.json)
+build/
+
+# The archived first research direction (large; not part of this artifact)
+archive/
+
+# Python caches and local virtualenvs (.venv, .venv-checkov, ...)
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv*/
+
+# Console logs of batch runs: they contain local absolute paths
+results/logs/
+
+# Local agent rules, not part of the artifact
+CLAUDE.md
+.claude/
+
+# Figures drawn by analysis/make_figures.py
+figures/
+
+# OS
+.DS_Store

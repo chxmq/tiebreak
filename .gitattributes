@@ -1,0 +1,18 @@
+# Left out of `git archive`, and so out of a release tarball or Zenodo snapshot, even if one is committed by mistake.
+# The same items are in .gitignore.
+
+# Third-party builds, the archived first direction, local virtualenvs
+/build export-ignore
+/archive export-ignore
+/.venv* export-ignore
+
+# Console logs with local absolute paths
+/results/logs export-ignore
+
+# Local agent rules
+/CLAUDE.md export-ignore
+/.claude export-ignore
+
+# Binary files: no line-ending conversion, no text diffs
+*.gz binary
+*.pdf binary
