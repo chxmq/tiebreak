@@ -102,7 +102,6 @@ SPEC: dict[str, tuple] = {
     "practitioner_race_cloudserver": ("practitioner_race/versity-race-test-*.json", _practitioner("x86")),
     "suite_differential": ("existing_suites/differential-summary.json", _arm_suite_inputs),
     "aws_oracle": ("aws_oracle/aws-oracle-*.json", None),
-    "aws_object_lock_races": ("aws_object_lock_races/aws-object-lock-races-*.json", None),
     "window_seaweedfs_fix_arm": ("timing_window/window-seaweedfs-fix-latest-cond_delete-*.json", _platform("arm")),
     "window_seaweedfs_454_arm": ("timing_window/window-seaweedfs-4.54-cond_delete-*.json", _platform("arm")),
     "rep_n1_454_arm": ("replication/cond_delete-seaweedfs-4.54-linux-*.json", _replication("arm")),

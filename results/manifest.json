@@ -266,9 +266,5 @@
  "matrix_ceph": {
   "file": "results/concurrency/matrix-ceph-1797867324.json",
   "sha256": "c97674528c18ef3456492e854e2907d518768b9142584f53fbeee2261a8ab5cd"
- },
- "aws_object_lock_races": {
-  "file": "results/aws_object_lock_races/aws-object-lock-races-1797885496.json",
-  "sha256": "5876a245c02e17276a1acd8c78852c15401a5a3dcb6b80422ec387185b78aa06"
  }
 }
