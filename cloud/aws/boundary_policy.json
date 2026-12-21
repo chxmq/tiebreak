@@ -1,0 +1,58 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "OnlyValidationBuckets",
+      "Effect": "Allow",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::ism-validation-*",
+        "arn:aws:s3:::ism-validation-*/*"
+      ]
+    },
+    {
+      "Sid": "DenyComplianceMode",
+      "Effect": "Deny",
+      "Action": [
+        "s3:PutObject",
+        "s3:PutObjectRetention"
+      ],
+      "Resource": "arn:aws:s3:::ism-validation-*/*",
+      "Condition": {
+        "StringEquals": {
+          "s3:object-lock-mode": "COMPLIANCE"
+        }
+      }
+    },
+    {
+      "Sid": "DenyRetentionOverTwoDays",
+      "Effect": "Deny",
+      "Action": [
+        "s3:PutObject",
+        "s3:PutObjectRetention"
+      ],
+      "Resource": "arn:aws:s3:::ism-validation-*/*",
+      "Condition": {
+        "NumericGreaterThan": {
+          "s3:object-lock-remaining-retention-days": "2"
+        }
+      }
+    },
+    {
+      "Sid": "DenyPublicAccessChanges",
+      "Effect": "Deny",
+      "Action": [
+        "s3:PutBucketPolicy",
+        "s3:PutBucketAcl",
+        "s3:PutObjectAcl",
+        "s3:PutObjectVersionAcl",
+        "s3:PutBucketPublicAccessBlock",
+        "s3:PutBucketOwnershipControls"
+      ],
+      "Resource": [
+        "arn:aws:s3:::ism-validation-*",
+        "arn:aws:s3:::ism-validation-*/*"
+      ]
+    }
+  ]
+}

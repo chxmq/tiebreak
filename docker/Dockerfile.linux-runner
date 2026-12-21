@@ -1,0 +1,8 @@
+# Linux runner for the replication experiments: same Python code, Linux builds of the stores (mounted at run time).
+FROM python:3.12.13-slim
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+WORKDIR /work
+ENV TIEBREAK_BIN_DIR=/work/build/linux-arm64 \
+    TIEBREAK_RUN_DIR=/tmp/tiebreak-run \
+    PATH=/work/build/linux-arm64/bin-seaweedfs-4.53:/work/build/linux-arm64/bin-versity:$PATH
