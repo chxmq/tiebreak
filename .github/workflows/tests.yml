@@ -1,0 +1,34 @@
+# Everything that needs no store: lint, the test suite (checker, toy servers, provenance of the result files, the
+# analysis scripts against their saved output), the smoke run and the offline demo.
+name: tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  offline:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install the pinned packages
+        run: python -m pip install -r requirements.lock -r analysis/requirements.txt pyflakes==4.1.0
+      # Two measured files keep one cosmetic finding each, because the result files record their hashes
+      # (tests/test_provenance.py): an unused name in tiebreak/core/objectlock.py and a registering import in
+      # tiebreak/experiments/delete_vs_put.py.
+      - name: Lint
+        run: git ls-files '*.py' | grep -v -x -e 'tiebreak/core/objectlock.py' -e 'tiebreak/experiments/delete_vs_put.py' | xargs python -m pyflakes
+      - name: Tests
+        run: python -m pytest -q
+      - name: Smoke run
+        run: python -m tiebreak smoke
+      - name: Offline demo, checking its own claims
+        run: python -m tiebreak demo --offline --check

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use Tiebreak, please cite it using the metadata below."
+title: "Tiebreak: black-box testing of conditional requests and Object Lock in S3-compatible object stores"
+type: software
+authors:
+  - given-names: Yash
+    family-names: Saraogi
+    affiliation: "Department of Computer Science and Engineering, RV College of Engineering, Bengaluru, India"
+  - given-names: Tulya
+    family-names: Reddy
+    affiliation: "Department of Computer Science and Engineering, RV College of Engineering, Bengaluru, India"
+  - given-names: Vineeth
+    family-names: Rao
+    affiliation: "Department of Computer Science and Engineering, RV College of Engineering, Bengaluru, India"
+  - given-names: Prapulla
+    family-names: "S. B."
+    affiliation: "Department of Computer Science and Engineering, RV College of Engineering, Bengaluru, India"
+
+version: "1.0.0"
+date-released: "2026-12-22"
+
+repository-code: "https://github.com/chxmq/tiebreak"
+license: MIT
+# The DOI is added here once a release has been archived (for example on Zenodo).
+# doi: "10.5281/zenodo.NNNNNNN"
