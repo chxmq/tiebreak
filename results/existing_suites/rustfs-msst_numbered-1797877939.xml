@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="35" time="135.220" timestamp="2026-12-21T18:32:19.702697+00:00" hostname="ib-sweep-docker"><testcase classname="tests.basic.12" name="test_12" time="0.270" /><testcase classname="tests.basic.13" name="test_13" time="0.643" /><testcase classname="tests.basic.19" name="test_19" time="1.071" /><testcase classname="tests.basic.6" name="test_6" time="0.144" /><testcase classname="tests.performance.601" name="test_601" time="6.496" /><testcase classname="tests.production.3001" name="test_thundering_herd_consistency" time="0.392" /><testcase classname="tests.production.3001" name="test_thundering_herd_versioned" time="0.662" /><testcase classname="tests.production.3002" name="test_multipart_orphan_detection" time="1.294" /><testcase classname="tests.production.3002" name="test_large_part_orphan_storage_calculation" time="0.940" /><testcase classname="tests.production.3004" name="test_list_consistency_under_churn" time="35.729" /><testcase classname="tests.production.3004" name="test_list_pagination_consistency" time="10.237" /><testcase classname="tests.production.3009" name="test_concurrent_metadata_updates" time="1.544" /><testcase classname="tests.production.3009" name="test_concurrent_tagging_updates" time="0.377" /><testcase classname="tests.production.3009" name="test_metadata_versioning_interaction" time="0.306" /><testcase classname="tests.production.3011" name="test_multipart_resume_after_failure" time="0.382" /><testcase classname="tests.production.3011" name="test_exponential_backoff_under_failures" time="0.884" /><testcase classname="tests.production.3011" name="test_zombie_upload_detection" time="2.303" /><testcase classname="tests.production.3011" name="test_idempotent_part_upload" time="0.308" /><testcase classname="tests.production.3014" name="test_distributed_lock_with_etag" time="1.069"><failure message="AssertionError: Lock generations must be unique&#10;assert 13 == 1&#10; +  where 13 = len([1, 1, 1, 1, 1, 1, ...])&#10; +  and   1 = len({1})&#10; +    where {1} = set([1, 1, 1, 1, 1, 1, ...])">s3_client = &lt;tests.common.s3_client.S3Client object at 0xe8c0f88d33e0&gt;
+config = {'s3_endpoint': 'http://127.0.0.1:9100', 's3_access_key': 'ismtest', 's3_secret_key': 'ismtest-secret-1234', 's3_region': 'us-east-1', ...}
+
+    def test_distributed_lock_with_etag(s3_client, config):
+        """
+        Implement distributed lock using ETag-based compare-and-swap.
+    
+        Multiple clients compete for lock. Only one acquires at a time.
+        """
+        bucket_name = f"{config['s3_bucket_prefix']}-lock-{random_string()}"
+        lock_key = "locks/distributed-lock.json"
+        num_clients = 50
+    
+        try:
+            s3_client.create_bucket(bucket_name)
+    
+            print(f"\nTesting distributed lock with {num_clients} clients...")
+    
+            # Initialize lock object
+            initial_lock = {"holder": "none", "timestamp": time.time(), "generation": 0}
+            s3_client.put_object(bucket_name, lock_key, json.dumps(initial_lock).encode())
+    
+            lock_acquisitions = []
+    
+            def try_acquire_lock(client_id):
+                """Try to acquire distributed lock"""
+                max_attempts = 10
+                acquired = False
+    
+                for attempt in range(max_attempts):
+                    try:
+                        # Read current lock state
+                        response = s3_client.get_object(bucket_name, lock_key)
+                        current_etag = response["ETag"].strip('"')
+                        current_lock = json.loads(response["Body"].read())
+    
+                        # Check if lock is available or expired
+                        lock_age = time.time() - current_lock.get("timestamp", 0)
+    
+                        if current_lock.get("holder") == "none" or lock_age &gt; 30:
+                            # Try to acquire lock with conditional write
+                            new_lock = {
+                                "holder": f"client-{client_id}",
+                                "timestamp": time.time(),
+                                "generation": current_lock.get("generation", 0) + 1,
+                            }
+    
+                            try:
+                                # Use CopyObject with If-Match to implement CAS
+                                source = {"Bucket": bucket_name, "Key": lock_key}
+                                response = s3_client.client.copy_object(
+                                    Bucket=bucket_name,
+                                    Key=lock_key,
+                                    CopySource=source,
+                                    Metadata={
+                                        "holder": f"client-{client_id}",
+                                        "generation": str(new_lock["generation"]),
+                                    },
+                                    MetadataDirective="REPLACE",
+                                    CopySourceIfMatch=current_etag,
+                                )
+    
+                                # Also update content
+                                s3_client.put_object(
+                                    bucket_name, lock_key, json.dumps(new_lock).encode()
+                                )
+    
+                                acquired = True
+                                return {
+                                    "client_id": client_id,
+                                    "acquired": True,
+                                    "attempts": attempt + 1,
+                                    "generation": new_lock["generation"],
+                                }
+    
+                            except Exception as e:
+                                # Conditional write failed - someone else got the lock
+                                if "PreconditionFailed" in str(e) or "412" in str(e):
+                                    # Expected - retry
+                                    time.sleep(0.05)
+                                    continue
+                                else:
+                                    # Unexpected error
+                                    return {
+                                        "client_id": client_id,
+                                        "acquired": False,
+                                        "error": str(e),
+                                    }
+                        else:
+                            # Lock held by someone else, wait and retry
+                            time.sleep(0.05)
+    
+                    except Exception as e:
+                        time.sleep(0.05)
+    
+                return {
+                    "client_id": client_id,
+                    "acquired": False,
+                    "attempts": max_attempts,
+                }
+    
+            # All clients try to acquire lock
+            results = []
+            with ThreadPoolExecutor(max_workers=num_clients) as executor:
+                futures = [executor.submit(try_acquire_lock, i) for i in range(num_clients)]
+    
+                for future in as_completed(futures):
+                    result = future.result()
+                    results.append(result)
+                    if result.get("acquired"):
+                        lock_acquisitions.append(result)
+    
+            acquired_count = len(lock_acquisitions)
+            print(f"  Locks acquired: {acquired_count}/{num_clients}")
+    
+            # Verify at least some clients acquired the lock
+            assert acquired_count &gt; 0, "At least one client should acquire lock"
+    
+            # Verify no generation conflicts (each acquisition increments generation)
+            if acquired_count &gt; 1:
+                generations = [acq["generation"] for acq in lock_acquisitions]
+&gt;               assert len(generations) == len(set(generations)), \
+                    "Lock generations must be unique"
+E                   AssertionError: Lock generations must be unique
+E                   assert 13 == 1
+E                    +  where 13 = len([1, 1, 1, 1, 1, 1, ...])
+E                    +  and   1 = len({1})
+E                    +    where {1} = set([1, 1, 1, 1, 1, 1, ...])
+
+tests/production/3014.py:151: AssertionError</failure></testcase><testcase classname="tests.production.3014" name="test_atomic_counter_with_cas" time="5.749" /><testcase classname="tests.production.3014" name="test_leader_election_pattern" time="0.122" /><testcase classname="tests.production.3014" name="test_conditional_delete_pattern" time="0.053" /><testcase classname="tests.production.3015" name="test_put_then_get_same_client" time="0.049" /><testcase classname="tests.production.3015" name="test_put_then_get_different_clients" time="0.082" /><testcase classname="tests.production.3015" name="test_put_then_list_consistency" time="1.534" /><testcase classname="tests.production.3015" name="test_delete_then_list_consistency" time="0.566" /><testcase classname="tests.production.3015" name="test_consistency_under_concurrent_load" time="2.518" /><testcase classname="tests.production.3017" name="test_directory_rename_at_scale" time="12.890" /><testcase classname="tests.production.3017" name="test_recursive_directory_delete" time="5.719" /><testcase classname="tests.production.3017" name="test_directory_move_consistency" time="19.656" /><testcase classname="tests.production.3017" name="test_directory_listing_performance" time="10.802" /><testcase classname="tests.production.3018" name="test_exponential_backoff_on_errors" time="0.884" /><testcase classname="tests.production.3018" name="test_circuit_breaker_pattern" time="2.042"><failure message="AssertionError: Circuit should be CLOSED, got OPEN&#10;assert 'OPEN' == 'CLOSED'&#10;  &#10;  - CLOSED&#10;  + OPEN">s3_client = &lt;tests.common.s3_client.S3Client object at 0xe8c0f0733b90&gt;
+config = {'s3_endpoint': 'http://127.0.0.1:9100', 's3_access_key': 'ismtest', 's3_secret_key': 'ismtest-secret-1234', 's3_region': 'us-east-1', ...}
+
+    def test_circuit_breaker_pattern(s3_client, config):
+        """
+        Test circuit breaker pattern for fault tolerance.
+    
+        Circuit states: CLOSED (normal) -&gt; OPEN (failing) -&gt; HALF_OPEN (testing) -&gt; CLOSED
+        """
+        bucket_name = f"{config['s3_bucket_prefix']}-circuit-{random_string()}"
+    
+        # Circuit breaker state
+        class CircuitBreaker:
+            def __init__(self, failure_threshold=5, timeout=2.0):
+                self.failure_threshold = failure_threshold
+                self.timeout = timeout
+                self.failure_count = 0
+                self.last_failure_time = None
+                self.state = "CLOSED"  # CLOSED, OPEN, HALF_OPEN
+                self.lock = threading.Lock()
+    
+            def call(self, func, *args, **kwargs):
+                """Execute function through circuit breaker"""
+                with self.lock:
+                    # Check if circuit should transition from OPEN to HALF_OPEN
+                    if self.state == "OPEN":
+                        if time.time() - self.last_failure_time &gt; self.timeout:
+                            self.state = "HALF_OPEN"
+                            print(f"    Circuit: OPEN -&gt; HALF_OPEN")
+                        else:
+                            raise Exception("Circuit breaker is OPEN")
+    
+                # Try to execute function
+                try:
+                    result = func(*args, **kwargs)
+    
+                    # Success - reset or close circuit
+                    with self.lock:
+                        if self.state == "HALF_OPEN":
+                            self.state = "CLOSED"
+                            self.failure_count = 0
+                            print(f"    Circuit: HALF_OPEN -&gt; CLOSED")
+    
+                    return result
+    
+                except Exception as e:
+                    # Failure - increment count and possibly open circuit
+                    with self.lock:
+                        self.failure_count += 1
+                        self.last_failure_time = time.time()
+    
+                        if self.failure_count &gt;= self.failure_threshold:
+                            if self.state != "OPEN":
+                                self.state = "OPEN"
+                                print(f"    Circuit: {self.state} -&gt; OPEN (failures: {self.failure_count})")
+    
+                    raise e
+    
+        try:
+            s3_client.create_bucket(bucket_name)
+    
+            print(f"\nTesting circuit breaker pattern...")
+    
+            breaker = CircuitBreaker(failure_threshold=3, timeout=2.0)
+            request_count = 0
+            success_count = 0
+            blocked_count = 0
+    
+            def make_request(request_id):
+                """Make S3 request through circuit breaker"""
+                key = f"data/object-{request_id}.dat"
+    
+                def s3_operation():
+                    # Simulate failures for first 10 requests
+                    if request_id &lt; 10:
+                        raise Exception("Simulated failure")
+    
+                    s3_client.put_object(bucket_name, key, f"data-{request_id}".encode())
+    
+                return breaker.call(s3_operation)
+    
+            # Make requests and observe circuit breaker
+            for i in range(20):
+                request_count += 1
+    
+                try:
+                    make_request(i)
+                    success_count += 1
+                    print(f"  Request {i}: SUCCESS (circuit: {breaker.state})")
+    
+                except Exception as e:
+                    if "Circuit breaker is OPEN" in str(e):
+                        blocked_count += 1
+                        print(f"  Request {i}: BLOCKED (circuit: {breaker.state})")
+                    else:
+                        print(f"  Request {i}: FAILED (circuit: {breaker.state})")
+    
+                time.sleep(0.1)
+    
+            print(f"\n  Total requests: {request_count}")
+            print(f"  Successful: {success_count}")
+            print(f"  Blocked by circuit: {blocked_count}")
+    
+            # Verify circuit breaker opened
+            assert blocked_count &gt; 0, "Circuit breaker should have blocked some requests"
+    
+            # Verify circuit eventually closed (recovered)
+&gt;           assert breaker.state == "CLOSED", f"Circuit should be CLOSED, got {breaker.state}"
+E           AssertionError: Circuit should be CLOSED, got OPEN
+E           assert 'OPEN' == 'CLOSED'
+E             
+E             - CLOSED
+E             + OPEN
+
+tests/production/3018.py:264: AssertionError</failure></testcase><testcase classname="tests.production.3018" name="test_request_queue_with_backpressure" time="5.394" /><testcase classname="tests.production.3018" name="test_adaptive_rate_limiting" time="1.929" /></testsuite></testsuites>

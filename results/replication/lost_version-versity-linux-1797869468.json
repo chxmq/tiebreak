@@ -1,0 +1,361 @@
+{
+ "store": "versity",
+ "experiment": "lost_version",
+ "platform": {
+  "os": "Linux",
+  "kernel": "5.15.0-139-generic",
+  "machine": "x86_64",
+  "cpus": 48,
+  "python": "3.12.13",
+  "container": "none (bare-metal Lenovo ThinkStation P920, 2x Intel Xeon Gold 5118, 125 GB, Ubuntu 20.04; pinned to CPUs 0-11,24-35; load at start 0.34)",
+  "cpu_quota": "",
+  "image": "",
+  "sandbox": false,
+  "switch_interval_s": 0.005,
+  "power": {},
+  "libraries": {
+   "boto3": "1.43.62",
+   "botocore": "1.43.62",
+   "s3transfer": "0.19.2",
+   "urllib3": "2.7.0",
+   "hypothesis": "6.122.3"
+  },
+  "harness": {
+   "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+   "runner": "tiebreak/experiments/replication.py",
+   "runner_sha256": "afbb70940418b179379202fd0d63f7afdcf8683666fe176b9043fae459b3b834"
+  }
+ },
+ "cells": [
+  {
+   "writers": 2,
+   "rounds_per_trial": 50,
+   "trials": 5,
+   "trials_failed": 0,
+   "per_trial": [
+    0,
+    0,
+    0,
+    1,
+    2
+   ],
+   "per_trial_evaluated": [
+    50,
+    49,
+    50,
+    50,
+    50
+   ],
+   "events": 3,
+   "rounds": 249,
+   "rounds_attempted": 250,
+   "rate": 0.012048192771084338,
+   "trials_used": 5,
+   "mean_rate": 0.012,
+   "pooled_rate": 0.012048192771084338,
+   "ci95": [
+    0.003527424420652455,
+    0.04031873924408247
+   ],
+   "ci_method": "Wilson, effective sample size (fewer than ten events or non-events)",
+   "t95": [
+    0.0,
+    0.034208
+   ],
+   "wilson95": [
+    0.004105701869888305,
+    0.03481827266594757
+   ],
+   "design_effect": 1.3388183414634147,
+   "min_rate": 0.0,
+   "max_rate": 0.04,
+   "versions": [
+    "1.11.0"
+   ],
+   "builds": [
+    {
+     "kind": "native",
+     "binary": "build/plain-versitygw-1.11.0/versitygw",
+     "sha256": "3086877f5faf51caa82e39a84620bbb6a5809f5fd572e8745bd029c3f1f0bb71"
+    }
+   ],
+   "per_trial_detail": [
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 0,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.0,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.718,
+      "p25": -0.773,
+      "p75": -0.678,
+      "min": -0.933,
+      "max": -0.207
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.594,
+      "p25": 0.578,
+      "p75": 0.622,
+      "min": 0.187,
+      "max": 0.761
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 3.5,
+      "p25": 3.434,
+      "p75": 3.802,
+      "min": 3.326,
+      "max": 5.099
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 3.557,
+      "p25": 3.182,
+      "p75": 3.65,
+      "min": 2.804,
+      "max": 4.754
+     },
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 49,
+     "checked": 49,
+     "lost": 0,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.0,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 1,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put 500:InternalError": 1,
+      "put ok": 49
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.736,
+      "p25": -0.791,
+      "p75": -0.717,
+      "min": -0.845,
+      "max": -0.348
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.599,
+      "p25": 0.591,
+      "p75": 0.615,
+      "min": 0.219,
+      "max": 0.716
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 3.48,
+      "p25": 3.394,
+      "p75": 3.603,
+      "min": 2.825,
+      "max": 8.601
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 3.555,
+      "p25": 3.313,
+      "p75": 3.61,
+      "min": 2.677,
+      "max": 4.664
+     },
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 0,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.0,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.722,
+      "p25": -0.763,
+      "p75": -0.702,
+      "min": -0.859,
+      "max": -0.238
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.593,
+      "p25": 0.583,
+      "p75": 0.635,
+      "min": 0.162,
+      "max": 0.909
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 3.524,
+      "p25": 3.466,
+      "p75": 3.605,
+      "min": 3.339,
+      "max": 6.311
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 3.594,
+      "p25": 3.359,
+      "p75": 3.666,
+      "min": 2.796,
+      "max": 8.189
+     },
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 1,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.02,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.72,
+      "p25": -0.771,
+      "p75": -0.637,
+      "min": -0.953,
+      "max": -0.243
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.601,
+      "p25": 0.581,
+      "p75": 0.657,
+      "min": 0.192,
+      "max": 0.747
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 3.505,
+      "p25": 3.433,
+      "p75": 3.691,
+      "min": 3.086,
+      "max": 6.033
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 3.58,
+      "p25": 3.43,
+      "p75": 3.659,
+      "min": 2.671,
+      "max": 4.844
+     },
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 2,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.04,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.729,
+      "p25": -0.79,
+      "p75": -0.696,
+      "min": -0.851,
+      "max": -0.29
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.594,
+      "p25": 0.588,
+      "p75": 0.633,
+      "min": 0.309,
+      "max": 0.716
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 3.465,
+      "p25": 3.334,
+      "p75": 3.657,
+      "min": 2.722,
+      "max": 4.929
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 3.542,
+      "p25": 3.196,
+      "p75": 3.611,
+      "min": 2.491,
+      "max": 4.342
+     },
+     "versioning": "Enabled"
+    }
+   ]
+  }
+ ],
+ "version": "1.11.0",
+ "run": {
+  "schema": 3,
+  "status": "complete",
+  "started": "2026-12-21T16:11:08+00:00",
+  "ended": "2026-12-21T16:11:17+00:00",
+  "experiment": "replication",
+  "argv": [
+   "--store",
+   "versity",
+   "--experiment",
+   "lost_version",
+   "--trials",
+   "5",
+   "--rounds",
+   "50"
+  ],
+  "suspended_s": 0.0
+ }
+}

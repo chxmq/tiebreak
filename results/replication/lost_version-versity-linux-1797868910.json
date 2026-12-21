@@ -1,0 +1,360 @@
+{
+ "store": "versity",
+ "experiment": "lost_version",
+ "platform": {
+  "os": "Linux",
+  "kernel": "7.0.0-1021-gcp",
+  "machine": "x86_64",
+  "cpus": 8,
+  "python": "3.12.3",
+  "container": "none (Google Compute Engine VM n2-standard-8 linux/amd64)",
+  "cpu_quota": "",
+  "image": "",
+  "sandbox": false,
+  "switch_interval_s": 0.005,
+  "power": {},
+  "libraries": {
+   "boto3": "1.43.62",
+   "botocore": "1.43.62",
+   "s3transfer": "0.19.2",
+   "urllib3": "2.7.0",
+   "hypothesis": "6.122.3"
+  },
+  "harness": {
+   "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+   "runner": "tiebreak/experiments/replication.py",
+   "runner_sha256": "afbb70940418b179379202fd0d63f7afdcf8683666fe176b9043fae459b3b834"
+  }
+ },
+ "cells": [
+  {
+   "writers": 2,
+   "rounds_per_trial": 50,
+   "trials": 5,
+   "trials_failed": 0,
+   "per_trial": [
+    7,
+    2,
+    2,
+    6,
+    8
+   ],
+   "per_trial_evaluated": [
+    50,
+    50,
+    50,
+    50,
+    50
+   ],
+   "events": 25,
+   "rounds": 250,
+   "rounds_attempted": 250,
+   "rate": 0.1,
+   "trials_used": 5,
+   "mean_rate": 0.1,
+   "pooled_rate": 0.1,
+   "ci95": [
+    0.029772137722980638,
+    0.17022786227701936
+   ],
+   "ci_method": "t interval over 5 trials",
+   "t95": [
+    0.029772137722980638,
+    0.17022786227701936
+   ],
+   "wilson95": [
+    0.06865445354100544,
+    0.1434526242586933
+   ],
+   "design_effect": 1.777777777777778,
+   "min_rate": 0.04,
+   "max_rate": 0.16,
+   "versions": [
+    "1.11.0"
+   ],
+   "builds": [
+    {
+     "kind": "native",
+     "binary": "build/plain-versitygw-1.11.0/versitygw",
+     "sha256": "dbcb871ac92f9abdb5d9f283116a27369ea0b3622f25cc0fdaaf1882d1980666"
+    }
+   ],
+   "per_trial_detail": [
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 7,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.14,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.351,
+      "p25": -0.389,
+      "p75": -0.311,
+      "min": -0.467,
+      "max": -0.207
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.294,
+      "p25": 0.271,
+      "p75": 0.331,
+      "min": 0.239,
+      "max": 0.399
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 1.762,
+      "p25": 1.622,
+      "p75": 1.89,
+      "min": 1.444,
+      "max": 2.935
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 1.611,
+      "p25": 1.432,
+      "p75": 1.856,
+      "min": 1.274,
+      "max": 3.116
+     },
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 2,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.04,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.379,
+      "p25": -0.42,
+      "p75": -0.347,
+      "min": -0.659,
+      "max": -0.181
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.319,
+      "p25": 0.286,
+      "p75": 0.35,
+      "min": 0.252,
+      "max": 0.509
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 1.794,
+      "p25": 1.699,
+      "p75": 2.008,
+      "min": 1.39,
+      "max": 2.968
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 1.844,
+      "p25": 1.577,
+      "p75": 2.141,
+      "min": 1.366,
+      "max": 3.15
+     },
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 2,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.04,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.384,
+      "p25": -0.442,
+      "p75": -0.34,
+      "min": -0.666,
+      "max": -0.214
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.321,
+      "p25": 0.295,
+      "p75": 0.359,
+      "min": 0.256,
+      "max": 0.443
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 1.834,
+      "p25": 1.675,
+      "p75": 1.914,
+      "min": 1.525,
+      "max": 3.17
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 1.765,
+      "p25": 1.571,
+      "p75": 1.968,
+      "min": 1.353,
+      "max": 3.025
+     },
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 6,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.12,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.377,
+      "p25": -0.419,
+      "p75": -0.317,
+      "min": -0.622,
+      "max": -0.194
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.302,
+      "p25": 0.278,
+      "p75": 0.329,
+      "min": 0.22,
+      "max": 0.539
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 1.737,
+      "p25": 1.645,
+      "p75": 1.846,
+      "min": 1.352,
+      "max": 3.159
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 1.697,
+      "p25": 1.529,
+      "p75": 1.977,
+      "min": 1.236,
+      "max": 2.688
+     },
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 8,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.16,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.374,
+      "p25": -0.415,
+      "p75": -0.32,
+      "min": -0.561,
+      "max": -0.213
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.301,
+      "p25": 0.273,
+      "p75": 0.328,
+      "min": 0.232,
+      "max": 0.57
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 1.737,
+      "p25": 1.668,
+      "p75": 1.839,
+      "min": 1.452,
+      "max": 2.859
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 1.726,
+      "p25": 1.53,
+      "p75": 2.005,
+      "min": 1.209,
+      "max": 2.622
+     },
+     "versioning": "Enabled"
+    }
+   ]
+  }
+ ],
+ "version": "1.11.0",
+ "run": {
+  "schema": 3,
+  "status": "complete",
+  "started": "2026-12-21T16:01:50+00:00",
+  "ended": "2026-12-21T16:01:55+00:00",
+  "experiment": "replication",
+  "argv": [
+   "--store",
+   "versity",
+   "--experiment",
+   "lost_version",
+   "--trials",
+   "5",
+   "--rounds",
+   "50"
+  ],
+  "suspended_s": 0.0
+ }
+}

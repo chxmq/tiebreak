@@ -1,0 +1,360 @@
+{
+ "store": "minio",
+ "experiment": "lost_version",
+ "platform": {
+  "os": "Linux",
+  "kernel": "7.0.0-1021-gcp",
+  "machine": "aarch64",
+  "cpus": 8,
+  "python": "3.12.3",
+  "container": "none (Google Compute Engine VM c4a-standard-8 linux/arm64)",
+  "cpu_quota": "",
+  "image": "",
+  "sandbox": false,
+  "switch_interval_s": 0.005,
+  "power": {},
+  "libraries": {
+   "boto3": "1.43.62",
+   "botocore": "1.43.62",
+   "s3transfer": "0.19.2",
+   "urllib3": "2.7.0",
+   "hypothesis": "6.122.3"
+  },
+  "harness": {
+   "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+   "runner": "tiebreak/experiments/replication.py",
+   "runner_sha256": "afbb70940418b179379202fd0d63f7afdcf8683666fe176b9043fae459b3b834"
+  }
+ },
+ "cells": [
+  {
+   "writers": 2,
+   "rounds_per_trial": 50,
+   "trials": 5,
+   "trials_failed": 0,
+   "per_trial": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "per_trial_evaluated": [
+    50,
+    50,
+    50,
+    50,
+    50
+   ],
+   "events": 0,
+   "rounds": 250,
+   "rounds_attempted": 250,
+   "rate": 0.0,
+   "trials_used": 5,
+   "mean_rate": 0.0,
+   "pooled_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.015133847249623387
+   ],
+   "ci_method": "Wilson, pooled rounds (the trials do not differ)",
+   "t95": [
+    0.0,
+    0.0
+   ],
+   "wilson95": [
+    0.0,
+    0.015133847249623387
+   ],
+   "design_effect": null,
+   "min_rate": 0.0,
+   "max_rate": 0.0,
+   "versions": [
+    "RELEASE.2025-10-15T17-29-55Z"
+   ],
+   "builds": [
+    {
+     "kind": "native",
+     "binary": "build/path/minio",
+     "sha256": "c82c38ccd9371dd6773f6206f1c60dee378725f6e5f4366bff5b5d57ebc3575a"
+    }
+   ],
+   "per_trial_detail": [
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 0,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.0,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.057,
+      "p25": -0.073,
+      "p75": -0.036,
+      "min": -0.121,
+      "max": 0.009
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.042,
+      "p25": 0.028,
+      "p75": 0.063,
+      "min": 0.021,
+      "max": 0.085
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 20.91,
+      "p25": 4.992,
+      "p75": 38.477,
+      "min": 1.885,
+      "max": 50.489
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 2.08,
+      "p25": 1.972,
+      "p75": 2.307,
+      "min": 1.775,
+      "max": 51.675
+     },
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 0,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.0,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.057,
+      "p25": -0.075,
+      "p75": -0.033,
+      "min": -0.111,
+      "max": 0.009
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.041,
+      "p25": 0.029,
+      "p75": 0.056,
+      "min": 0.021,
+      "max": 0.117
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 24.976,
+      "p25": 10.359,
+      "p75": 40.018,
+      "min": 1.927,
+      "max": 52.785
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 2.056,
+      "p25": 1.964,
+      "p75": 2.184,
+      "min": 1.818,
+      "max": 45.572
+     },
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 0,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.0,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.068,
+      "p25": -0.078,
+      "p75": -0.057,
+      "min": -0.568,
+      "max": 0.009
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.055,
+      "p25": 0.025,
+      "p75": 0.075,
+      "min": 0.022,
+      "max": 0.489
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 27.065,
+      "p25": 12.296,
+      "p75": 38.371,
+      "min": 1.942,
+      "max": 52.377
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 2.075,
+      "p25": 1.968,
+      "p75": 2.264,
+      "min": 1.68,
+      "max": 52.326
+     },
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 0,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.0,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.058,
+      "p25": -0.067,
+      "p75": -0.035,
+      "min": -0.104,
+      "max": 0.009
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.038,
+      "p25": 0.025,
+      "p75": 0.051,
+      "min": 0.021,
+      "max": 0.088
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 24.613,
+      "p25": 12.144,
+      "p75": 41.805,
+      "min": 1.986,
+      "max": 52.534
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 2.045,
+      "p25": 1.979,
+      "p75": 2.129,
+      "min": 1.805,
+      "max": 50.46
+     },
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 0,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.0,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.061,
+      "p25": -0.08,
+      "p75": -0.052,
+      "min": -0.12,
+      "max": 0.096
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.054,
+      "p25": 0.028,
+      "p75": 0.07,
+      "min": 0.021,
+      "max": 0.144
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 22.958,
+      "p25": 12.298,
+      "p75": 34.778,
+      "min": 2.065,
+      "max": 51.686
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 2.061,
+      "p25": 1.973,
+      "p75": 2.184,
+      "min": 1.845,
+      "max": 52.712
+     },
+     "versioning": "Enabled"
+    }
+   ]
+  }
+ ],
+ "version": "RELEASE.2025-10-15T17-29-55Z",
+ "run": {
+  "schema": 3,
+  "status": "complete",
+  "started": "2026-12-21T16:24:16+00:00",
+  "ended": "2026-12-21T16:24:29+00:00",
+  "experiment": "replication",
+  "argv": [
+   "--store",
+   "minio",
+   "--experiment",
+   "lost_version",
+   "--trials",
+   "5",
+   "--rounds",
+   "50"
+  ],
+  "suspended_s": 0.0
+ }
+}

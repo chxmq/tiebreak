@@ -1,0 +1,274 @@
+{
+ "checker_validation": {
+  "file": "results/checker_validation/checker-validation-1797875095.json",
+  "sha256": "3746834a9a715cc075267a5d3c3a37086a552f2f4b9ab920634fc728ee942d37"
+ },
+ "conformance": {
+  "file": "results/conformance/conformance-v3-1797870313.json",
+  "sha256": "ea8d6390c5a794aebc78212bdfdfc5dd0b18ced06aae203a779d02bd0bf2943e"
+ },
+ "conformance_cloudserver": {
+  "file": "results/conformance/conformance-v3-1797868929.json",
+  "sha256": "fad3ca998a7f7844b6990271f88761e1f6568b4350f154d6675d72c849bf43bd"
+ },
+ "crash": {
+  "file": "results/crash_restart/crash-v3-1797867151.json",
+  "sha256": "8729ebd33127a8c3db5328b8c6ecd9288a443499f7f00d390e3dd19cafb4628a"
+ },
+ "fix_variants": {
+  "file": "results/fix_verification/fix-variants-1797872919.json",
+  "sha256": "30f8d3072676441be22bc920c20e096275d475787de47eb5270d2bf56fcc508a"
+ },
+ "object_lock_controls": {
+  "file": "results/object_lock/controls-minio-1797867636.json",
+  "sha256": "f2978c8dd94fa5da5a421865bd4510ec159814423ea4327f5dd22f2b9491e2e8"
+ },
+ "object_lock_arm": {
+  "file": "results/object_lock/e5-v3-native-1797867756.json",
+  "sha256": "24911030ff6539fd80ff056e53180b7c62e21cf313397baf48ebb81b70d7f2cf"
+ },
+ "object_lock_container": {
+  "file": "results/object_lock/e5-v3-container-1797868063.json",
+  "sha256": "235467d6ba7f2413e5ae4d9ccf947a038eb998cdb79da6050a0766a20be166db"
+ },
+ "practitioner_race": {
+  "file": "results/practitioner_race/versity-race-test-1797880337.json",
+  "sha256": "3d366ea467cd9a5ed2c4dbb4ed9be2299e59527ba122fbd148870d50938a7c7d"
+ },
+ "practitioner_race_cloudserver": {
+  "file": "results/practitioner_race/versity-race-test-1797869604.json",
+  "sha256": "a49f60aeddd40d063eff9322d4b339a749f10567be568195c6212c83e64d9d76"
+ },
+ "suite_differential": {
+  "file": "results/existing_suites/differential-summary.json",
+  "sha256": "bf2554ee03d8402d1324132d37649be2d9da608c30cbded5b25a5dcfff6988cb"
+ },
+ "aws_oracle": {
+  "file": "results/aws_oracle/aws-oracle-1794597864.json",
+  "sha256": "f82fe81ca887bdf5bcc59ff596c0ebc9e7f76059d398a30d04b4d6e5572c43eb"
+ },
+ "window_seaweedfs_fix_arm": {
+  "file": "results/timing_window/window-seaweedfs-fix-latest-cond_delete-1797867259.json",
+  "sha256": "5c9a200dcdd0345499e4265c399d4351427a54029156b514c8118060669e4852"
+ },
+ "window_seaweedfs_454_arm": {
+  "file": "results/timing_window/window-seaweedfs-4.54-cond_delete-1797872292.json",
+  "sha256": "2ca164efaafe1fadb13c019574fce958447ba30fa92fbfa86417e9e12d473422"
+ },
+ "rep_n1_454_arm": {
+  "file": "results/replication/cond_delete-seaweedfs-4.54-linux-1797870305.json",
+  "sha256": "a42906708bf82e0e48fd5e6fdea5a9d6a2a8249c6daf9f71a7dfc1d83fe3c7d8"
+ },
+ "rep_lost_minio_arm": {
+  "file": "results/replication/lost_version-minio-linux-1797870256.json",
+  "sha256": "6a9d35b8f8a22885fbfb7cafe4fd4aef7d8b1921ceba1d18cbd6289f3f610386"
+ },
+ "rep_lost_seaweedfs_arm": {
+  "file": "results/replication/lost_version-seaweedfs-linux-1797870269.json",
+  "sha256": "50118c922dea9547aaec2d94cba224689aa752fa86ef67bd0a543691c9f8fa96"
+ },
+ "cond_delete_versity_x86": {
+  "file": "results/conditional_delete/cond-delete-linux-1797868916.json",
+  "sha256": "84943f0fd3d1e950bdc5d3010896f9063ba5f42db48e2069161e583ecd915b6c"
+ },
+ "new_surfaces_versity_x86": {
+  "file": "results/new_surfaces/new-surfaces-linux-1797868925.json",
+  "sha256": "afdcf885f080d1dc6f77e8166611715e938ed0b7a2f5626e014ae1c74ef5f359"
+ },
+ "window_seaweedfs_arm": {
+  "file": "results/timing_window/window-seaweedfs-cond_delete-1797867236.json",
+  "sha256": "7410120d9c9c7e71b800097d2925f10c815558d422d696281983bc529ddc5034"
+ },
+ "window_versity_arm": {
+  "file": "results/timing_window/window-versity-put_delete-1797867983.json",
+  "sha256": "33ffafe7901df8b8f38f751d6f0be7e8887551cd628f3c8aaa253b90edde0a61"
+ },
+ "rep_n1_arm": {
+  "file": "results/replication/cond_delete-seaweedfs-linux-1797868019.json",
+  "sha256": "5adc99aa62ead1f8a1205219337d006111f774c57b2c53082c91e2c2eff17333"
+ },
+ "rep_n1_fix_arm": {
+  "file": "results/replication/cond_delete-seaweedfs-fix-versioned-conditional-delete-linux-1797868093.json",
+  "sha256": "c55c57284167e78c5feae01add2321b29af2d242c9a5978ddcd02a5475313352"
+ },
+ "rep_k1_arm": {
+  "file": "results/replication/multipart_create-seaweedfs-4.51-linux-1797870091.json",
+  "sha256": "b7068175387b9e6753245ada5636da2c355965538f6498151969bec8bf8b9ca7"
+ },
+ "rep_k1_control_arm": {
+  "file": "results/replication/multipart_create-seaweedfs-linux-1797870201.json",
+  "sha256": "8edac4aa00cb1650ce940bdea6142c4259997e9fdb64b6f423dba46d171ac3e4"
+ },
+ "rep_lost_versity_arm": {
+  "file": "results/replication/lost_version-versity-linux-1797870252.json",
+  "sha256": "f46aae4bc27f24897d5188aceaa9bebba8c201a949082bb5dc177604b70e811e"
+ },
+ "object_lock_races_arm_sweep": {
+  "file": "results/object_lock_races/object-lock-races-gce-sweep-1797867519.json",
+  "sha256": "2823c2dff3f1d36b889c9276483761cc7a9cc6562f05a0d7e4f6d3603e2785a7"
+ },
+ "object_lock_races_arm_trial1": {
+  "file": "results/object_lock_races/object-lock-races-gce-trial1-1797867884.json",
+  "sha256": "830d4bf35d3be0ff3f5fc47db7e36165a9050beaf0c3360f2b12c3106444b781"
+ },
+ "object_lock_races_arm_trial2": {
+  "file": "results/object_lock_races/object-lock-races-gce-trial2-1797867931.json",
+  "sha256": "b16cf4ca41c872d35330923d1b06bc7d52987c6f2d57cf7512c357f637bee331"
+ },
+ "object_lock_races_arm_trial3": {
+  "file": "results/object_lock_races/object-lock-races-gce-trial3-1797867978.json",
+  "sha256": "037a3719a572dc75103f741fda1870711e29b24f061fcb67859f1375de892ad3"
+ },
+ "object_lock_races_arm_trial4": {
+  "file": "results/object_lock_races/object-lock-races-gce-trial4-1797868025.json",
+  "sha256": "eba4b231bbcd8728c166613f548a2de9f05c7e4dcdc71afccf91ea98dd6cc60f"
+ },
+ "object_lock_races_arm_trial5": {
+  "file": "results/object_lock_races/object-lock-races-gce-trial5-1797868072.json",
+  "sha256": "9845c6939a635b7faaeacf5d59b7c695e649e384ab30a35845398fd29dd43407"
+ },
+ "delete_vs_put_arm": {
+  "file": "results/delete_vs_put/delete-vs-put-gce-1797868118.json",
+  "sha256": "d3854031a325438891d721dde3e7794a7201728e588566b47301f79dc1521d0d"
+ },
+ "window_seaweedfs_x86": {
+  "file": "results/timing_window/window-seaweedfs-cond_delete-1797867151.json",
+  "sha256": "30c3b0cf038c42b00ad371112dd80ae7522b38c0c119fe42bd8f6359e8e1ff2b"
+ },
+ "window_versity_x86": {
+  "file": "results/timing_window/window-versity-put_delete-1797867182.json",
+  "sha256": "a20f040012fd9cf53e3b345242389016df0028b2adc59bf118887799430c3c9c"
+ },
+ "rep_n1_x86": {
+  "file": "results/replication/cond_delete-seaweedfs-linux-1797867231.json",
+  "sha256": "a2f9614d04c152fe72761f500f5008d6e50f2ebe094c0dd96c8519058cd94bdf"
+ },
+ "rep_n1_fix_x86": {
+  "file": "results/replication/cond_delete-seaweedfs-fix-versioned-conditional-delete-linux-1797867311.json",
+  "sha256": "558af5f9fa4896ef45afecf5e0e5b648f172c43ba2cb3e5294c7aaac5bfe2006"
+ },
+ "rep_k1_x86": {
+  "file": "results/replication/multipart_create-seaweedfs-4.51-linux-1797868734.json",
+  "sha256": "40d2780025a4c3cb0ad0be3ab19c2976477a1f976fcb7e93a298c8b14b35fc37"
+ },
+ "rep_k1_control_x86": {
+  "file": "results/replication/multipart_create-seaweedfs-linux-1797868851.json",
+  "sha256": "cb9b42b0f08fd95ff6ca26661a8b5cf89061fcc15315e0cd5d7dfa3ca9a579c9"
+ },
+ "rep_lost_versity_x86": {
+  "file": "results/replication/lost_version-versity-linux-1797868910.json",
+  "sha256": "970d79cd88cf2d40b4e1a7d450365aca06de88b7748407c8ac750bd5c012dd5d"
+ },
+ "object_lock_races_x86_sweep": {
+  "file": "results/object_lock_races/object-lock-races-gce-sweep-1797868955.json",
+  "sha256": "8af71ee1d5ce48a817215fcba16186c461dd3c176a5af093ea3e694ae86e5a99"
+ },
+ "delete_vs_put_x86": {
+  "file": "results/delete_vs_put/delete-vs-put-gce-1797869511.json",
+  "sha256": "399a85ad91985274851833709b3f519673e2b873c4923cbef0dff09e80072c7f"
+ },
+ "window_seaweedfs_baremetal": {
+  "file": "results/timing_window/window-seaweedfs-cond_delete-1797867920.json",
+  "sha256": "0b627c5d7855b8a3461d1a98f32623a50d89d521841c7464e2b5218170d35ef3"
+ },
+ "window_versity_baremetal": {
+  "file": "results/timing_window/window-versity-put_delete-1797867966.json",
+  "sha256": "45512fe2ba6daac1d2b408b3e1a40ef282e13af575937a9bf9adac4a9ef1d104"
+ },
+ "rep_n1_baremetal": {
+  "file": "results/replication/cond_delete-seaweedfs-linux-1797868047.json",
+  "sha256": "a98bd63280fbf37306f97f8e32d4ae0a462fc34db40cf61b5d5b98f882931bf3"
+ },
+ "rep_n1_fix_baremetal": {
+  "file": "results/replication/cond_delete-seaweedfs-fix-versioned-conditional-delete-linux-1797868138.json",
+  "sha256": "c61ff107c6f4ab57797490ba91efc262a0a76748c5ef8c8cd6a3354edd0e192d"
+ },
+ "rep_k1_baremetal": {
+  "file": "results/replication/multipart_create-seaweedfs-4.51-linux-1797869287.json",
+  "sha256": "a3456105fc09976c4b74f1084b786e699962e10ebc85beecebcccde26d4aa840"
+ },
+ "rep_k1_control_baremetal": {
+  "file": "results/replication/multipart_create-seaweedfs-linux-1797869413.json",
+  "sha256": "24dd74fd5d8311b1df215352fbde4307112541bdf3483f8a0700b7bc23b198c9"
+ },
+ "rep_lost_versity_baremetal": {
+  "file": "results/replication/lost_version-versity-linux-1797869468.json",
+  "sha256": "60a8238dc17e6674b93a5f0b75ef996ea0475f35a813b32d5e8289dbc3d825a1"
+ },
+ "object_lock_races_baremetal_sweep": {
+  "file": "results/object_lock_races/object-lock-races-baremetal-sweep-1797869477.json",
+  "sha256": "93caf917f51198ff8feb5f96362d8ecf6420d70ba7a3bdef0af04ede3a5fbe61"
+ },
+ "object_lock_races_baremetal_trial1": {
+  "file": "results/object_lock_races/object-lock-races-baremetal-trial1-1797869842.json",
+  "sha256": "b789a155bf30e768ea08486387c94bd2620f8973ef969b2c017741bd2b045f46"
+ },
+ "object_lock_races_baremetal_trial2": {
+  "file": "results/object_lock_races/object-lock-races-baremetal-trial2-1797869865.json",
+  "sha256": "53fed845b12ad9373beb31acbd3aa02c9d1bcc18114674469624d9679a0510f9"
+ },
+ "object_lock_races_baremetal_trial3": {
+  "file": "results/object_lock_races/object-lock-races-baremetal-trial3-1797869888.json",
+  "sha256": "62884e762db54393879656f64864eafdd42826a06fe395cc5f0d6df16f8a4a58"
+ },
+ "object_lock_races_baremetal_trial4": {
+  "file": "results/object_lock_races/object-lock-races-baremetal-trial4-1797869911.json",
+  "sha256": "516328bc95ecf4d86f9d4632bbded210a3c383d6443bdb23a6af02becd296051"
+ },
+ "object_lock_races_baremetal_trial5": {
+  "file": "results/object_lock_races/object-lock-races-baremetal-trial5-1797869933.json",
+  "sha256": "e086ab77f68423ff04a85b1461e2fe5984372ec918cba298662afa9f2aeb4eff"
+ },
+ "delete_vs_put_baremetal": {
+  "file": "results/delete_vs_put/delete-vs-put-baremetal-1797869956.json",
+  "sha256": "69910e5f64a53537ccb50b881380bc6af715e6a4a00e4ccb6c5748dc11cbba84"
+ },
+ "matrix_minio": {
+  "file": "results/concurrency/matrix-minio-1797870394.json",
+  "sha256": "5b25f6e273f84aa5e64d47ad2c3f0ea96ea5f1f41e7f8dc164d1990847d3e99f"
+ },
+ "matrix_minio-pools": {
+  "file": "results/concurrency/matrix-minio-pools-1797870452.json",
+  "sha256": "80ed73c139fff3cfb93dd01d76ed43a60e105141876b507d6014495d6754ee3f"
+ },
+ "matrix_seaweedfs-4.51": {
+  "file": "results/concurrency/matrix-seaweedfs-4.51-1797870514.json",
+  "sha256": "ff042145ac417c2765b3e23bea7491c1aa2f7fb624afc4e910898118b5f8d5e2"
+ },
+ "matrix_seaweedfs": {
+  "file": "results/concurrency/matrix-seaweedfs-1797871612.json",
+  "sha256": "94246659260c05b959fe85296556f05428a5f14692c42848f03782aa17cbf3d6"
+ },
+ "matrix_seaweedfs-fix-latest": {
+  "file": "results/concurrency/matrix-seaweedfs-fix-latest-1797872805.json",
+  "sha256": "824f90ec735aff10d735cb113baab1f9fdd28406d5c3fdfc52f6fc1f65b92554"
+ },
+ "matrix_garage": {
+  "file": "results/concurrency/matrix-garage-1797867151.json",
+  "sha256": "0f1dc40dbde060be11439c18439c58dc645ecc606b0f1a003eea56bb0ef1bb0d"
+ },
+ "matrix_versity": {
+  "file": "results/concurrency/matrix-versity-1797867205.json",
+  "sha256": "1add81b2c4aa0b4a12e9f557721ce2b7d91af20844823810ff2c6642d4954e0e"
+ },
+ "matrix_rustfs-1.0.4": {
+  "file": "results/concurrency/matrix-rustfs-1.0.4-1797867226.json",
+  "sha256": "e1829c7f709e8edeca01e1fc9d050ecb866f877bbde025c0ff008261154660c1"
+ },
+ "matrix_rustfs": {
+  "file": "results/concurrency/matrix-rustfs-1797867275.json",
+  "sha256": "2bab32159e5f5cd0b675bcb5f07fda9d3a90514edb73a27b621612976cef9465"
+ },
+ "matrix_cloudserver": {
+  "file": "results/concurrency/matrix-cloudserver-1797868933.json",
+  "sha256": "f8fce7d2dfd4b294ce6170d0c33845ca063a62332dd41790fa3726318d541878"
+ },
+ "matrix_ceph": {
+  "file": "results/concurrency/matrix-ceph-1797867324.json",
+  "sha256": "c97674528c18ef3456492e854e2907d518768b9142584f53fbeee2261a8ab5cd"
+ },
+ "aws_object_lock_races": {
+  "file": "results/aws_object_lock_races/aws-object-lock-races-1797885496.json",
+  "sha256": "5876a245c02e17276a1acd8c78852c15401a5a3dcb6b80422ec387185b78aa06"
+ }
+}

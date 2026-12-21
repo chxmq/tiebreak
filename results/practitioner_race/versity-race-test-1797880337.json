@@ -1,0 +1,516 @@
+{
+ "platform": {
+  "os": "Linux",
+  "kernel": "7.0.0-1021-gcp",
+  "machine": "aarch64",
+  "cpus": 8,
+  "python": "3.12.3",
+  "container": "none (Google Compute Engine VM c4a-standard-8 linux/arm64)",
+  "cpu_quota": "",
+  "image": "",
+  "sandbox": false,
+  "switch_interval_s": 0.005,
+  "power": {},
+  "libraries": {
+   "boto3": "1.43.62",
+   "botocore": "1.43.62",
+   "s3transfer": "0.19.2",
+   "urllib3": "2.7.0",
+   "hypothesis": "6.122.3"
+  },
+  "harness": {
+   "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+   "runner": "tiebreak/experiments/practitioner_race.py",
+   "runner_sha256": "7e1f5047cfbc3a618c2ca4e6b77ea04d28ce0ae0f6d8bc727f5e73f0cf9be4ef"
+  }
+ },
+ "test_source": "versitygw e42ae7a tests/conditionalrace",
+ "suite_commit": "e42ae7a",
+ "suite_dirty": false,
+ "suite_status": [],
+ "go_version": "go version go1.27.4 linux/arm64",
+ "stores": {
+  "minio": {
+   "version": "RELEASE.2025-10-15T17-29-55Z",
+   "store_version": "RELEASE.2025-10-15T17-29-55Z",
+   "buckets": {
+    "off": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      }
+     },
+     "exit_code": 0,
+     "untrusted_stderr_tail": [],
+     "versioning": "created by the test"
+    },
+    "enabled": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      }
+     },
+     "exit_code": 0,
+     "untrusted_stderr_tail": [],
+     "versioning": "Enabled"
+    }
+   }
+  },
+  "minio-pools": {
+   "version": "RELEASE.2025-10-15T17-29-55Z (2 pools x 4 drives)",
+   "store_version": "RELEASE.2025-10-15T17-29-55Z (2 pools x 4 drives)",
+   "buckets": {
+    "off": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "fail",
+       "untrusted_output": [
+        "conditional_race_test.go:249: stale if-match put: want 412, got operation error S3: PutObject, https response error StatusCode: 404, RequestID: 18F35A27F2B138A4, HostID: 8350850ba34c5c58a8b0e1bb00dc1b4348c15b73026435be581328be8fe5077f, api error NoSuchKey: The specified key does not exist."
+       ]
+      },
+      "TestLiveIfMatchRace": {
+       "result": "fail",
+       "untrusted_output": [
+        "conditional_race_test.go:307: writer 5: unexpected error (want 2xx or 412): operation error S3: PutObject, https response error StatusCode: 404, RequestID: 18F35A27F338F457, HostID: 8350850ba34c5c58a8b0e1bb00dc1b4348c15b73026435be581328be8fe5077f, api error NoSuchKey: The specified key does not exist.",
+        "conditional_race_test.go:307: writer 7: unexpected error (want 2xx or 412): operation error S3: PutObject, https response error StatusCode: 404, RequestID: 18F35A27F328F078, HostID: 8350850ba34c5c58a8b0e1bb00dc1b4348c15b73026435be581328be8fe5077f, api error NoSuchKey: The specified key does not exist.",
+        "conditional_race_test.go:307: writer 8: unexpected error (want 2xx or 412): operation error S3: PutObject, https response error StatusCode: 404, RequestID: 18F35A27F30FC474, HostID: 8350850ba34c5c58a8b0e1bb00dc1b4348c15b73026435be581328be8fe5077f, api error NoSuchKey: The specified key does not exist.",
+        "conditional_race_test.go:307: writer 9: unexpected error (want 2xx or 412): operation error S3: PutObject, https response error StatusCode: 404, RequestID: 18F35A27F32678E9, HostID: 8350850ba34c5c58a8b0e1bb00dc1b4348c15b73026435be581328be8fe5077f, api error NoSuchKey: The specified key does not exist.",
+        "conditional_race_test.go:307: writer 10: unexpected error (want 2xx or 412): operation error S3: PutObject, https response error StatusCode: 404, RequestID: 18F35A27F3374F94, HostID: 8350850ba34c5c58a8b0e1bb00dc1b4348c15b73026435be581328be8fe5077f, api error NoSuchKey: The specified key does not exist.",
+        "conditional_race_test.go:307: writer 11: unexpected error (want 2xx or 412): operation error S3: PutObject, https response error StatusCode: 404, RequestID: 18F35A27F339A7D3, HostID: 8350850ba34c5c58a8b0e1bb00dc1b4348c15b73026435be581328be8fe5077f, api error NoSuchKey: The specified key does not exist.",
+        "conditional_race_test.go:307: writer 12: unexpected error (want 2xx or 412): operation error S3: PutObject, https response error StatusCode: 404, RequestID: 18F35A27F340CD06, HostID: 8350850ba34c5c58a8b0e1bb00dc1b4348c15b73026435be581328be8fe5077f, api error NoSuchKey: The specified key does not exist.",
+        "conditional_race_test.go:307: writer 14: unexpected error (want 2xx or 412): operation error S3: PutObject, https response error StatusCode: 404, RequestID: 18F35A27F33490D9, HostID: 8350850ba34c5c58a8b0e1bb00dc1b4348c15b73026435be581328be8fe5077f, api error NoSuchKey: The specified key does not exist."
+       ]
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "fail",
+       "untrusted_output": [
+        "conditional_race_test.go:340: expected exactly 1\u00d72xx + 31\u00d7412 among 32 classified observers, got 2\u00d72xx + 30\u00d7412"
+       ]
+      }
+     },
+     "exit_code": 1,
+     "untrusted_stderr_tail": [],
+     "versioning": "created by the test"
+    },
+    "enabled": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "fail",
+       "untrusted_output": [
+        "conditional_race_test.go:249: stale if-match put: want 412, got operation error S3: PutObject, https response error StatusCode: 404, RequestID: 18F35A28113723C8, HostID: 8350850ba34c5c58a8b0e1bb00dc1b4348c15b73026435be581328be8fe5077f, api error NoSuchKey: The specified key does not exist."
+       ]
+      },
+      "TestLiveIfMatchRace": {
+       "result": "fail",
+       "untrusted_output": [
+        "conditional_race_test.go:307: writer 3: unexpected error (want 2xx or 412): operation error S3: PutObject, https response error StatusCode: 404, RequestID: 18F35A2811A6C0FE, HostID: 8350850ba34c5c58a8b0e1bb00dc1b4348c15b73026435be581328be8fe5077f, api error NoSuchKey: The specified key does not exist.",
+        "conditional_race_test.go:307: writer 4: unexpected error (want 2xx or 412): operation error S3: PutObject, https response error StatusCode: 404, RequestID: 18F35A2811C76DBF, HostID: 8350850ba34c5c58a8b0e1bb00dc1b4348c15b73026435be581328be8fe5077f, api error NoSuchKey: The specified key does not exist.",
+        "conditional_race_test.go:307: writer 5: unexpected error (want 2xx or 412): operation error S3: PutObject, https response error StatusCode: 404, RequestID: 18F35A2811BEB06F, HostID: 8350850ba34c5c58a8b0e1bb00dc1b4348c15b73026435be581328be8fe5077f, api error NoSuchKey: The specified key does not exist.",
+        "conditional_race_test.go:307: writer 6: unexpected error (want 2xx or 412): operation error S3: PutObject, https response error StatusCode: 404, RequestID: 18F35A28119C6F1B, HostID: 8350850ba34c5c58a8b0e1bb00dc1b4348c15b73026435be581328be8fe5077f, api error NoSuchKey: The specified key does not exist.",
+        "conditional_race_test.go:307: writer 7: unexpected error (want 2xx or 412): operation error S3: PutObject, https response error StatusCode: 404, RequestID: 18F35A2811BE7446, HostID: 8350850ba34c5c58a8b0e1bb00dc1b4348c15b73026435be581328be8fe5077f, api error NoSuchKey: The specified key does not exist.",
+        "conditional_race_test.go:307: writer 9: unexpected error (want 2xx or 412): operation error S3: PutObject, https response error StatusCode: 404, RequestID: 18F35A28119D9059, HostID: 8350850ba34c5c58a8b0e1bb00dc1b4348c15b73026435be581328be8fe5077f, api error NoSuchKey: The specified key does not exist.",
+        "conditional_race_test.go:307: writer 12: unexpected error (want 2xx or 412): operation error S3: PutObject, https response error StatusCode: 404, RequestID: 18F35A2811C39455, HostID: 8350850ba34c5c58a8b0e1bb00dc1b4348c15b73026435be581328be8fe5077f, api error NoSuchKey: The specified key does not exist.",
+        "conditional_race_test.go:307: writer 13: unexpected error (want 2xx or 412): operation error S3: PutObject, https response error StatusCode: 404, RequestID: 18F35A2811CB1EE4, HostID: 8350850ba34c5c58a8b0e1bb00dc1b4348c15b73026435be581328be8fe5077f, api error NoSuchKey: The specified key does not exist."
+       ]
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "fail",
+       "untrusted_output": [
+        "conditional_race_test.go:340: expected exactly 1\u00d72xx + 31\u00d7412 among 32 classified observers, got 2\u00d72xx + 30\u00d7412"
+       ]
+      }
+     },
+     "exit_code": 1,
+     "untrusted_stderr_tail": [],
+     "versioning": "Enabled"
+    }
+   }
+  },
+  "seaweedfs-4.51": {
+   "version": "4.51 [4.51 (pre-fix #12208)]",
+   "store_version": "4.51 [4.51 (pre-fix #12208)]",
+   "buckets": {
+    "off": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      }
+     },
+     "exit_code": 0,
+     "untrusted_stderr_tail": [],
+     "versioning": "created by the test"
+    },
+    "enabled": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      }
+     },
+     "exit_code": 0,
+     "untrusted_stderr_tail": [],
+     "versioning": "Enabled"
+    }
+   }
+  },
+  "seaweedfs": {
+   "version": "4.53",
+   "store_version": "4.53",
+   "buckets": {
+    "off": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      }
+     },
+     "exit_code": 0,
+     "untrusted_stderr_tail": [],
+     "versioning": "created by the test"
+    },
+    "enabled": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      }
+     },
+     "exit_code": 0,
+     "untrusted_stderr_tail": [],
+     "versioning": "Enabled"
+    }
+   }
+  },
+  "seaweedfs-fix-latest": {
+   "version": "4.53 [fix-latest @ 814baf7dc]",
+   "store_version": "4.53 [fix-latest @ 814baf7dc]",
+   "buckets": {
+    "off": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      }
+     },
+     "exit_code": 0,
+     "untrusted_stderr_tail": [],
+     "versioning": "created by the test"
+    },
+    "enabled": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      }
+     },
+     "exit_code": 0,
+     "untrusted_stderr_tail": [],
+     "versioning": "Enabled"
+    }
+   }
+  },
+  "garage": {
+   "version": "v2.5.0",
+   "store_version": "v2.5.0",
+   "buckets": {
+    "off": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "fail",
+       "untrusted_output": [
+        "conditional_race_test.go:238: duplicate create-only put: want 412, got <nil>"
+       ]
+      },
+      "TestLiveIfMatchRace": {
+       "result": "fail",
+       "untrusted_output": [
+        "conditional_race_test.go:307: expected exactly 1\u00d72xx + 31\u00d7412 among 32 classified observers, got 32\u00d72xx + 0\u00d7412"
+       ]
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "fail",
+       "untrusted_output": [
+        "conditional_race_test.go:340: expected exactly 1\u00d72xx + 31\u00d7412 among 32 classified observers, got 32\u00d72xx + 0\u00d7412"
+       ]
+      }
+     },
+     "exit_code": 1,
+     "untrusted_stderr_tail": [],
+     "versioning": "created by the test"
+    },
+    "enabled": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "fail",
+       "untrusted_output": [
+        "conditional_race_test.go:238: duplicate create-only put: want 412, got <nil>"
+       ]
+      },
+      "TestLiveIfMatchRace": {
+       "result": "fail",
+       "untrusted_output": [
+        "conditional_race_test.go:307: expected exactly 1\u00d72xx + 31\u00d7412 among 32 classified observers, got 32\u00d72xx + 0\u00d7412"
+       ]
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "fail",
+       "untrusted_output": [
+        "conditional_race_test.go:340: expected exactly 1\u00d72xx + 31\u00d7412 among 32 classified observers, got 32\u00d72xx + 0\u00d7412"
+       ]
+      }
+     },
+     "exit_code": 1,
+     "untrusted_stderr_tail": [],
+     "versioning": "error:NotImplemented"
+    }
+   }
+  },
+  "versity": {
+   "version": "1.11.0",
+   "store_version": "1.11.0",
+   "buckets": {
+    "off": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      }
+     },
+     "exit_code": 0,
+     "untrusted_stderr_tail": [],
+     "versioning": "created by the test"
+    },
+    "enabled": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      }
+     },
+     "exit_code": 0,
+     "untrusted_stderr_tail": [],
+     "versioning": "Enabled"
+    }
+   }
+  },
+  "rustfs-1.0.4": {
+   "version": "RustFS 1.0.4",
+   "store_version": "RustFS 1.0.4",
+   "buckets": {
+    "off": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      }
+     },
+     "exit_code": 0,
+     "untrusted_stderr_tail": [],
+     "versioning": "created by the test"
+    },
+    "enabled": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      }
+     },
+     "exit_code": 0,
+     "untrusted_stderr_tail": [],
+     "versioning": "Enabled"
+    }
+   }
+  },
+  "rustfs": {
+   "version": "RustFS 1.0.5",
+   "store_version": "RustFS 1.0.5",
+   "buckets": {
+    "off": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      }
+     },
+     "exit_code": 0,
+     "untrusted_stderr_tail": [],
+     "versioning": "created by the test"
+    },
+    "enabled": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      }
+     },
+     "exit_code": 0,
+     "untrusted_stderr_tail": [],
+     "versioning": "Enabled"
+    }
+   }
+  },
+  "ceph": {
+   "version": "Ceph RGW v21.2.0 (RADOS, 1 OSD)",
+   "store_version": "Ceph RGW v21.2.0 (RADOS, 1 OSD)",
+   "buckets": {
+    "off": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "pass",
+       "untrusted_output": []
+      }
+     },
+     "exit_code": 0,
+     "untrusted_stderr_tail": [],
+     "versioning": "created by the test"
+    },
+    "enabled": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "pass",
+       "untrusted_output": []
+      },
+      "TestLiveIfMatchRace": {
+       "result": "fail",
+       "untrusted_output": [
+        "conditional_race_test.go:307: expected exactly 1\u00d72xx + 31\u00d7412 among 32 classified observers, got 32\u00d72xx + 0\u00d7412"
+       ]
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "fail",
+       "untrusted_output": [
+        "conditional_race_test.go:340: expected exactly 1\u00d72xx + 31\u00d7412 among 32 classified observers, got 32\u00d72xx + 0\u00d7412"
+       ]
+      }
+     },
+     "exit_code": 1,
+     "untrusted_stderr_tail": [],
+     "versioning": "Enabled"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,360 @@
+{
+ "store": "seaweedfs",
+ "experiment": "lost_version",
+ "platform": {
+  "os": "Linux",
+  "kernel": "7.0.0-1021-gcp",
+  "machine": "aarch64",
+  "cpus": 8,
+  "python": "3.12.3",
+  "container": "none (Google Compute Engine VM c4a-standard-8 linux/arm64)",
+  "cpu_quota": "",
+  "image": "",
+  "sandbox": false,
+  "switch_interval_s": 0.005,
+  "power": {},
+  "libraries": {
+   "boto3": "1.43.62",
+   "botocore": "1.43.62",
+   "s3transfer": "0.19.2",
+   "urllib3": "2.7.0",
+   "hypothesis": "6.122.3"
+  },
+  "harness": {
+   "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+   "runner": "tiebreak/experiments/replication.py",
+   "runner_sha256": "afbb70940418b179379202fd0d63f7afdcf8683666fe176b9043fae459b3b834"
+  }
+ },
+ "cells": [
+  {
+   "writers": 2,
+   "rounds_per_trial": 50,
+   "trials": 5,
+   "trials_failed": 0,
+   "per_trial": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "per_trial_evaluated": [
+    50,
+    50,
+    50,
+    50,
+    50
+   ],
+   "events": 0,
+   "rounds": 250,
+   "rounds_attempted": 250,
+   "rate": 0.0,
+   "trials_used": 5,
+   "mean_rate": 0.0,
+   "pooled_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.015133847249623387
+   ],
+   "ci_method": "Wilson, pooled rounds (the trials do not differ)",
+   "t95": [
+    0.0,
+    0.0
+   ],
+   "wilson95": [
+    0.0,
+    0.015133847249623387
+   ],
+   "design_effect": null,
+   "min_rate": 0.0,
+   "max_rate": 0.0,
+   "versions": [
+    "4.53"
+   ],
+   "builds": [
+    {
+     "kind": "native",
+     "binary": "build/plain-seaweedfs-4.53/weed",
+     "sha256": "bd5ad1b8f7f2b5649c669ae962cb57adb42961e078c18ee8b617a4831c91eab3"
+    }
+   ],
+   "per_trial_detail": [
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 0,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.0,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.057,
+      "p25": -0.073,
+      "p75": -0.052,
+      "min": -0.159,
+      "max": 0.008
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.03,
+      "p25": 0.021,
+      "p75": 0.052,
+      "min": 0.019,
+      "max": 0.102
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 1.357,
+      "p25": 1.303,
+      "p75": 1.422,
+      "min": 1.218,
+      "max": 1.786
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 0.854,
+      "p25": 0.81,
+      "p75": 0.897,
+      "min": 0.699,
+      "max": 1.261
+     },
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 0,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.0,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.06,
+      "p25": -0.066,
+      "p75": -0.035,
+      "min": -0.101,
+      "max": 0.013
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.028,
+      "p25": 0.023,
+      "p75": 0.041,
+      "min": 0.021,
+      "max": 0.069
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 1.457,
+      "p25": 1.408,
+      "p75": 1.521,
+      "min": 1.288,
+      "max": 1.943
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 0.933,
+      "p25": 0.869,
+      "p75": 0.979,
+      "min": 0.782,
+      "max": 1.354
+     },
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 0,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.0,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.066,
+      "p25": -0.089,
+      "p75": -0.055,
+      "min": -0.115,
+      "max": 0.009
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.051,
+      "p25": 0.024,
+      "p75": 0.061,
+      "min": 0.019,
+      "max": 0.087
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 1.455,
+      "p25": 1.378,
+      "p75": 1.502,
+      "min": 1.313,
+      "max": 2.542
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 0.927,
+      "p25": 0.87,
+      "p75": 0.987,
+      "min": 0.782,
+      "max": 1.182
+     },
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 0,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.0,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.061,
+      "p25": -0.081,
+      "p75": -0.056,
+      "min": -0.166,
+      "max": 0.009
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.03,
+      "p25": 0.022,
+      "p75": 0.055,
+      "min": 0.02,
+      "max": 0.105
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 1.495,
+      "p25": 1.46,
+      "p75": 1.545,
+      "min": 1.326,
+      "max": 1.904
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 0.943,
+      "p25": 0.878,
+      "p75": 0.984,
+      "min": 0.76,
+      "max": 1.39
+     },
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 0,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.0,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.059,
+      "p25": -0.068,
+      "p75": -0.056,
+      "min": -0.109,
+      "max": 0.009
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.027,
+      "p25": 0.022,
+      "p75": 0.049,
+      "min": 0.02,
+      "max": 0.082
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 1.451,
+      "p25": 1.37,
+      "p75": 1.521,
+      "min": 1.255,
+      "max": 1.886
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 0.904,
+      "p25": 0.863,
+      "p75": 0.947,
+      "min": 0.769,
+      "max": 1.28
+     },
+     "versioning": "Enabled"
+    }
+   ]
+  }
+ ],
+ "version": "4.53",
+ "run": {
+  "schema": 3,
+  "status": "complete",
+  "started": "2026-12-21T16:24:29+00:00",
+  "ended": "2026-12-21T16:25:04+00:00",
+  "experiment": "replication",
+  "argv": [
+   "--store",
+   "seaweedfs",
+   "--experiment",
+   "lost_version",
+   "--trials",
+   "5",
+   "--rounds",
+   "50"
+  ],
+  "suspended_s": 0.0
+ }
+}

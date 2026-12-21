@@ -1,0 +1,360 @@
+{
+ "store": "versity",
+ "experiment": "lost_version",
+ "platform": {
+  "os": "Linux",
+  "kernel": "7.0.0-1021-gcp",
+  "machine": "aarch64",
+  "cpus": 8,
+  "python": "3.12.3",
+  "container": "none (Google Compute Engine VM c4a-standard-8 linux/arm64)",
+  "cpu_quota": "",
+  "image": "",
+  "sandbox": false,
+  "switch_interval_s": 0.005,
+  "power": {},
+  "libraries": {
+   "boto3": "1.43.62",
+   "botocore": "1.43.62",
+   "s3transfer": "0.19.2",
+   "urllib3": "2.7.0",
+   "hypothesis": "6.122.3"
+  },
+  "harness": {
+   "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+   "runner": "tiebreak/experiments/replication.py",
+   "runner_sha256": "afbb70940418b179379202fd0d63f7afdcf8683666fe176b9043fae459b3b834"
+  }
+ },
+ "cells": [
+  {
+   "writers": 2,
+   "rounds_per_trial": 50,
+   "trials": 5,
+   "trials_failed": 0,
+   "per_trial": [
+    5,
+    7,
+    9,
+    8,
+    6
+   ],
+   "per_trial_evaluated": [
+    50,
+    50,
+    50,
+    50,
+    50
+   ],
+   "events": 35,
+   "rounds": 250,
+   "rounds_attempted": 250,
+   "rate": 0.14,
+   "trials_used": 5,
+   "mean_rate": 0.13999999999999999,
+   "pooled_rate": 0.14,
+   "ci95": [
+    0.10074143150852288,
+    0.1792585684914771
+   ],
+   "ci_method": "t interval over 5 trials",
+   "t95": [
+    0.10074143150852288,
+    0.1792585684914771
+   ],
+   "wilson95": [
+    0.10241566325298423,
+    0.1884807067667446
+   ],
+   "design_effect": 0.415282392026578,
+   "min_rate": 0.1,
+   "max_rate": 0.18,
+   "versions": [
+    "1.11.0"
+   ],
+   "builds": [
+    {
+     "kind": "native",
+     "binary": "build/plain-versitygw-1.11.0/versitygw",
+     "sha256": "4237872477bf5f010c96d114ef9209554a42ef437d61d72cc837dd8267f4cb3f"
+    }
+   ],
+   "per_trial_detail": [
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 5,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.1,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.161,
+      "p25": -0.181,
+      "p75": -0.152,
+      "min": -0.212,
+      "max": -0.091
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.16,
+      "p25": 0.154,
+      "p75": 0.169,
+      "min": 0.058,
+      "max": 0.195
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 0.846,
+      "p25": 0.818,
+      "p75": 0.88,
+      "min": 0.765,
+      "max": 1.571
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 0.86,
+      "p25": 0.833,
+      "p75": 0.962,
+      "min": 0.683,
+      "max": 1.27
+     },
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 7,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.14,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.167,
+      "p25": -0.179,
+      "p75": -0.153,
+      "min": -0.23,
+      "max": -0.086
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.167,
+      "p25": 0.158,
+      "p75": 0.173,
+      "min": 0.057,
+      "max": 0.184
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 0.868,
+      "p25": 0.845,
+      "p75": 0.915,
+      "min": 0.78,
+      "max": 1.402
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 0.882,
+      "p25": 0.85,
+      "p75": 1.001,
+      "min": 0.588,
+      "max": 1.319
+     },
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 9,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.18,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.164,
+      "p25": -0.178,
+      "p75": -0.152,
+      "min": -0.21,
+      "max": -0.12
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.161,
+      "p25": 0.154,
+      "p75": 0.168,
+      "min": 0.142,
+      "max": 0.223
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 0.826,
+      "p25": 0.788,
+      "p75": 0.871,
+      "min": 0.736,
+      "max": 1.612
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 0.863,
+      "p25": 0.809,
+      "p75": 0.969,
+      "min": 0.653,
+      "max": 1.327
+     },
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 8,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.16,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.166,
+      "p25": -0.178,
+      "p75": -0.155,
+      "min": -0.255,
+      "max": -0.113
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.165,
+      "p25": 0.157,
+      "p75": 0.173,
+      "min": 0.074,
+      "max": 0.228
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 0.849,
+      "p25": 0.814,
+      "p75": 0.878,
+      "min": 0.715,
+      "max": 1.729
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 0.856,
+      "p25": 0.749,
+      "p75": 0.953,
+      "min": 0.695,
+      "max": 1.61
+     },
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "uploads_acknowledged": 50,
+     "checked": 50,
+     "lost": 6,
+     "wrong_bytes": 0,
+     "lost_per_checked": 0.12,
+     "read_errors": 0,
+     "no_version_id": 0,
+     "upload_failed": 0,
+     "setup_failed": 0,
+     "delete_failed": 0,
+     "expect_100_continue": false,
+     "codes": {
+      "delete ok": 50,
+      "put ok": 50
+     },
+     "realised_gap_ms": {
+      "n": 50,
+      "median": -0.156,
+      "p25": -0.166,
+      "p75": -0.147,
+      "min": -0.226,
+      "max": -0.077
+     },
+     "gap_uncertainty_ms": {
+      "n": 50,
+      "median": 0.161,
+      "p25": 0.153,
+      "p75": 0.169,
+      "min": 0.06,
+      "max": 0.23
+     },
+     "latency_put_ms": {
+      "n": 50,
+      "median": 0.851,
+      "p25": 0.826,
+      "p75": 0.898,
+      "min": 0.739,
+      "max": 1.415
+     },
+     "latency_delete_ms": {
+      "n": 50,
+      "median": 0.861,
+      "p25": 0.827,
+      "p75": 0.917,
+      "min": 0.652,
+      "max": 1.272
+     },
+     "versioning": "Enabled"
+    }
+   ]
+  }
+ ],
+ "version": "1.11.0",
+ "run": {
+  "schema": 3,
+  "status": "complete",
+  "started": "2026-12-21T16:24:12+00:00",
+  "ended": "2026-12-21T16:24:16+00:00",
+  "experiment": "replication",
+  "argv": [
+   "--store",
+   "versity",
+   "--experiment",
+   "lost_version",
+   "--trials",
+   "5",
+   "--rounds",
+   "50"
+  ],
+  "suspended_s": 0.0
+ }
+}

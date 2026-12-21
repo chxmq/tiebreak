@@ -1,0 +1,1584 @@
+{
+ "versity": {
+  "store": "versity",
+  "status": "complete",
+  "platform": {
+   "os": "Linux",
+   "kernel": "7.0.0-1021-gcp",
+   "machine": "aarch64",
+   "cpus": 8,
+   "python": "3.12.3",
+   "container": "none (Google Compute Engine VM c4a-standard-8 linux/arm64)",
+   "cpu_quota": "",
+   "image": "",
+   "sandbox": false,
+   "switch_interval_s": 0.005,
+   "power": {},
+   "libraries": {
+    "boto3": "1.43.62",
+    "botocore": "1.43.62",
+    "s3transfer": "0.19.2",
+    "urllib3": "2.7.0",
+    "hypothesis": "6.122.3"
+   },
+   "harness": {
+    "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+    "runner": "tiebreak/experiments/concurrency.py",
+    "runner_sha256": "8d438e58434a9f21cf6a4642f9e92ec82e9585f0a753eeeccf566f5794880d8f"
+   }
+  },
+  "writers": 4,
+  "rounds": 30,
+  "seed": 0,
+  "cells": [
+   {
+    "workload": "create",
+    "via": "single",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": 0,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 540,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.618,
+     "p25": 0.59,
+     "p75": 0.779,
+     "min": 0.554,
+     "max": 12.928
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "get 2xx": 150,
+     "put_inm 2xx": 30,
+     "put_inm 412:PreconditionFailed": 90
+    },
+    "examples": [],
+    "versioning": "off",
+    "versioning_actual": "off",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 0.4
+   },
+   {
+    "workload": "create",
+    "via": "multipart",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": 0,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 540,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.586,
+     "p25": 0.578,
+     "p75": 0.595,
+     "min": 0.539,
+     "max": 0.64
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "get 2xx": 150,
+     "put_inm 2xx": 30,
+     "put_inm 412:PreconditionFailed": 90
+    },
+    "examples": [],
+    "versioning": "off",
+    "versioning_actual": "off",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 0.7
+   },
+   {
+    "workload": "cas",
+    "via": "single",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": null,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 840,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.577,
+     "p25": 0.568,
+     "p75": 0.591,
+     "min": 0.539,
+     "max": 0.606
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "get 2xx": 270,
+     "put 2xx": 30,
+     "put_im 2xx": 30,
+     "put_im 412:PreconditionFailed": 90
+    },
+    "examples": [],
+    "versioning": "off",
+    "versioning_actual": "off",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 0.5
+   },
+   {
+    "workload": "cas",
+    "via": "multipart",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": null,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 840,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.583,
+     "p25": 0.574,
+     "p75": 0.591,
+     "min": 0.543,
+     "max": 0.644
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "get 2xx": 270,
+     "put 2xx": 30,
+     "put_im 2xx": 30,
+     "put_im 412:PreconditionFailed": 90
+    },
+    "examples": [],
+    "versioning": "off",
+    "versioning_actual": "off",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 1.0
+   },
+   {
+    "workload": "mixed",
+    "via": "single",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": null,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 1216,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.549,
+     "p25": 0.532,
+     "p75": 0.562,
+     "min": 0.496,
+     "max": 0.775
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "get 2xx": 150,
+     "get 404": 120,
+     "put_im 2xx": 30,
+     "put_im 412:PreconditionFailed": 90,
+     "put_inm 2xx": 30,
+     "put_inm 412:PreconditionFailed": 90
+    },
+    "examples": [],
+    "versioning": "off",
+    "versioning_actual": "off",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 0.6
+   },
+   {
+    "workload": "mixed",
+    "via": "multipart",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": null,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 1020,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.554,
+     "p25": 0.528,
+     "p75": 0.567,
+     "min": 0.517,
+     "max": 0.825
+    },
+    "max_in_flight_histogram": {
+     "3": 3,
+     "4": 27
+    },
+    "result_codes": {
+     "get 2xx": 150,
+     "get 404": 120,
+     "put_im 2xx": 30,
+     "put_im 412:PreconditionFailed": 90,
+     "put_inm 2xx": 30,
+     "put_inm 412:PreconditionFailed": 90
+    },
+    "examples": [],
+    "versioning": "off",
+    "versioning_actual": "off",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 1.3
+   },
+   {
+    "workload": "cdelete",
+    "via": "single",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 11,
+    "non_linearizable_rounds_lenient": 10,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": 10,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 680,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.557,
+     "p25": 0.544,
+     "p75": 0.568,
+     "min": 0.526,
+     "max": 0.778
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "delete_im 2xx": 41,
+     "delete_im 404:NoSuchKey": 77,
+     "delete_im 412:PreconditionFailed": 2,
+     "get 404": 150,
+     "put 2xx": 30
+    },
+    "examples": [
+     [
+      "op0 c0 put [0,802]us -> ok",
+      "op4 c3 delete_im [3363,4898]us -> ok",
+      "op1 c0 delete_im [3542,6309]us -> ok",
+      "op3 c2 delete_im [3730,7016]us -> 412",
+      "op2 c1 delete_im [3922,5611]us -> 404",
+      "op5 c3 get [5441,8478]us -> ok read=wNone",
+      "op6 c1 get [6175,8274]us -> ok read=wNone",
+      "op7 c0 get [6846,8907]us -> ok read=wNone",
+      "op8 c2 get [7602,9086]us -> ok read=wNone",
+      "op9 c0 get [9659,10156]us -> ok read=wNone"
+     ],
+     [
+      "op0 c0 put [0,792]us -> ok",
+      "op4 c3 delete_im [3046,4261]us -> ok",
+      "op2 c1 delete_im [3227,4793]us -> ok",
+      "op3 c2 delete_im [3396,6606]us -> 404",
+      "op1 c0 delete_im [3604,5488]us -> 404",
+      "op6 c1 get [5330,8173]us -> ok read=wNone",
+      "op5 c3 get [6044,8501]us -> ok read=wNone",
+      "op7 c0 get [6438,7949]us -> ok read=wNone",
+      "op8 c2 get [7401,8857]us -> ok read=wNone",
+      "op9 c0 get [9408,9879]us -> ok read=wNone"
+     ],
+     [
+      "op0 c0 put [0,801]us -> ok",
+      "op4 c3 delete_im [3103,4909]us -> 404",
+      "op2 c1 delete_im [3283,4461]us -> ok",
+      "op1 c0 delete_im [3480,6582]us -> ok",
+      "op3 c2 delete_im [3668,5578]us -> 404",
+      "op6 c3 get [5429,7890]us -> ok read=wNone",
+      "op7 c2 get [6110,8518]us -> ok read=wNone",
+      "op5 c1 get [6464,8176]us -> ok read=wNone",
+      "op8 c0 get [7104,8359]us -> ok read=wNone",
+      "op9 c0 get [9149,9630]us -> ok read=wNone"
+     ]
+    ],
+    "versioning": "off",
+    "versioning_actual": "off",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 0.4
+   },
+   {
+    "workload": "churn",
+    "via": "single",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": null,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 1985,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.553,
+     "p25": 0.531,
+     "p75": 0.572,
+     "min": 0.52,
+     "max": 1.181
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "delete 2xx": 30,
+     "delete_im 2xx": 20,
+     "delete_im 404:NoSuchKey": 18,
+     "get 2xx": 152,
+     "get 404": 238,
+     "put_im 2xx": 3,
+     "put_im 404:NoSuchKey": 52,
+     "put_im 412:PreconditionFailed": 1,
+     "put_inm 2xx": 60,
+     "put_inm 412:PreconditionFailed": 176
+    },
+    "examples": [],
+    "versioning": "off",
+    "versioning_actual": "off",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 0.9
+   },
+   {
+    "workload": "churn-nocd",
+    "via": "single",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": null,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 1911,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.548,
+     "p25": 0.537,
+     "p75": 0.566,
+     "min": 0.511,
+     "max": 0.605
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "delete 2xx": 64,
+     "get 2xx": 154,
+     "get 404": 236,
+     "put_im 2xx": 2,
+     "put_im 404:NoSuchKey": 59,
+     "put_im 412:PreconditionFailed": 2,
+     "put_inm 2xx": 61,
+     "put_inm 412:PreconditionFailed": 172
+    },
+    "examples": [],
+    "versioning": "off",
+    "versioning_actual": "off",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 0.9
+   },
+   {
+    "workload": "create",
+    "via": "single",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": 0,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 540,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.629,
+     "p25": 0.606,
+     "p75": 0.822,
+     "min": 0.569,
+     "max": 1.051
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "get 2xx": 150,
+     "put_inm 2xx": 30,
+     "put_inm 412:PreconditionFailed": 90
+    },
+    "examples": [],
+    "versioning": "enabled",
+    "versioning_actual": "Enabled",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 0.4
+   },
+   {
+    "workload": "create",
+    "via": "multipart",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": 0,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 540,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.597,
+     "p25": 0.59,
+     "p75": 0.615,
+     "min": 0.572,
+     "max": 0.642
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "get 2xx": 150,
+     "put_inm 2xx": 30,
+     "put_inm 412:PreconditionFailed": 90
+    },
+    "examples": [],
+    "versioning": "enabled",
+    "versioning_actual": "Enabled",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 0.7
+   },
+   {
+    "workload": "cas",
+    "via": "single",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": null,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 840,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.58,
+     "p25": 0.573,
+     "p75": 0.592,
+     "min": 0.557,
+     "max": 0.621
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "get 2xx": 270,
+     "put 2xx": 30,
+     "put_im 2xx": 30,
+     "put_im 412:PreconditionFailed": 90
+    },
+    "examples": [],
+    "versioning": "enabled",
+    "versioning_actual": "Enabled",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 0.6
+   },
+   {
+    "workload": "cas",
+    "via": "multipart",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": null,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 840,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.597,
+     "p25": 0.587,
+     "p75": 0.612,
+     "min": 0.564,
+     "max": 0.661
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "get 2xx": 270,
+     "put 2xx": 30,
+     "put_im 2xx": 30,
+     "put_im 412:PreconditionFailed": 90
+    },
+    "examples": [],
+    "versioning": "enabled",
+    "versioning_actual": "Enabled",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 1.0
+   },
+   {
+    "workload": "mixed",
+    "via": "single",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": null,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 1212,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.554,
+     "p25": 0.541,
+     "p75": 0.571,
+     "min": 0.524,
+     "max": 0.772
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "get 2xx": 150,
+     "get 404": 120,
+     "put_im 2xx": 30,
+     "put_im 412:PreconditionFailed": 90,
+     "put_inm 2xx": 30,
+     "put_inm 412:PreconditionFailed": 90
+    },
+    "examples": [],
+    "versioning": "enabled",
+    "versioning_actual": "Enabled",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 0.7
+   },
+   {
+    "workload": "mixed",
+    "via": "multipart",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": null,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 1020,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.572,
+     "p25": 0.554,
+     "p75": 0.582,
+     "min": 0.537,
+     "max": 0.97
+    },
+    "max_in_flight_histogram": {
+     "3": 3,
+     "4": 27
+    },
+    "result_codes": {
+     "get 2xx": 150,
+     "get 404": 120,
+     "put_im 2xx": 30,
+     "put_im 412:PreconditionFailed": 90,
+     "put_inm 2xx": 30,
+     "put_inm 412:PreconditionFailed": 90
+    },
+    "examples": [],
+    "versioning": "enabled",
+    "versioning_actual": "Enabled",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 1.3
+   },
+   {
+    "workload": "cdelete",
+    "via": "single",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 29,
+    "non_linearizable_rounds_lenient": 29,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": 29,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 462,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.57,
+     "p25": 0.564,
+     "p75": 0.581,
+     "min": 0.537,
+     "max": 0.644
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "delete_im 2xx": 111,
+     "delete_im 404:NoSuchKey": 9,
+     "get 404": 150,
+     "put 2xx": 30
+    },
+    "examples": [
+     [
+      "op0 c0 put [0,908]us -> ok",
+      "op4 c3 delete_im [4478,6399]us -> ok",
+      "op1 c0 delete_im [4730,11450]us -> ok",
+      "op3 c2 delete_im [4900,9527]us -> ok",
+      "op2 c1 delete_im [5123,8813]us -> 404",
+      "op5 c3 get [7433,18258]us -> ok read=wNone",
+      "op7 c2 get [10507,15649]us -> ok read=wNone",
+      "op6 c1 get [11169,14067]us -> ok read=wNone",
+      "op8 c0 get [13291,16954]us -> ok read=wNone",
+      "op9 c0 get [18950,19496]us -> ok read=wNone"
+     ],
+     [
+      "op0 c0 put [0,821]us -> ok",
+      "op4 c3 delete_im [3173,5879]us -> ok",
+      "op1 c0 delete_im [3361,5572]us -> ok",
+      "op2 c1 delete_im [3548,6185]us -> ok",
+      "op3 c2 delete_im [3742,4916]us -> ok",
+      "op5 c2 get [5446,8098]us -> ok read=wNone",
+      "op8 c1 get [6741,8868]us -> ok read=wNone",
+      "op7 c3 get [7128,8696]us -> ok read=wNone",
+      "op6 c0 get [7536,9051]us -> ok read=wNone",
+      "op9 c0 get [9709,10224]us -> ok read=wNone"
+     ],
+     [
+      "op0 c0 put [0,828]us -> ok",
+      "op4 c3 delete_im [3325,6066]us -> ok",
+      "op2 c1 delete_im [3519,5473]us -> ok",
+      "op1 c0 delete_im [3718,7183]us -> ok",
+      "op3 c2 delete_im [3905,4839]us -> ok",
+      "op5 c2 get [5350,8149]us -> ok read=wNone",
+      "op7 c3 get [6622,9264]us -> ok read=wNone",
+      "op6 c1 get [7001,8907]us -> ok read=wNone",
+      "op8 c0 get [7757,9083]us -> ok read=wNone",
+      "op9 c0 get [9900,10429]us -> ok read=wNone"
+     ]
+    ],
+    "versioning": "enabled",
+    "versioning_actual": "Enabled",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 0.4
+   },
+   {
+    "workload": "churn",
+    "via": "single",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 5,
+    "non_linearizable_rounds_lenient": 5,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": null,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 2404,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.557,
+     "p25": 0.55,
+     "p75": 0.57,
+     "min": 0.527,
+     "max": 0.583
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "delete 2xx": 32,
+     "delete_im 2xx": 26,
+     "delete_im 404:NoSuchKey": 11,
+     "get 2xx": 152,
+     "get 404": 238,
+     "put_im 2xx": 3,
+     "put_im 404:NoSuchKey": 53,
+     "put_inm 2xx": 60,
+     "put_inm 412:PreconditionFailed": 175
+    },
+    "examples": [
+     [
+      "op3 c3 get [0,2524]us -> ok read=wNone",
+      "op0 c0 get [171,7715]us -> ok read=wNone",
+      "op2 c2 get [366,5261]us -> ok read=wNone",
+      "op1 c1 get [559,9020]us -> ok read=wNone",
+      "op4 c3 put_inm [3699,13335]us -> ok",
+      "op5 c2 put_inm [6397,15217]us -> 412",
+      "op6 c1 put_inm [10168,15674]us -> 412",
+      "op7 c0 put_inm [11256,14413]us -> 412",
+      "op8 c3 get [13892,18446]us -> ok read=w4",
+      "op9 c0 get [14958,19120]us -> ok read=w4",
+      "op11 c1 get [16212,20285]us -> ok read=w4",
+      "op10 c2 get [16631,19515]us -> ok read=w4",
+      "op12 c3 put_im [19079,22761]us -> 404",
+      "op14 c2 put_im [20233,25171]us -> 404",
+      "op13 c0 delete_im [21153,23546]us -> ok",
+      "op15 c1 delete_im [21689,24341]us -> ok",
+      "op16 c3 get [23295,26380]us -> ok read=wNone",
+      "op17 c0 get [24061,28971]us -> ok read=wNone",
+      "op18 c1 get [24852,28152]us -> ok read=wNone",
+      "op19 c2 get [25733,27286]us -> ok read=wNone",
+      "op20 c3 put_inm [26965,32080]us -> 412",
+      "op21 c2 put_inm [27872,32412]us -> 412",
+      "op22 c1 put_inm [28778,32236]us -> 412",
+      "op23 c0 put_inm [29604,31501]us -> ok",
+      "op24 c0 get [33077,33839]us -> ok read=w23"
+     ],
+     [
+      "op3 c3 get [0,3224]us -> ok read=wNone",
+      "op0 c0 get [204,4042]us -> ok read=wNone",
+      "op2 c2 get [375,1225]us -> ok read=wNone",
+      "op1 c1 get [555,2421]us -> ok read=wNone",
+      "op4 c2 put_inm [1826,6286]us -> ok",
+      "op5 c1 put_inm [3058,7360]us -> 412",
+      "op6 c3 put_inm [3830,8228]us -> 412",
+      "op7 c0 put_inm [4680,8977]us -> 412",
+      "op8 c2 get [6815,11390]us -> ok read=w4",
+      "op9 c1 get [8092,11981]us -> ok read=w4",
+      "op10 c3 get [8786,13282]us -> ok read=w4",
+      "op11 c0 get [9552,12586]us -> ok read=w4",
+      "op12 c2 delete_im [11938,14720]us -> ok",
+      "op13 c1 delete_im [12528,16893]us -> ok",
+      "op14 c0 put_im [13234,15759]us -> 404",
+      "op15 c3 put_im [13943,16221]us -> 404",
+      "op16 c2 get [15275,18268]us -> ok read=wNone",
+      "op18 c3 get [16769,19232]us -> ok read=wNone",
+      "op19 c1 get [17405,20148]us -> ok read=wNone",
+      "op17 c0 get [17808,21040]us -> ok read=wNone",
+      "op20 c2 put_inm [18876,23246]us -> ok",
+      "op21 c3 put_inm [19816,23788]us -> 412",
+      "op22 c1 put_inm [20876,24108]us -> 412",
+      "op23 c0 put_inm [21613,23945]us -> 412",
+      "op24 c0 get [24696,25406]us -> ok read=w20"
+     ],
+     [
+      "op3 c3 get [0,2683]us -> ok read=wNone",
+      "op1 c1 get [187,1356]us -> ok read=wNone",
+      "op0 c0 get [375,3501]us -> ok read=wNone",
+      "op2 c2 get [567,4336]us -> ok read=wNone",
+      "op4 c1 put_inm [2202,6833]us -> ok",
+      "op5 c3 put_inm [3304,8353]us -> 412",
+      "op6 c0 put_inm [4157,9322]us -> 412",
+      "op7 c2 put_inm [4974,7531]us -> 412",
+      "op8 c1 get [7387,9975]us -> ok read=w4",
+      "op9 c2 get [8209,11917]us -> ok read=w4",
+      "op10 c3 get [8935,12488]us -> ok read=w4",
+      "op12 c1 put_im [10567,16584]us -> 404",
+      "op11 c0 get [10967,13835]us -> ok read=w4",
+      "op13 c2 delete_im [12444,15443]us -> ok",
+      "op14 c3 delete_im [13039,14789]us -> ok",
+      "op15 c0 delete_im [14652,19354]us -> 404",
+      "op16 c3 get [15315,17905]us -> ok read=wNone",
+      "op17 c2 get [16034,17349]us -> ok read=wNone",
+      "op18 c1 get [17716,20712]us -> ok read=wNone",
+      "op19 c3 put_inm [18527,25218]us -> 412",
+      "op20 c2 put_inm [19149,24526]us -> 412",
+      "op21 c0 get [19927,21680]us -> ok read=wNone",
+      "op22 c1 put_inm [21496,24125]us -> ok",
+      "op23 c0 put_inm [22273,25032]us -> 412",
+      "op24 c0 get [25865,26642]us -> ok read=w22"
+     ]
+    ],
+    "versioning": "enabled",
+    "versioning_actual": "Enabled",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 0.9
+   },
+   {
+    "workload": "churn-nocd",
+    "via": "single",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": null,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 1855,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.565,
+     "p25": 0.554,
+     "p75": 0.578,
+     "min": 0.529,
+     "max": 0.8
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "delete 2xx": 64,
+     "get 2xx": 155,
+     "get 404": 235,
+     "put_im 2xx": 5,
+     "put_im 404:NoSuchKey": 55,
+     "put_im 412:PreconditionFailed": 3,
+     "put_inm 2xx": 59,
+     "put_inm 412:PreconditionFailed": 174
+    },
+    "examples": [],
+    "versioning": "enabled",
+    "versioning_actual": "Enabled",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 0.9
+   },
+   {
+    "workload": "create",
+    "via": "single",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": 0,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 540,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.618,
+     "p25": 0.605,
+     "p75": 0.827,
+     "min": 0.587,
+     "max": 1.465
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "get 2xx": 150,
+     "put_inm 2xx": 30,
+     "put_inm 412:PreconditionFailed": 90
+    },
+    "examples": [],
+    "versioning": "suspended",
+    "versioning_actual": "Suspended",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 0.4
+   },
+   {
+    "workload": "create",
+    "via": "multipart",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": 0,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 540,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.598,
+     "p25": 0.593,
+     "p75": 0.614,
+     "min": 0.583,
+     "max": 0.631
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "get 2xx": 150,
+     "put_inm 2xx": 30,
+     "put_inm 412:PreconditionFailed": 90
+    },
+    "examples": [],
+    "versioning": "suspended",
+    "versioning_actual": "Suspended",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 0.7
+   },
+   {
+    "workload": "cas",
+    "via": "single",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": null,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 840,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.586,
+     "p25": 0.571,
+     "p75": 0.596,
+     "min": 0.547,
+     "max": 0.645
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "get 2xx": 270,
+     "put 2xx": 30,
+     "put_im 2xx": 30,
+     "put_im 412:PreconditionFailed": 90
+    },
+    "examples": [],
+    "versioning": "suspended",
+    "versioning_actual": "Suspended",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 0.5
+   },
+   {
+    "workload": "cas",
+    "via": "multipart",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": null,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 840,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.592,
+     "p25": 0.586,
+     "p75": 0.601,
+     "min": 0.549,
+     "max": 0.638
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "get 2xx": 270,
+     "put 2xx": 30,
+     "put_im 2xx": 30,
+     "put_im 412:PreconditionFailed": 90
+    },
+    "examples": [],
+    "versioning": "suspended",
+    "versioning_actual": "Suspended",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 1.0
+   },
+   {
+    "workload": "mixed",
+    "via": "single",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": null,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 1202,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.56,
+     "p25": 0.547,
+     "p75": 0.58,
+     "min": 0.526,
+     "max": 1.455
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "get 2xx": 150,
+     "get 404": 120,
+     "put_im 2xx": 30,
+     "put_im 412:PreconditionFailed": 90,
+     "put_inm 2xx": 30,
+     "put_inm 412:PreconditionFailed": 90
+    },
+    "examples": [],
+    "versioning": "suspended",
+    "versioning_actual": "Suspended",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 0.7
+   },
+   {
+    "workload": "mixed",
+    "via": "multipart",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": null,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 1020,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.564,
+     "p25": 0.551,
+     "p75": 0.589,
+     "min": 0.526,
+     "max": 0.891
+    },
+    "max_in_flight_histogram": {
+     "3": 4,
+     "4": 26
+    },
+    "result_codes": {
+     "get 2xx": 150,
+     "get 404": 120,
+     "put_im 2xx": 30,
+     "put_im 412:PreconditionFailed": 90,
+     "put_inm 2xx": 30,
+     "put_inm 412:PreconditionFailed": 90
+    },
+    "examples": [],
+    "versioning": "suspended",
+    "versioning_actual": "Suspended",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 1.3
+   },
+   {
+    "workload": "cdelete",
+    "via": "single",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 7,
+    "non_linearizable_rounds_lenient": 7,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": 7,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 700,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.575,
+     "p25": 0.553,
+     "p75": 0.581,
+     "min": 0.537,
+     "max": 0.783
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "delete_im 2xx": 38,
+     "delete_im 404:NoSuchKey": 82,
+     "get 404": 150,
+     "put 2xx": 30
+    },
+    "examples": [
+     [
+      "op0 c0 put [0,751]us -> ok",
+      "op4 c3 delete_im [3009,6080]us -> 404",
+      "op1 c0 delete_im [3186,4539]us -> ok",
+      "op3 c2 delete_im [3373,5736]us -> ok",
+      "op2 c1 delete_im [3557,5436]us -> 404",
+      "op5 c0 get [5270,8641]us -> ok read=wNone",
+      "op8 c3 get [6642,8984]us -> ok read=wNone",
+      "op7 c2 get [7024,8294]us -> ok read=wNone",
+      "op6 c1 get [7403,8468]us -> ok read=wNone",
+      "op9 c0 get [9583,10113]us -> ok read=wNone"
+     ],
+     [
+      "op0 c0 put [0,811]us -> ok",
+      "op4 c3 delete_im [3227,5961]us -> ok",
+      "op2 c1 delete_im [3408,6839]us -> 404",
+      "op1 c0 delete_im [3605,5274]us -> 404",
+      "op3 c2 delete_im [3792,4609]us -> ok",
+      "op5 c2 get [5129,8077]us -> ok read=wNone",
+      "op6 c0 get [5809,7740]us -> ok read=wNone",
+      "op7 c3 get [6505,8669]us -> ok read=wNone",
+      "op8 c1 get [7372,8825]us -> ok read=wNone",
+      "op9 c0 get [9412,9937]us -> ok read=wNone"
+     ],
+     [
+      "op0 c0 put [0,792]us -> ok",
+      "op4 c3 delete_im [3020,5388]us -> 404",
+      "op1 c0 delete_im [3186,4519]us -> ok",
+      "op3 c2 delete_im [3375,6057]us -> ok",
+      "op2 c1 delete_im [3563,6784]us -> 404",
+      "op5 c0 get [5015,8516]us -> ok read=wNone",
+      "op6 c3 get [5923,8050]us -> ok read=wNone",
+      "op7 c2 get [6602,8879]us -> ok read=wNone",
+      "op8 c1 get [7321,8697]us -> ok read=wNone",
+      "op9 c0 get [9509,10011]us -> ok read=wNone"
+     ]
+    ],
+    "versioning": "suspended",
+    "versioning_actual": "Suspended",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 0.4
+   },
+   {
+    "workload": "churn",
+    "via": "single",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": null,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 1874,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.552,
+     "p25": 0.542,
+     "p75": 0.569,
+     "min": 0.511,
+     "max": 0.794
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "delete 2xx": 30,
+     "delete_im 2xx": 17,
+     "delete_im 404:NoSuchKey": 23,
+     "get 2xx": 161,
+     "get 404": 229,
+     "put_im 2xx": 7,
+     "put_im 404:NoSuchKey": 52,
+     "put_im 412:PreconditionFailed": 5,
+     "put_inm 2xx": 61,
+     "put_inm 412:PreconditionFailed": 165
+    },
+    "examples": [],
+    "versioning": "suspended",
+    "versioning_actual": "Suspended",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 0.9
+   },
+   {
+    "workload": "churn-nocd",
+    "via": "single",
+    "rounds": 30,
+    "writers": 4,
+    "seed": 0,
+    "payload_bytes": 0,
+    "non_linearizable_rounds": 0,
+    "non_linearizable_rounds_lenient": 0,
+    "inconclusive_rounds": 0,
+    "no_contention_rounds": 0,
+    "evaluable_rounds": 30,
+    "multi_winner_rounds": null,
+    "unknown_outcome_ops": 0,
+    "rounds_with_unknown_outcome": 0,
+    "unsupported_ops": 0,
+    "states_explored": 1844,
+    "gate_broken_rounds": 0,
+    "send_spread_ms": {
+     "n": 30,
+     "median": 0.554,
+     "p25": 0.542,
+     "p75": 0.569,
+     "min": 0.517,
+     "max": 0.802
+    },
+    "max_in_flight_histogram": {
+     "4": 30
+    },
+    "result_codes": {
+     "delete 2xx": 67,
+     "get 2xx": 159,
+     "get 404": 231,
+     "put_im 2xx": 3,
+     "put_im 404:NoSuchKey": 56,
+     "put_im 412:PreconditionFailed": 8,
+     "put_inm 2xx": 60,
+     "put_inm 412:PreconditionFailed": 166
+    },
+    "examples": [],
+    "versioning": "suspended",
+    "versioning_actual": "Suspended",
+    "probe_passes": true,
+    "delete_probe": {
+     "wrong_etag": "412",
+     "object_kept_after_wrong_etag": true,
+     "right_etag": "ok",
+     "same_etag_again": "404",
+     "if_match_honoured": true
+    },
+    "seconds": 0.9
+   }
+  ],
+  "version": "1.11.0",
+  "build": {
+   "kind": "native",
+   "binary": "build/plain-versitygw-1.11.0/versitygw",
+   "sha256": "4237872477bf5f010c96d114ef9209554a42ef437d61d72cc837dd8267f4cb3f"
+  }
+ },
+ "run": {
+  "schema": 3,
+  "status": "complete",
+  "started": "2026-12-21T15:33:25+00:00",
+  "ended": "2026-12-21T15:33:46+00:00",
+  "experiment": "concurrency",
+  "argv": [
+   "--stores",
+   "versity",
+   "--tag",
+   "versity"
+  ],
+  "suspended_s": 0.0
+ }
+}

@@ -1,0 +1,194 @@
+{
+ "store": "seaweedfs-4.51",
+ "experiment": "multipart_create",
+ "platform": {
+  "os": "Linux",
+  "kernel": "7.0.0-1021-gcp",
+  "machine": "x86_64",
+  "cpus": 8,
+  "python": "3.12.3",
+  "container": "none (Google Compute Engine VM n2-standard-8 linux/amd64)",
+  "cpu_quota": "",
+  "image": "",
+  "sandbox": false,
+  "switch_interval_s": 0.005,
+  "power": {},
+  "libraries": {
+   "boto3": "1.43.62",
+   "botocore": "1.43.62",
+   "s3transfer": "0.19.2",
+   "urllib3": "2.7.0",
+   "hypothesis": "6.122.3"
+  },
+  "harness": {
+   "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+   "runner": "tiebreak/experiments/replication.py",
+   "runner_sha256": "afbb70940418b179379202fd0d63f7afdcf8683666fe176b9043fae459b3b834"
+  }
+ },
+ "cells": [
+  {
+   "writers": 4,
+   "rounds_per_trial": 50,
+   "trials": 5,
+   "trials_failed": 0,
+   "per_trial": [
+    49,
+    49,
+    49,
+    49,
+    49
+   ],
+   "per_trial_evaluated": [
+    50,
+    50,
+    50,
+    50,
+    50
+   ],
+   "events": 245,
+   "rounds": 250,
+   "rounds_attempted": 250,
+   "rate": 0.98,
+   "trials_used": 5,
+   "mean_rate": 0.9800000000000001,
+   "pooled_rate": 0.98,
+   "ci95": [
+    0.9540437045850131,
+    0.9914278020553485
+   ],
+   "ci_method": "Wilson, pooled rounds (the trials do not differ)",
+   "t95": [
+    0.9800000000000001,
+    0.9800000000000001
+   ],
+   "wilson95": [
+    0.9540437045850131,
+    0.9914278020553485
+   ],
+   "design_effect": 0.0,
+   "min_rate": 0.98,
+   "max_rate": 0.98,
+   "versions": [
+    "4.51 [4.51 (pre-fix #12208)]"
+   ],
+   "builds": [
+    {
+     "kind": "native",
+     "binary": "build/bin-seaweedfs-4.51/weed",
+     "sha256": "5ed5e2a5e95b4435ccae5074782b37fa1a7c87f98b4451fbf6e668046a372f84"
+    }
+   ],
+   "per_trial_detail": [
+    {
+     "versioning": "Enabled",
+     "winners_per_round": {
+      "1": 1,
+      "4": 49
+     },
+     "rounds_with_error": 0,
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.806,
+      "p25": 0.562,
+      "p75": 1.06,
+      "min": 0.146,
+      "max": 1.53
+     },
+     "rounds_with_a_late_send": 0
+    },
+    {
+     "versioning": "Enabled",
+     "winners_per_round": {
+      "1": 1,
+      "4": 49
+     },
+     "rounds_with_error": 0,
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.785,
+      "p25": 0.602,
+      "p75": 0.989,
+      "min": 0.305,
+      "max": 1.561
+     },
+     "rounds_with_a_late_send": 0
+    },
+    {
+     "versioning": "Enabled",
+     "winners_per_round": {
+      "1": 1,
+      "4": 49
+     },
+     "rounds_with_error": 0,
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.837,
+      "p25": 0.692,
+      "p75": 1.095,
+      "min": 0.236,
+      "max": 1.725
+     },
+     "rounds_with_a_late_send": 0
+    },
+    {
+     "versioning": "Enabled",
+     "winners_per_round": {
+      "1": 1,
+      "4": 48,
+      "3": 1
+     },
+     "rounds_with_error": 0,
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.805,
+      "p25": 0.537,
+      "p75": 1.029,
+      "min": 0.135,
+      "max": 2.675
+     },
+     "rounds_with_a_late_send": 0
+    },
+    {
+     "versioning": "Enabled",
+     "winners_per_round": {
+      "1": 1,
+      "4": 48,
+      "2": 1
+     },
+     "rounds_with_error": 0,
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.74,
+      "p25": 0.51,
+      "p75": 0.975,
+      "min": 0.145,
+      "max": 3.471
+     },
+     "rounds_with_a_late_send": 0
+    }
+   ]
+  }
+ ],
+ "version": "4.51 [4.51 (pre-fix #12208)]",
+ "run": {
+  "schema": 3,
+  "status": "complete",
+  "started": "2026-12-21T15:58:54+00:00",
+  "ended": "2026-12-21T16:00:51+00:00",
+  "experiment": "replication",
+  "argv": [
+   "--store",
+   "seaweedfs-4.51",
+   "--experiment",
+   "multipart_create",
+   "--trials",
+   "5",
+   "--rounds",
+   "50",
+   "--writers",
+   "4"
+  ],
+  "suspended_s": 0.0
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "cloudserver": {
+  "store": "cloudserver",
+  "version": "CloudServer 9.5.5",
+  "build": {
+   "kind": "image",
+   "image": "ghcr.io/scality/cloudserver:9.5.5",
+   "image_id": "sha256:d4bacb4665468fa902fc9c99346c09c2c01d5e1745db200118cfca8595e98709",
+   "repo_digests": [
+    "ghcr.io/scality/cloudserver@sha256:d4bacb4665468fa902fc9c99346c09c2c01d5e1745db200118cfca8595e98709"
+   ],
+   "architecture": "amd64"
+  },
+  "platform": {
+   "os": "Linux",
+   "kernel": "7.0.0-1021-gcp",
+   "machine": "x86_64",
+   "cpus": 8,
+   "python": "3.12.3",
+   "container": "none (Google Compute Engine VM n2-standard-8 linux/amd64)",
+   "cpu_quota": "",
+   "image": "",
+   "sandbox": false,
+   "switch_interval_s": 0.005,
+   "power": {},
+   "libraries": {
+    "boto3": "1.43.62",
+    "botocore": "1.43.62",
+    "s3transfer": "0.19.2",
+    "urllib3": "2.7.0",
+    "hypothesis": "6.122.3"
+   },
+   "harness": {
+    "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+    "runner": "tiebreak/experiments/baselines.py",
+    "runner_sha256": "1d8d164c6032d0259b5a196d0fee02e650cd75edc49811bb31758b07a6cd37ae"
+   }
+  },
+  "status": "complete",
+  "repeats": 10,
+  "probe_pass_runs": 0,
+  "msst_runs_with_any_failure": 10,
+  "msst_per_test": {
+   "test_put_object_if_match_success": {
+    "pass": 10
+   },
+   "test_put_object_if_match_fails": {
+    "fail": 10,
+    "example: fail: DID NOT RAISE": 1
+   },
+   "test_put_object_if_none_match_success": {
+    "pass": 10
+   },
+   "test_put_object_if_none_match_fails": {
+    "fail": 10,
+    "example: fail: DID NOT RAISE": 1
+   },
+   "test_put_object_if_match_and_if_none_match": {
+    "fail": 10,
+    "example: fail: DID NOT RAISE": 1
+   },
+   "test_put_object_conditional_on_new_object": {
+    "pass": 10
+   },
+   "test_complete_multipart_upload_if_match_success": {
+    "pass": 10
+   },
+   "test_complete_multipart_upload_if_match_fail": {
+    "fail": 10,
+    "example: fail: DID NOT RAISE": 1
+   },
+   "test_complete_multipart_upload_if_none_match_success": {
+    "pass": 10
+   },
+   "test_complete_multipart_upload_if_none_match_fail": {
+    "fail": 10,
+    "example: fail: DID NOT RAISE": 1
+   },
+   "test_object_locking": {
+    "pass (sub-checks it prints as failed, return value ignored)": 10
+   }
+  }
+ },
+ "run": {
+  "schema": 3,
+  "status": "complete",
+  "started": "2026-12-21T16:24:47+00:00",
+  "ended": "2026-12-21T16:24:57+00:00",
+  "experiment": "baselines",
+  "argv": [
+   "--stores",
+   "cloudserver"
+  ],
+  "suspended_s": 0.0
+ }
+}

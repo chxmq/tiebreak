@@ -1,0 +1,270 @@
+{
+ "platform": {
+  "os": "Linux",
+  "kernel": "7.0.0-1021-gcp",
+  "machine": "aarch64",
+  "cpus": 8,
+  "python": "3.12.3",
+  "container": "none (Google Compute Engine VM c4a-standard-8 linux/arm64)",
+  "cpu_quota": "",
+  "image": "",
+  "sandbox": false,
+  "switch_interval_s": 0.005,
+  "power": {},
+  "libraries": {
+   "boto3": "1.43.62",
+   "botocore": "1.43.62",
+   "s3transfer": "0.19.2",
+   "urllib3": "2.7.0",
+   "hypothesis": "6.122.3"
+  },
+  "harness": {
+   "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+   "runner": "tiebreak/experiments/checker_validation.py",
+   "runner_sha256": "0068e742f40e6be7ab38745a1aef30b1137a93eec7edffbde1b7d168151167b0"
+  }
+ },
+ "brute_force": {
+  "strict": {
+   "histories": 20000,
+   "non_linearizable": 9210,
+   "disagreements": 0,
+   "seed": 20261124,
+   "histories_by_length": {
+    "1": 1801,
+    "2": 1853,
+    "3": 1803,
+    "4": 3609,
+    "5": 5481,
+    "6": 5453
+   },
+   "first_disagreement": null
+  },
+  "lenient": {
+   "histories": 20000,
+   "non_linearizable": 8616,
+   "disagreements": 0,
+   "seed": 20261124,
+   "histories_by_length": {
+    "1": 1801,
+    "2": 1853,
+    "3": 1803,
+    "4": 3609,
+    "5": 5481,
+    "6": 5453
+   },
+   "first_disagreement": null
+  }
+ },
+ "toy_controls": {
+  "correct": {
+   "cells": [
+    {
+     "workload": "create",
+     "via": "single",
+     "rounds": 20,
+     "non_linearizable_rounds": 0,
+     "non_linearizable_rounds_lenient": 0,
+     "inconclusive_rounds": 0,
+     "no_contention_rounds": 0,
+     "unknown_outcome_ops": 0
+    },
+    {
+     "workload": "create",
+     "via": "multipart",
+     "rounds": 20,
+     "non_linearizable_rounds": 0,
+     "non_linearizable_rounds_lenient": 0,
+     "inconclusive_rounds": 0,
+     "no_contention_rounds": 0,
+     "unknown_outcome_ops": 0
+    },
+    {
+     "workload": "cas",
+     "via": "single",
+     "rounds": 20,
+     "non_linearizable_rounds": 0,
+     "non_linearizable_rounds_lenient": 0,
+     "inconclusive_rounds": 0,
+     "no_contention_rounds": 0,
+     "unknown_outcome_ops": 0
+    },
+    {
+     "workload": "cas",
+     "via": "multipart",
+     "rounds": 20,
+     "non_linearizable_rounds": 0,
+     "non_linearizable_rounds_lenient": 0,
+     "inconclusive_rounds": 0,
+     "no_contention_rounds": 0,
+     "unknown_outcome_ops": 0
+    },
+    {
+     "workload": "mixed",
+     "via": "single",
+     "rounds": 20,
+     "non_linearizable_rounds": 0,
+     "non_linearizable_rounds_lenient": 0,
+     "inconclusive_rounds": 0,
+     "no_contention_rounds": 0,
+     "unknown_outcome_ops": 0
+    },
+    {
+     "workload": "mixed",
+     "via": "multipart",
+     "rounds": 20,
+     "non_linearizable_rounds": 0,
+     "non_linearizable_rounds_lenient": 0,
+     "inconclusive_rounds": 0,
+     "no_contention_rounds": 0,
+     "unknown_outcome_ops": 0
+    },
+    {
+     "workload": "cdelete",
+     "via": "single",
+     "rounds": 20,
+     "non_linearizable_rounds": 0,
+     "non_linearizable_rounds_lenient": 0,
+     "inconclusive_rounds": 0,
+     "no_contention_rounds": 0,
+     "unknown_outcome_ops": 0
+    },
+    {
+     "workload": "churn",
+     "via": "single",
+     "rounds": 20,
+     "non_linearizable_rounds": 0,
+     "non_linearizable_rounds_lenient": 0,
+     "inconclusive_rounds": 0,
+     "no_contention_rounds": 0,
+     "unknown_outcome_ops": 0
+    },
+    {
+     "workload": "churn-nocd",
+     "via": "single",
+     "rounds": 20,
+     "non_linearizable_rounds": 0,
+     "non_linearizable_rounds_lenient": 0,
+     "inconclusive_rounds": 0,
+     "no_contention_rounds": 0,
+     "unknown_outcome_ops": 0
+    }
+   ],
+   "rounds": 180,
+   "flagged_strict": 0,
+   "flagged_lenient": 0
+  },
+  "racy": {
+   "cells": [
+    {
+     "workload": "create",
+     "via": "single",
+     "rounds": 20,
+     "non_linearizable_rounds": 20,
+     "non_linearizable_rounds_lenient": 20,
+     "inconclusive_rounds": 0,
+     "no_contention_rounds": 0,
+     "unknown_outcome_ops": 0
+    },
+    {
+     "workload": "create",
+     "via": "multipart",
+     "rounds": 20,
+     "non_linearizable_rounds": 20,
+     "non_linearizable_rounds_lenient": 20,
+     "inconclusive_rounds": 0,
+     "no_contention_rounds": 0,
+     "unknown_outcome_ops": 0
+    },
+    {
+     "workload": "cas",
+     "via": "single",
+     "rounds": 20,
+     "non_linearizable_rounds": 20,
+     "non_linearizable_rounds_lenient": 20,
+     "inconclusive_rounds": 0,
+     "no_contention_rounds": 0,
+     "unknown_outcome_ops": 0
+    },
+    {
+     "workload": "cas",
+     "via": "multipart",
+     "rounds": 20,
+     "non_linearizable_rounds": 20,
+     "non_linearizable_rounds_lenient": 20,
+     "inconclusive_rounds": 0,
+     "no_contention_rounds": 0,
+     "unknown_outcome_ops": 0
+    },
+    {
+     "workload": "mixed",
+     "via": "single",
+     "rounds": 20,
+     "non_linearizable_rounds": 20,
+     "non_linearizable_rounds_lenient": 20,
+     "inconclusive_rounds": 0,
+     "no_contention_rounds": 0,
+     "unknown_outcome_ops": 0
+    },
+    {
+     "workload": "mixed",
+     "via": "multipart",
+     "rounds": 20,
+     "non_linearizable_rounds": 20,
+     "non_linearizable_rounds_lenient": 20,
+     "inconclusive_rounds": 0,
+     "no_contention_rounds": 0,
+     "unknown_outcome_ops": 0
+    },
+    {
+     "workload": "cdelete",
+     "via": "single",
+     "rounds": 20,
+     "non_linearizable_rounds": 20,
+     "non_linearizable_rounds_lenient": 20,
+     "inconclusive_rounds": 0,
+     "no_contention_rounds": 0,
+     "unknown_outcome_ops": 0
+    },
+    {
+     "workload": "churn",
+     "via": "single",
+     "rounds": 20,
+     "non_linearizable_rounds": 20,
+     "non_linearizable_rounds_lenient": 20,
+     "inconclusive_rounds": 0,
+     "no_contention_rounds": 0,
+     "unknown_outcome_ops": 0
+    },
+    {
+     "workload": "churn-nocd",
+     "via": "single",
+     "rounds": 20,
+     "non_linearizable_rounds": 20,
+     "non_linearizable_rounds_lenient": 20,
+     "inconclusive_rounds": 0,
+     "no_contention_rounds": 0,
+     "unknown_outcome_ops": 0
+    }
+   ],
+   "rounds": 180,
+   "flagged_strict": 180,
+   "flagged_lenient": 180
+  }
+ },
+ "seconds": 84.1,
+ "run": {
+  "schema": 3,
+  "status": "complete",
+  "started": "2026-12-21T17:44:55+00:00",
+  "ended": "2026-12-21T17:46:19+00:00",
+  "experiment": "checker_validation",
+  "argv": [
+   "--histories",
+   "20000",
+   "--rounds",
+   "20"
+  ],
+  "suspended_s": 0.0
+ }
+}

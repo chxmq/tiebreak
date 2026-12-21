@@ -1,0 +1,404 @@
+{
+ "region": "ap-southeast-2",
+ "rounds": 15,
+ "started": "2026-11-13T19:11:20.551449+00:00",
+ "probe_passes": true,
+ "conformance": [
+  {
+   "id": "C1",
+   "check": "PutObject If-Match on missing key",
+   "expected": "404",
+   "observed": "404",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C2",
+   "check": "CompleteMultipartUpload If-Match on missing key",
+   "expected": "404",
+   "observed": "404",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C3",
+   "check": "PutObject If-Match(old etag) when current version is a delete marker",
+   "expected": "404",
+   "observed": "404",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C4",
+   "check": "PutObject If-None-Match:* when current version is a delete marker",
+   "expected": "200",
+   "observed": "200",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C5",
+   "check": "CompleteMultipartUpload If-None-Match:* when current version is a delete marker",
+   "expected": "200",
+   "observed": "200",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C6",
+   "check": "CopyObject If-None-Match:* onto existing destination",
+   "expected": "412",
+   "observed": "412",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C7",
+   "check": "CopyObject If-Match(wrong etag) onto existing destination",
+   "expected": "412",
+   "observed": "412",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C8",
+   "check": "CopyObject If-Match(current etag) onto existing destination",
+   "expected": "200",
+   "observed": "200",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C9",
+   "check": "CopyObject If-Match onto missing destination",
+   "expected": "404",
+   "observed": "404",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C10",
+   "check": "DeleteObject If-Match(wrong etag)",
+   "expected": "412",
+   "observed": "412",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C11",
+   "check": "DeleteObject If-Match(current etag)",
+   "expected": "204",
+   "observed": "204",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C12",
+   "check": "DeleteObject If-Match:* when current version is a delete marker",
+   "expected": "404",
+   "observed": "404",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C13",
+   "check": "DeleteObjects with mismatched per-object ETag",
+   "expected": "error-element",
+   "observed": "error-element",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C14",
+   "check": "CompleteMultipartUpload If-None-Match:* onto existing object",
+   "expected": "412",
+   "observed": "412",
+   "side_effect_ok": true,
+   "ok": true
+  }
+ ],
+ "conditional_delete_plain": {
+  "sequential": {
+   "ok->404": 5
+  },
+  "wrong_etag": {
+   "rounds": 3,
+   "rounds_where_wrong_etag_delete_succeeded_or_object_lost": 0
+  },
+  "concurrent_2": {
+   "rounds": 15,
+   "writers": 2,
+   "rounds_with_multiple_successful_deletes": 0,
+   "successes_per_round_histogram": {
+    "1": 15
+   },
+   "delete_markers_in_multi_success_rounds (versioning Enabled)": {}
+  },
+  "concurrent_8": {
+   "rounds": 15,
+   "writers": 8,
+   "rounds_with_multiple_successful_deletes": 0,
+   "successes_per_round_histogram": {
+    "1": 15
+   },
+   "delete_markers_in_multi_success_rounds (versioning Enabled)": {}
+  }
+ },
+ "conditional_delete_ver": {
+  "sequential": {
+   "ok->404": 5
+  },
+  "wrong_etag": {
+   "rounds": 3,
+   "rounds_where_wrong_etag_delete_succeeded_or_object_lost": 0
+  },
+  "concurrent_2": {
+   "rounds": 15,
+   "writers": 2,
+   "rounds_with_multiple_successful_deletes": 0,
+   "successes_per_round_histogram": {
+    "1": 15
+   },
+   "delete_markers_in_multi_success_rounds (versioning Enabled)": {}
+  },
+  "concurrent_8": {
+   "rounds": 15,
+   "writers": 8,
+   "rounds_with_multiple_successful_deletes": 0,
+   "successes_per_round_histogram": {
+    "1": 15
+   },
+   "delete_markers_in_multi_success_rounds (versioning Enabled)": {}
+  }
+ },
+ "conditional_delete_susp": {
+  "sequential": {
+   "ok->404": 5
+  },
+  "wrong_etag": {
+   "rounds": 3,
+   "rounds_where_wrong_etag_delete_succeeded_or_object_lost": 0
+  },
+  "concurrent_2": {
+   "rounds": 15,
+   "writers": 2,
+   "rounds_with_multiple_successful_deletes": 0,
+   "successes_per_round_histogram": {
+    "1": 15
+   },
+   "delete_markers_in_multi_success_rounds (versioning Enabled)": {}
+  },
+  "concurrent_8": {
+   "rounds": 15,
+   "writers": 8,
+   "rounds_with_multiple_successful_deletes": 0,
+   "successes_per_round_histogram": {
+    "1": 15
+   },
+   "delete_markers_in_multi_success_rounds (versioning Enabled)": {}
+  }
+ },
+ "versionid_ver_single": {
+  "rounds": 15,
+  "writers": 4,
+  "list_etag": false,
+  "rounds_with_multiple_successful_deletes": 0,
+  "successes_per_round_histogram": {
+   "0": 15
+  }
+ },
+ "section_errors": {
+  "versionid_ver_list#1": "ReadTimeoutError: Read timeout on endpoint URL: \"https://ism-validation-o-ver-c823cc67.s3.ap-southeast-2.amazonaws.com/vdel-bca05d4852\""
+ },
+ "versionid_ver_list": {
+  "rounds": 15,
+  "writers": 4,
+  "list_etag": true,
+  "rounds_with_multiple_successful_deletes": 0,
+  "successes_per_round_histogram": {
+   "0": 15
+  }
+ },
+ "versionid_susp_null": {
+  "rounds": 15,
+  "writers": 4,
+  "list_etag": false,
+  "rounds_with_multiple_successful_deletes": 0,
+  "successes_per_round_histogram": {
+   "0": 15
+  }
+ },
+ "histories_ver_create_single": {
+  "workload": "create",
+  "via": "single",
+  "rounds": 10,
+  "writers": 4,
+  "non_linearizable_rounds": 0,
+  "inconclusive_rounds": 0,
+  "multi_winner_rounds": 0,
+  "unknown_outcome_ops": 0,
+  "unsupported_ops": 0,
+  "states_explored": 90,
+  "result_codes": {
+   "get 2xx": 50,
+   "put_inm 2xx": 10,
+   "put_inm 412:PreconditionFailed": 30
+  },
+  "lenient_412_on_missing": false
+ },
+ "histories_ver_create_multipart": {
+  "workload": "create",
+  "via": "multipart",
+  "rounds": 10,
+  "writers": 4,
+  "non_linearizable_rounds": 0,
+  "inconclusive_rounds": 0,
+  "multi_winner_rounds": 0,
+  "unknown_outcome_ops": 0,
+  "unsupported_ops": 0,
+  "states_explored": 90,
+  "result_codes": {
+   "get 2xx": 50,
+   "put_inm 2xx": 10,
+   "put_inm 412:PreconditionFailed": 30
+  },
+  "lenient_412_on_missing": false
+ },
+ "histories_ver_cas_single": {
+  "workload": "cas",
+  "via": "single",
+  "rounds": 10,
+  "writers": 4,
+  "non_linearizable_rounds": 0,
+  "inconclusive_rounds": 0,
+  "multi_winner_rounds": null,
+  "unknown_outcome_ops": 0,
+  "unsupported_ops": 0,
+  "states_explored": 140,
+  "result_codes": {
+   "get 2xx": 90,
+   "put 2xx": 10,
+   "put_im 2xx": 10,
+   "put_im 409:ConditionalRequestConflict": 13,
+   "put_im 412:PreconditionFailed": 17
+  },
+  "lenient_412_on_missing": false
+ },
+ "histories_ver_cas_multipart": {
+  "workload": "cas",
+  "via": "multipart",
+  "rounds": 10,
+  "writers": 4,
+  "non_linearizable_rounds": 0,
+  "inconclusive_rounds": 0,
+  "multi_winner_rounds": null,
+  "unknown_outcome_ops": 0,
+  "unsupported_ops": 0,
+  "states_explored": 140,
+  "result_codes": {
+   "get 2xx": 90,
+   "put 2xx": 10,
+   "put_im 2xx": 10,
+   "put_im 409:ConditionalRequestConflict": 11,
+   "put_im 412:PreconditionFailed": 19
+  },
+  "lenient_412_on_missing": false
+ },
+ "histories_ver_churn_single": {
+  "workload": "churn",
+  "via": "single",
+  "rounds": 10,
+  "writers": 4,
+  "non_linearizable_rounds": 0,
+  "inconclusive_rounds": 0,
+  "multi_winner_rounds": null,
+  "unknown_outcome_ops": 0,
+  "unsupported_ops": 0,
+  "states_explored": 265,
+  "result_codes": {
+   "delete 2xx": 10,
+   "delete_im 2xx": 11,
+   "delete_im 404:NoSuchKey": 3,
+   "delete_im 412:PreconditionFailed": 1,
+   "get 2xx": 64,
+   "get 404": 66,
+   "put_im 2xx": 15,
+   "put_im 404:NoSuchKey": 8,
+   "put_im 412:PreconditionFailed": 8,
+   "put_inm 2xx": 26,
+   "put_inm 409:ConditionalRequestConflict": 1,
+   "put_inm 412:PreconditionFailed": 37
+  },
+  "lenient_412_on_missing": false
+ },
+ "histories_plain_mixed_single": {
+  "workload": "mixed",
+  "via": "single",
+  "rounds": 10,
+  "writers": 4,
+  "non_linearizable_rounds": 0,
+  "inconclusive_rounds": 0,
+  "multi_winner_rounds": null,
+  "unknown_outcome_ops": 0,
+  "unsupported_ops": 0,
+  "states_explored": 170,
+  "result_codes": {
+   "get 2xx": 61,
+   "get 404": 29,
+   "put_im 2xx": 28,
+   "put_im 409:ConditionalRequestConflict": 2,
+   "put_im 412:PreconditionFailed": 21,
+   "put_inm 2xx": 10,
+   "put_inm 412:PreconditionFailed": 19
+  },
+  "lenient_412_on_missing": false
+ },
+ "lost_update": {
+  "rounds": 30,
+  "both_acknowledged": 19,
+  "acked_update_bytes_in_no_version": 0,
+  "read_errors": 0,
+  "checksum_mismatch_versions": 0,
+  "outcomes": {
+   "unknown/ok": 11,
+   "ok/ok": 19
+  }
+ },
+ "object_lock": {
+  "plain_upload": {
+   "mode": "GOVERNANCE",
+   "legal_hold": null,
+   "retain_until_set": true
+  },
+  "legal_hold_OFF_header": {
+   "mode": null,
+   "legal_hold": "OFF",
+   "retain_until_set": false
+  },
+  "legal_hold_ON_header": {
+   "mode": null,
+   "legal_hold": "ON",
+   "retain_until_set": false
+  },
+  "explicit_GOVERNANCE_2d": {
+   "mode": "GOVERNANCE",
+   "legal_hold": null,
+   "retain_until_set": true
+  },
+  "delete_locked_version_without_bypass": "denied (403 AccessDenied)",
+  "hold_then_bypass_delete_target": {
+   "mode": null,
+   "legal_hold": "ON",
+   "retain_until_set": false
+  },
+  "delete_version_under_legal_hold_with_bypass": "denied (403 AccessDenied)",
+  "suspend_versioning_on_lock_bucket": "denied (409 InvalidBucketState)",
+  "delete_locked_version_with_bypass": "allowed"
+ },
+ "cleanup": {
+  "ism-validation-o-plain-c823cc67": "deleted",
+  "ism-validation-o-ver-c823cc67": "deleted",
+  "ism-validation-o-susp-c823cc67": "deleted",
+  "ism-validation-o-lock-c823cc67": "deleted"
+ }
+}

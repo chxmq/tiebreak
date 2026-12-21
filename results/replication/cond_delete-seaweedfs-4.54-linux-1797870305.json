@@ -1,0 +1,433 @@
+{
+ "store": "seaweedfs-4.54",
+ "experiment": "cond_delete",
+ "platform": {
+  "os": "Linux",
+  "kernel": "7.0.0-1021-gcp",
+  "machine": "aarch64",
+  "cpus": 8,
+  "python": "3.12.3",
+  "container": "none (Google Compute Engine VM c4a-standard-8 linux/arm64)",
+  "cpu_quota": "",
+  "image": "",
+  "sandbox": false,
+  "switch_interval_s": 0.005,
+  "power": {},
+  "libraries": {
+   "boto3": "1.43.62",
+   "botocore": "1.43.62",
+   "s3transfer": "0.19.2",
+   "urllib3": "2.7.0",
+   "hypothesis": "6.122.3"
+  },
+  "harness": {
+   "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+   "runner": "tiebreak/experiments/replication.py",
+   "runner_sha256": "afbb70940418b179379202fd0d63f7afdcf8683666fe176b9043fae459b3b834"
+  }
+ },
+ "cells": [
+  {
+   "writers": 2,
+   "rounds_per_trial": 50,
+   "trials": 5,
+   "trials_failed": 0,
+   "per_trial": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "per_trial_evaluated": [
+    50,
+    50,
+    50,
+    50,
+    50
+   ],
+   "events": 0,
+   "rounds": 250,
+   "rounds_attempted": 250,
+   "rate": 0.0,
+   "trials_used": 5,
+   "mean_rate": 0.0,
+   "pooled_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.015133847249623387
+   ],
+   "ci_method": "Wilson, pooled rounds (the trials do not differ)",
+   "t95": [
+    0.0,
+    0.0
+   ],
+   "wilson95": [
+    0.0,
+    0.015133847249623387
+   ],
+   "design_effect": null,
+   "min_rate": 0.0,
+   "max_rate": 0.0,
+   "versions": [
+    "4.54 [4.54 @ 5ef99c1d8]"
+   ],
+   "builds": [
+    {
+     "kind": "native",
+     "binary": "build/bin-seaweedfs-4.54/weed",
+     "sha256": "d7dd63d66fcf5e7911a60db62934c12472611443ccc0ca54019e94c1835f2b83"
+    }
+   ],
+   "per_trial_detail": [
+    {
+     "rounds": 50,
+     "writers": 2,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "answers": {
+      "412": 50,
+      "ok": 50
+     },
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "delete_markers_in_multi_success_rounds (versioning Enabled)": {},
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.053,
+      "p25": 0.022,
+      "p75": 0.056,
+      "min": 0.009,
+      "max": 0.064
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0,
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "writers": 2,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "answers": {
+      "412": 50,
+      "ok": 50
+     },
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "delete_markers_in_multi_success_rounds (versioning Enabled)": {},
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.054,
+      "p25": 0.021,
+      "p75": 0.057,
+      "min": 0.012,
+      "max": 0.069
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0,
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "writers": 2,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "answers": {
+      "412": 50,
+      "ok": 50
+     },
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "delete_markers_in_multi_success_rounds (versioning Enabled)": {},
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.055,
+      "p25": 0.016,
+      "p75": 0.057,
+      "min": 0.01,
+      "max": 0.062
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0,
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "writers": 2,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "answers": {
+      "412": 50,
+      "ok": 50
+     },
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "delete_markers_in_multi_success_rounds (versioning Enabled)": {},
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.056,
+      "p25": 0.015,
+      "p75": 0.059,
+      "min": 0.007,
+      "max": 0.064
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0,
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "writers": 2,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "answers": {
+      "412": 50,
+      "ok": 50
+     },
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "delete_markers_in_multi_success_rounds (versioning Enabled)": {},
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.026,
+      "p25": 0.014,
+      "p75": 0.058,
+      "min": 0.012,
+      "max": 0.067
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0,
+     "versioning": "Enabled"
+    }
+   ]
+  },
+  {
+   "writers": 8,
+   "rounds_per_trial": 50,
+   "trials": 5,
+   "trials_failed": 0,
+   "per_trial": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "per_trial_evaluated": [
+    50,
+    50,
+    50,
+    50,
+    50
+   ],
+   "events": 0,
+   "rounds": 250,
+   "rounds_attempted": 250,
+   "rate": 0.0,
+   "trials_used": 5,
+   "mean_rate": 0.0,
+   "pooled_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.015133847249623387
+   ],
+   "ci_method": "Wilson, pooled rounds (the trials do not differ)",
+   "t95": [
+    0.0,
+    0.0
+   ],
+   "wilson95": [
+    0.0,
+    0.015133847249623387
+   ],
+   "design_effect": null,
+   "min_rate": 0.0,
+   "max_rate": 0.0,
+   "versions": [
+    "4.54 [4.54 @ 5ef99c1d8]"
+   ],
+   "builds": [
+    {
+     "kind": "native",
+     "binary": "build/bin-seaweedfs-4.54/weed",
+     "sha256": "d7dd63d66fcf5e7911a60db62934c12472611443ccc0ca54019e94c1835f2b83"
+    }
+   ],
+   "per_trial_detail": [
+    {
+     "rounds": 50,
+     "writers": 8,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "answers": {
+      "412": 350,
+      "ok": 50
+     },
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "delete_markers_in_multi_success_rounds (versioning Enabled)": {},
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.897,
+      "p25": 0.765,
+      "p75": 1.081,
+      "min": 0.416,
+      "max": 1.961
+     },
+     "rounds_with_a_late_send": 1,
+     "rounds_with_gate_broken": 0,
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "writers": 8,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "answers": {
+      "412": 350,
+      "ok": 50
+     },
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "delete_markers_in_multi_success_rounds (versioning Enabled)": {},
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.886,
+      "p25": 0.705,
+      "p75": 1.085,
+      "min": 0.412,
+      "max": 1.853
+     },
+     "rounds_with_a_late_send": 1,
+     "rounds_with_gate_broken": 0,
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "writers": 8,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "answers": {
+      "412": 350,
+      "ok": 50
+     },
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "delete_markers_in_multi_success_rounds (versioning Enabled)": {},
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.866,
+      "p25": 0.742,
+      "p75": 1.07,
+      "min": 0.347,
+      "max": 2.221
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0,
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "writers": 8,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "answers": {
+      "412": 350,
+      "ok": 50
+     },
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "delete_markers_in_multi_success_rounds (versioning Enabled)": {},
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.919,
+      "p25": 0.717,
+      "p75": 1.052,
+      "min": 0.294,
+      "max": 1.518
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0,
+     "versioning": "Enabled"
+    },
+    {
+     "rounds": 50,
+     "writers": 8,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "answers": {
+      "412": 350,
+      "ok": 50
+     },
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "delete_markers_in_multi_success_rounds (versioning Enabled)": {},
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.896,
+      "p25": 0.655,
+      "p75": 1.076,
+      "min": 0.369,
+      "max": 1.47
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0,
+     "versioning": "Enabled"
+    }
+   ]
+  }
+ ],
+ "version": "4.54 [4.54 @ 5ef99c1d8]",
+ "run": {
+  "schema": 3,
+  "status": "complete",
+  "started": "2026-12-21T16:25:05+00:00",
+  "ended": "2026-12-21T16:58:12+00:00",
+  "experiment": "replication",
+  "argv": [
+   "--store",
+   "seaweedfs-4.54",
+   "--experiment",
+   "cond_delete",
+   "--trials",
+   "5",
+   "--rounds",
+   "50",
+   "--writers",
+   "2",
+   "8"
+  ],
+  "suspended_s": 0.0
+ }
+}

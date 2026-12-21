@@ -1,0 +1,90 @@
+{
+ "platform": {
+  "os": "Linux",
+  "kernel": "7.0.0-1021-gcp",
+  "machine": "x86_64",
+  "cpus": 8,
+  "python": "3.12.3",
+  "container": "none (Google Compute Engine VM n2-standard-8 linux/amd64)",
+  "cpu_quota": "",
+  "image": "",
+  "sandbox": false,
+  "switch_interval_s": 0.005,
+  "power": {},
+  "libraries": {
+   "boto3": "1.43.62",
+   "botocore": "1.43.62",
+   "s3transfer": "0.19.2",
+   "urllib3": "2.7.0",
+   "hypothesis": "6.122.3"
+  },
+  "harness": {
+   "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+   "runner": "tiebreak/experiments/practitioner_race.py",
+   "runner_sha256": "7e1f5047cfbc3a618c2ca4e6b77ea04d28ce0ae0f6d8bc727f5e73f0cf9be4ef"
+  }
+ },
+ "test_source": "versitygw e42ae7a tests/conditionalrace",
+ "suite_commit": "e42ae7a",
+ "suite_dirty": false,
+ "suite_status": [],
+ "go_version": "go version go1.27.4 linux/amd64",
+ "stores": {
+  "cloudserver": {
+   "version": "CloudServer 9.5.5",
+   "store_version": "CloudServer 9.5.5",
+   "buckets": {
+    "off": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "fail",
+       "untrusted_output": [
+        "conditional_race_test.go:238: duplicate create-only put: want 412, got <nil>"
+       ]
+      },
+      "TestLiveIfMatchRace": {
+       "result": "fail",
+       "untrusted_output": [
+        "conditional_race_test.go:307: expected exactly 1\u00d72xx + 31\u00d7412 among 32 classified observers, got 32\u00d72xx + 0\u00d7412"
+       ]
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "fail",
+       "untrusted_output": [
+        "conditional_race_test.go:340: expected exactly 1\u00d72xx + 31\u00d7412 among 32 classified observers, got 32\u00d72xx + 0\u00d7412"
+       ]
+      }
+     },
+     "exit_code": 1,
+     "untrusted_stderr_tail": [],
+     "versioning": "created by the test"
+    },
+    "enabled": {
+     "tests": {
+      "TestLiveSequentialRoundTrip": {
+       "result": "fail",
+       "untrusted_output": [
+        "conditional_race_test.go:238: duplicate create-only put: want 412, got <nil>"
+       ]
+      },
+      "TestLiveIfMatchRace": {
+       "result": "fail",
+       "untrusted_output": [
+        "conditional_race_test.go:307: expected exactly 1\u00d72xx + 31\u00d7412 among 32 classified observers, got 32\u00d72xx + 0\u00d7412"
+       ]
+      },
+      "TestLiveIfNoneMatchRace": {
+       "result": "fail",
+       "untrusted_output": [
+        "conditional_race_test.go:340: expected exactly 1\u00d72xx + 31\u00d7412 among 32 classified observers, got 32\u00d72xx + 0\u00d7412"
+       ]
+      }
+     },
+     "exit_code": 1,
+     "untrusted_stderr_tail": [],
+     "versioning": "Enabled"
+    }
+   }
+  }
+ }
+}

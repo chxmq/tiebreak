@@ -1,0 +1,413 @@
+{
+ "versity": {
+  "store": "versity",
+  "status": "complete",
+  "platform": {
+   "os": "Linux",
+   "kernel": "7.0.0-1021-gcp",
+   "machine": "x86_64",
+   "cpus": 8,
+   "python": "3.12.3",
+   "container": "none (Google Compute Engine VM n2-standard-8 linux/amd64)",
+   "cpu_quota": "",
+   "image": "",
+   "sandbox": false,
+   "switch_interval_s": 0.005,
+   "power": {},
+   "libraries": {
+    "boto3": "1.43.62",
+    "botocore": "1.43.62",
+    "s3transfer": "0.19.2",
+    "urllib3": "2.7.0",
+    "hypothesis": "6.122.3"
+   },
+   "harness": {
+    "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+    "runner": "tiebreak/experiments/conditional_delete.py",
+    "runner_sha256": "2cd59236c89d6f9ce8b4a5e51c25a784d87a93fceb50a661e2896967b85081f2"
+   }
+  },
+  "cells": [
+   {
+    "versioning": "off",
+    "actual": "off",
+    "sequential": {
+     "ok->404": 20
+    },
+    "wrong_etag_control": {
+     "rounds": 10,
+     "rounds_where_wrong_etag_delete_succeeded_or_object_lost": 0
+    },
+    "concurrent_2": {
+     "rounds": 50,
+     "writers": 2,
+     "rounds_with_multiple_successful_deletes": 21,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "answers": {
+      "404": 25,
+      "412": 4,
+      "ok": 71
+     },
+     "successes_per_round_histogram": {
+      "2": 21,
+      "1": 29
+     },
+     "delete_markers_in_multi_success_rounds (versioning Enabled)": {},
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.203,
+      "p25": 0.139,
+      "p75": 0.233,
+      "min": 0.092,
+      "max": 0.804
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0
+    },
+    "concurrent_4": {
+     "rounds": 50,
+     "writers": 4,
+     "rounds_with_multiple_successful_deletes": 29,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "answers": {
+      "404": 101,
+      "412": 5,
+      "ok": 94
+     },
+     "successes_per_round_histogram": {
+      "2": 17,
+      "1": 21,
+      "4": 3,
+      "3": 9
+     },
+     "delete_markers_in_multi_success_rounds (versioning Enabled)": {},
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.634,
+      "p25": 0.557,
+      "p75": 0.733,
+      "min": 0.405,
+      "max": 3.159
+     },
+     "rounds_with_a_late_send": 2,
+     "rounds_with_gate_broken": 0
+    },
+    "concurrent_8": {
+     "rounds": 50,
+     "writers": 8,
+     "rounds_with_multiple_successful_deletes": 10,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "answers": {
+      "404": 337,
+      "412": 2,
+      "ok": 61
+     },
+     "successes_per_round_histogram": {
+      "2": 9,
+      "1": 40,
+      "3": 1
+     },
+     "delete_markers_in_multi_success_rounds (versioning Enabled)": {},
+     "send_spread_ms": {
+      "n": 50,
+      "median": 3.135,
+      "p25": 2.643,
+      "p75": 3.856,
+      "min": 1.771,
+      "max": 6.393
+     },
+     "rounds_with_a_late_send": 37,
+     "rounds_with_gate_broken": 0
+    },
+    "delete_vs_update": {
+     "rounds": 50,
+     "both_succeeded": 0,
+     "acked_update_hidden": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "outcomes(update,delete)": {
+      "404/ok": 50
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.524,
+      "p25": 0.491,
+      "p75": 0.582,
+      "min": 0.414,
+      "max": 1.298
+     },
+     "rounds_with_a_late_send": 6,
+     "rounds_with_gate_broken": 0
+    }
+   },
+   {
+    "versioning": "enabled",
+    "actual": "Enabled",
+    "sequential": {
+     "ok->404": 20
+    },
+    "wrong_etag_control": {
+     "rounds": 10,
+     "rounds_where_wrong_etag_delete_succeeded_or_object_lost": 0
+    },
+    "concurrent_2": {
+     "rounds": 50,
+     "writers": 2,
+     "rounds_with_multiple_successful_deletes": 37,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "answers": {
+      "404": 13,
+      "ok": 87
+     },
+     "successes_per_round_histogram": {
+      "2": 37,
+      "1": 13
+     },
+     "delete_markers_in_multi_success_rounds (versioning Enabled)": {
+      "1": 37
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.228,
+      "p25": 0.173,
+      "p75": 0.246,
+      "min": 0.107,
+      "max": 0.356
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0
+    },
+    "concurrent_4": {
+     "rounds": 50,
+     "writers": 4,
+     "rounds_with_multiple_successful_deletes": 39,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "answers": {
+      "404": 47,
+      "ok": 153
+     },
+     "successes_per_round_histogram": {
+      "4": 28,
+      "3": 8,
+      "1": 11,
+      "2": 3
+     },
+     "delete_markers_in_multi_success_rounds (versioning Enabled)": {
+      "1": 38,
+      "2": 1
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.601,
+      "p25": 0.517,
+      "p75": 0.663,
+      "min": 0.345,
+      "max": 1.115
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0
+    },
+    "concurrent_8": {
+     "rounds": 50,
+     "writers": 8,
+     "rounds_with_multiple_successful_deletes": 18,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "answers": {
+      "404": 322,
+      "ok": 78
+     },
+     "successes_per_round_histogram": {
+      "1": 32,
+      "3": 7,
+      "2": 10,
+      "5": 1
+     },
+     "delete_markers_in_multi_success_rounds (versioning Enabled)": {
+      "1": 17,
+      "2": 1
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 2.946,
+      "p25": 1.573,
+      "p75": 3.495,
+      "min": 0.934,
+      "max": 6.169
+     },
+     "rounds_with_a_late_send": 18,
+     "rounds_with_gate_broken": 0
+    },
+    "delete_vs_update": {
+     "rounds": 50,
+     "both_succeeded": 23,
+     "acked_update_hidden": 1,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "outcomes(update,delete)": {
+      "404/ok": 27,
+      "ok/ok": 23
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.574,
+      "p25": 0.527,
+      "p75": 0.919,
+      "min": 0.475,
+      "max": 2.024
+     },
+     "rounds_with_a_late_send": 12,
+     "rounds_with_gate_broken": 0
+    }
+   },
+   {
+    "versioning": "suspended",
+    "actual": "Suspended",
+    "sequential": {
+     "ok->404": 20
+    },
+    "wrong_etag_control": {
+     "rounds": 10,
+     "rounds_where_wrong_etag_delete_succeeded_or_object_lost": 0
+    },
+    "concurrent_2": {
+     "rounds": 50,
+     "writers": 2,
+     "rounds_with_multiple_successful_deletes": 21,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "answers": {
+      "404": 29,
+      "ok": 71
+     },
+     "successes_per_round_histogram": {
+      "2": 21,
+      "1": 29
+     },
+     "delete_markers_in_multi_success_rounds (versioning Enabled)": {},
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.229,
+      "p25": 0.14,
+      "p75": 0.255,
+      "min": 0.084,
+      "max": 0.454
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0
+    },
+    "concurrent_4": {
+     "rounds": 50,
+     "writers": 4,
+     "rounds_with_multiple_successful_deletes": 28,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "answers": {
+      "404": 110,
+      "ok": 90
+     },
+     "successes_per_round_histogram": {
+      "4": 1,
+      "1": 22,
+      "3": 10,
+      "2": 17
+     },
+     "delete_markers_in_multi_success_rounds (versioning Enabled)": {},
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.672,
+      "p25": 0.595,
+      "p75": 0.781,
+      "min": 0.428,
+      "max": 1.901
+     },
+     "rounds_with_a_late_send": 4,
+     "rounds_with_gate_broken": 0
+    },
+    "concurrent_8": {
+     "rounds": 50,
+     "writers": 8,
+     "rounds_with_multiple_successful_deletes": 13,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "answers": {
+      "404": 336,
+      "ok": 64
+     },
+     "successes_per_round_histogram": {
+      "2": 12,
+      "1": 37,
+      "3": 1
+     },
+     "delete_markers_in_multi_success_rounds (versioning Enabled)": {},
+     "send_spread_ms": {
+      "n": 50,
+      "median": 3.13,
+      "p25": 2.672,
+      "p75": 3.545,
+      "min": 1.612,
+      "max": 8.795
+     },
+     "rounds_with_a_late_send": 33,
+     "rounds_with_gate_broken": 0
+    },
+    "delete_vs_update": {
+     "rounds": 50,
+     "both_succeeded": 0,
+     "acked_update_hidden": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "outcomes(update,delete)": {
+      "404/ok": 50
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.579,
+      "p25": 0.534,
+      "p75": 0.691,
+      "min": 0.444,
+      "max": 1.588
+     },
+     "rounds_with_a_late_send": 11,
+     "rounds_with_gate_broken": 0
+    }
+   }
+  ],
+  "version": "1.11.0",
+  "build": {
+   "kind": "native",
+   "binary": "build/plain-versitygw-1.11.0/versitygw",
+   "sha256": "dbcb871ac92f9abdb5d9f283116a27369ea0b3622f25cc0fdaaf1882d1980666"
+  }
+ },
+ "run": {
+  "schema": 3,
+  "status": "complete",
+  "started": "2026-12-21T16:01:56+00:00",
+  "ended": "2026-12-21T16:02:05+00:00",
+  "experiment": "conditional_delete",
+  "argv": [
+   "--stores",
+   "versity",
+   "--rounds",
+   "50",
+   "--tag",
+   "linux"
+  ],
+  "suspended_s": 0.0
+ }
+}

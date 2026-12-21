@@ -1,0 +1,198 @@
+{
+ "versity": {
+  "store": "versity",
+  "status": "complete",
+  "platform": {
+   "os": "Linux",
+   "kernel": "7.0.0-1021-gcp",
+   "machine": "x86_64",
+   "cpus": 8,
+   "python": "3.12.3",
+   "container": "none (Google Compute Engine VM n2-standard-8 linux/amd64)",
+   "cpu_quota": "",
+   "image": "",
+   "sandbox": false,
+   "switch_interval_s": 0.005,
+   "power": {},
+   "libraries": {
+    "boto3": "1.43.62",
+    "botocore": "1.43.62",
+    "s3transfer": "0.19.2",
+    "urllib3": "2.7.0",
+    "hypothesis": "6.122.3"
+   },
+   "harness": {
+    "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+    "runner": "tiebreak/experiments/new_surfaces.py",
+    "runner_sha256": "b9fec5f70c4ad8326ddc1fbe9fa0633ed4f9acb1a364109c127bee3d30ae5c79"
+   }
+  },
+  "cells": [
+   {
+    "versioning": "off",
+    "single_client": {
+     "copy_create_second": "412",
+     "copy_cas_stale": "412",
+     "batch_delete_second": "refused",
+     "sequential_correct": true
+    },
+    "copy_create": {
+     "rounds": 30,
+     "writers": 4,
+     "rounds_with_multiple_winners": 0,
+     "rounds_evaluated": 30,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "winners_histogram": {
+      "1": 30
+     },
+     "send_spread_ms": {
+      "n": 30,
+      "median": 0.666,
+      "p25": 0.532,
+      "p75": 0.751,
+      "min": 0.393,
+      "max": 1.554
+     },
+     "rounds_with_a_late_send": 1
+    },
+    "copy_cas": {
+     "rounds": 30,
+     "writers": 4,
+     "rounds_with_multiple_winners": 0,
+     "rounds_evaluated": 30,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "winners_histogram": {
+      "1": 30
+     },
+     "send_spread_ms": {
+      "n": 30,
+      "median": 0.617,
+      "p25": 0.497,
+      "p75": 0.721,
+      "min": 0.366,
+      "max": 1.522
+     },
+     "rounds_with_a_late_send": 0
+    },
+    "batch_delete": {
+     "rounds": 30,
+     "writers": 4,
+     "rounds_with_multiple_successes": 12,
+     "rounds_evaluated": 30,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "successes_histogram": {
+      "1": 18,
+      "2": 11,
+      "3": 1
+     },
+     "send_spread_ms": {
+      "n": 30,
+      "median": 0.343,
+      "p25": 0.282,
+      "p75": 0.384,
+      "min": 0.171,
+      "max": 1.805
+     },
+     "rounds_with_a_late_send": 1
+    }
+   },
+   {
+    "versioning": "enabled",
+    "single_client": {
+     "copy_create_second": "412",
+     "copy_cas_stale": "412",
+     "batch_delete_second": "refused",
+     "sequential_correct": true
+    },
+    "copy_create": {
+     "rounds": 30,
+     "writers": 4,
+     "rounds_with_multiple_winners": 0,
+     "rounds_evaluated": 30,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "winners_histogram": {
+      "1": 30
+     },
+     "send_spread_ms": {
+      "n": 30,
+      "median": 0.636,
+      "p25": 0.596,
+      "p75": 0.716,
+      "min": 0.472,
+      "max": 2.229
+     },
+     "rounds_with_a_late_send": 0
+    },
+    "copy_cas": {
+     "rounds": 30,
+     "writers": 4,
+     "rounds_with_multiple_winners": 0,
+     "rounds_evaluated": 30,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "winners_histogram": {
+      "1": 30
+     },
+     "send_spread_ms": {
+      "n": 30,
+      "median": 0.694,
+      "p25": 0.614,
+      "p75": 0.767,
+      "min": 0.456,
+      "max": 1.151
+     },
+     "rounds_with_a_late_send": 0
+    },
+    "batch_delete": {
+     "rounds": 30,
+     "writers": 4,
+     "rounds_with_multiple_successes": 25,
+     "rounds_evaluated": 30,
+     "rounds_with_error": 0,
+     "rounds_setup_failed": 0,
+     "successes_histogram": {
+      "2": 6,
+      "4": 13,
+      "1": 5,
+      "3": 6
+     },
+     "send_spread_ms": {
+      "n": 30,
+      "median": 0.31,
+      "p25": 0.27,
+      "p75": 0.35,
+      "min": 0.188,
+      "max": 1.37
+     },
+     "rounds_with_a_late_send": 1
+    }
+   }
+  ],
+  "version": "1.11.0",
+  "build": {
+   "kind": "native",
+   "binary": "build/plain-versitygw-1.11.0/versitygw",
+   "sha256": "dbcb871ac92f9abdb5d9f283116a27369ea0b3622f25cc0fdaaf1882d1980666"
+  }
+ },
+ "run": {
+  "schema": 3,
+  "status": "complete",
+  "started": "2026-12-21T16:02:05+00:00",
+  "ended": "2026-12-21T16:02:09+00:00",
+  "experiment": "new_surfaces",
+  "argv": [
+   "--stores",
+   "versity",
+   "--rounds",
+   "30",
+   "--tag",
+   "linux"
+  ],
+  "suspended_s": 0.0
+ }
+}

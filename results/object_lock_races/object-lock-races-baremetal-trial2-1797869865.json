@@ -1,0 +1,6540 @@
+{
+ "seed": 2,
+ "versity-1.12.0": {
+  "store": "versity-1.12.0",
+  "status": "complete",
+  "platform": {
+   "os": "Linux",
+   "kernel": "5.15.0-139-generic",
+   "machine": "x86_64",
+   "cpus": 48,
+   "python": "3.12.13",
+   "container": "none (bare-metal Lenovo ThinkStation P920, 2x Intel Xeon Gold 5118, 125 GB, Ubuntu 20.04; pinned to CPUs 0-11,24-35; load at start 0.34)",
+   "cpu_quota": "",
+   "image": "",
+   "sandbox": false,
+   "switch_interval_s": 0.005,
+   "power": {},
+   "libraries": {
+    "boto3": "1.43.62",
+    "botocore": "1.43.62",
+    "s3transfer": "0.19.2",
+    "urllib3": "2.7.0",
+    "hypothesis": "6.122.3"
+   },
+   "harness": {
+    "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+    "runner": "tiebreak/experiments/object_lock_races.py",
+    "runner_sha256": "669b4afd9ec7c40d86e5bc077edf629aea6cebdec195aa5f0266c001fd1f9867"
+   }
+  },
+  "protect": {
+   "hold": {
+    "sequential": {
+     "delete_then_lock": {
+      "ok then error:404:NoSuchVersion; version lost": 5
+     },
+     "lock_then_delete": {
+      "ok then error:403:AccessDenied; version present": 5
+     },
+     "correct": true
+    },
+    "rounds": [
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.77802,
+      "gap_err_ms": 0.5878065,
+      "latency_lock_ms": 2.667524,
+      "latency_delete_ms": 2.301714,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.30791,
+      "gap_err_ms": 0.167914,
+      "latency_lock_ms": 2.108589,
+      "latency_delete_ms": 3.056338,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.214354,
+      "gap_err_ms": 0.2319075,
+      "latency_lock_ms": 1.971649,
+      "latency_delete_ms": 2.805668,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.35484,
+      "gap_err_ms": 0.2020745,
+      "latency_lock_ms": 1.865598,
+      "latency_delete_ms": 2.849909,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.7896,
+      "gap_err_ms": 0.599113,
+      "latency_lock_ms": 4.458103,
+      "latency_delete_ms": 4.660371,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.230285,
+      "gap_err_ms": 0.2489405,
+      "latency_lock_ms": 2.425385,
+      "latency_delete_ms": 3.165694,
+      "lock": "error:500:InternalError",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.532233,
+      "gap_err_ms": 0.7370555,
+      "latency_lock_ms": 2.214582,
+      "latency_delete_ms": 3.413287,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.905491,
+      "gap_err_ms": 0.7836045,
+      "latency_lock_ms": 2.010217,
+      "latency_delete_ms": 3.576152,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.738355,
+      "gap_err_ms": 0.619081,
+      "latency_lock_ms": 1.981084,
+      "latency_delete_ms": 3.369613,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.663874,
+      "gap_err_ms": 0.698178,
+      "latency_lock_ms": 2.057431,
+      "latency_delete_ms": 3.370858,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.848899,
+      "gap_err_ms": 0.6510345,
+      "latency_lock_ms": 1.91039,
+      "latency_delete_ms": 3.234321,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.740193,
+      "gap_err_ms": 0.6184065,
+      "latency_lock_ms": 1.97478,
+      "latency_delete_ms": 3.364997,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.816694,
+      "gap_err_ms": 0.6231535,
+      "latency_lock_ms": 2.703009,
+      "latency_delete_ms": 2.384577,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.78229,
+      "gap_err_ms": 0.5857845,
+      "latency_lock_ms": 2.418727,
+      "latency_delete_ms": 2.768438,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.221792,
+      "gap_err_ms": 0.2381135,
+      "latency_lock_ms": 2.024193,
+      "latency_delete_ms": 2.70921,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.796831,
+      "gap_err_ms": 0.601092,
+      "latency_lock_ms": 1.977428,
+      "latency_delete_ms": 3.235932,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.22416,
+      "gap_err_ms": 0.239948,
+      "latency_lock_ms": 2.06612,
+      "latency_delete_ms": 2.951622,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.228136,
+      "gap_err_ms": 0.244124,
+      "latency_lock_ms": 2.119031,
+      "latency_delete_ms": 2.99293,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.746264,
+      "gap_err_ms": 0.6247035,
+      "latency_lock_ms": 1.89143,
+      "latency_delete_ms": 3.285444,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.839502,
+      "gap_err_ms": 0.6399205,
+      "latency_lock_ms": 1.954586,
+      "latency_delete_ms": 3.44815,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.240033,
+      "gap_err_ms": 0.2470555,
+      "latency_lock_ms": 2.182857,
+      "latency_delete_ms": 2.886661,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.744866,
+      "gap_err_ms": 0.621194,
+      "latency_lock_ms": 1.959772,
+      "latency_delete_ms": 3.360531,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.220878,
+      "gap_err_ms": 0.248584,
+      "latency_lock_ms": 2.099218,
+      "latency_delete_ms": 2.976899,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.294033,
+      "gap_err_ms": 0.1778515,
+      "latency_lock_ms": 2.12549,
+      "latency_delete_ms": 3.067135,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.200072,
+      "gap_err_ms": 0.2251175,
+      "latency_lock_ms": 2.182107,
+      "latency_delete_ms": 3.040171,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.732539,
+      "gap_err_ms": 0.6225915,
+      "latency_lock_ms": 2.163325,
+      "latency_delete_ms": 3.547928,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.192311,
+      "gap_err_ms": 0.2158435,
+      "latency_lock_ms": 2.201923,
+      "latency_delete_ms": 3.045845,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.285626,
+      "gap_err_ms": 0.1706245,
+      "latency_lock_ms": 2.001145,
+      "latency_delete_ms": 2.933984,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.671337,
+      "gap_err_ms": 0.6946485,
+      "latency_lock_ms": 2.903875,
+      "latency_delete_ms": 3.055758,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.331218,
+      "gap_err_ms": 0.1729825,
+      "latency_lock_ms": 1.929301,
+      "latency_delete_ms": 2.929759,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.16985,
+      "gap_err_ms": 0.192022,
+      "latency_lock_ms": 2.159521,
+      "latency_delete_ms": 2.976356,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.573768,
+      "gap_err_ms": 0.712051,
+      "latency_lock_ms": 1.980082,
+      "latency_delete_ms": 3.18829,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.691623,
+      "gap_err_ms": 0.7238235,
+      "latency_lock_ms": 2.920227,
+      "latency_delete_ms": 3.068544,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.21969,
+      "gap_err_ms": 0.2380475,
+      "latency_lock_ms": 2.006159,
+      "latency_delete_ms": 2.879413,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.736095,
+      "gap_err_ms": 0.6150445,
+      "latency_lock_ms": 1.99977,
+      "latency_delete_ms": 3.389189,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.774048,
+      "gap_err_ms": 0.6536575,
+      "latency_lock_ms": 1.804797,
+      "latency_delete_ms": 3.231511,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.535317,
+      "gap_err_ms": 0.6732125,
+      "latency_lock_ms": 2.228613,
+      "latency_delete_ms": 3.425809,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.057723,
+      "gap_err_ms": 0.2375545,
+      "latency_lock_ms": 2.098655,
+      "latency_delete_ms": 2.830406,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.321104,
+      "gap_err_ms": 0.161866,
+      "latency_lock_ms": 1.964796,
+      "latency_delete_ms": 2.942087,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.282244,
+      "gap_err_ms": 0.167203,
+      "latency_lock_ms": 1.976283,
+      "latency_delete_ms": 2.895901,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.730494,
+      "gap_err_ms": 0.611084,
+      "latency_lock_ms": 2.019226,
+      "latency_delete_ms": 3.213351,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.224635,
+      "gap_err_ms": 0.236373,
+      "latency_lock_ms": 2.203931,
+      "latency_delete_ms": 2.89524,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 1.693943,
+      "gap_err_ms": 0.5644605,
+      "latency_lock_ms": 2.167157,
+      "latency_delete_ms": 1.965777,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.242486,
+      "gap_err_ms": 0.2496935,
+      "latency_lock_ms": 2.042064,
+      "latency_delete_ms": 2.934729,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.217157,
+      "gap_err_ms": 0.2305245,
+      "latency_lock_ms": 2.084325,
+      "latency_delete_ms": 2.95011,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.732162,
+      "gap_err_ms": 0.6114045,
+      "latency_lock_ms": 2.853273,
+      "latency_delete_ms": 3.068266,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.22785,
+      "gap_err_ms": 0.252,
+      "latency_lock_ms": 2.061262,
+      "latency_delete_ms": 2.933302,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.870343,
+      "gap_err_ms": 0.6707275,
+      "latency_lock_ms": 1.928717,
+      "latency_delete_ms": 3.262045,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.290336,
+      "gap_err_ms": 0.177641,
+      "latency_lock_ms": 2.079377,
+      "latency_delete_ms": 3.011982,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.794939,
+      "gap_err_ms": 0.613651,
+      "latency_lock_ms": 1.982102,
+      "latency_delete_ms": 3.238197,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.219551,
+      "gap_err_ms": 0.2311185,
+      "latency_lock_ms": 2.152112,
+      "latency_delete_ms": 3.019536,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.823861,
+      "gap_err_ms": 0.6316095,
+      "latency_lock_ms": 2.239917,
+      "latency_delete_ms": 3.525781,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.16671,
+      "gap_err_ms": 0.1898955,
+      "latency_lock_ms": 3.026117,
+      "latency_delete_ms": 2.634176,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.804576,
+      "gap_err_ms": 0.612612,
+      "latency_lock_ms": 2.758488,
+      "latency_delete_ms": 2.428536,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.83661,
+      "gap_err_ms": 0.644529,
+      "latency_lock_ms": 1.903994,
+      "latency_delete_ms": 3.203832,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.198169,
+      "gap_err_ms": 0.2233425,
+      "latency_lock_ms": 2.130221,
+      "latency_delete_ms": 2.794019,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.794715,
+      "gap_err_ms": 0.5908715,
+      "latency_lock_ms": 2.096557,
+      "latency_delete_ms": 3.363657,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.225778,
+      "gap_err_ms": 0.245669,
+      "latency_lock_ms": 2.247161,
+      "latency_delete_ms": 2.93748,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.220693,
+      "gap_err_ms": 0.2335225,
+      "latency_lock_ms": 2.217993,
+      "latency_delete_ms": 3.087264,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.55776,
+      "gap_err_ms": 0.694169,
+      "latency_lock_ms": 2.239653,
+      "latency_delete_ms": 3.451369,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.220004,
+      "gap_err_ms": 0.233389,
+      "latency_lock_ms": 2.16587,
+      "latency_delete_ms": 2.853898,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.153402,
+      "gap_err_ms": 0.1712855,
+      "latency_lock_ms": 2.247888,
+      "latency_delete_ms": 3.054244,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.179492,
+      "gap_err_ms": 0.198474,
+      "latency_lock_ms": 2.207245,
+      "latency_delete_ms": 3.038686,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.219182,
+      "gap_err_ms": 0.232551,
+      "latency_lock_ms": 2.161099,
+      "latency_delete_ms": 3.017678,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.325183,
+      "gap_err_ms": 0.1677995,
+      "latency_lock_ms": 2.12633,
+      "latency_delete_ms": 3.118075,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.285376,
+      "gap_err_ms": 0.17111,
+      "latency_lock_ms": 2.109289,
+      "latency_delete_ms": 3.076283,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.729969,
+      "gap_err_ms": 0.6136945,
+      "latency_lock_ms": 1.987769,
+      "latency_delete_ms": 3.391746,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.276205,
+      "gap_err_ms": 0.160631,
+      "latency_lock_ms": 2.00752,
+      "latency_delete_ms": 2.949955,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.155316,
+      "gap_err_ms": 0.1757995,
+      "latency_lock_ms": 2.100672,
+      "latency_delete_ms": 2.917842,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.193826,
+      "gap_err_ms": 0.208878,
+      "latency_lock_ms": 3.977935,
+      "latency_delete_ms": 5.193917,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.713111,
+      "gap_err_ms": 0.605972,
+      "latency_lock_ms": 1.875357,
+      "latency_delete_ms": 3.249944,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.17359,
+      "gap_err_ms": 0.1966545,
+      "latency_lock_ms": 2.172278,
+      "latency_delete_ms": 2.811986,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.20309,
+      "gap_err_ms": 0.233019,
+      "latency_lock_ms": 1.99391,
+      "latency_delete_ms": 2.837725,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.153706,
+      "gap_err_ms": 0.172236,
+      "latency_lock_ms": 1.972345,
+      "latency_delete_ms": 2.780997,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.711134,
+      "gap_err_ms": 0.602959,
+      "latency_lock_ms": 1.872871,
+      "latency_delete_ms": 3.048494,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.197366,
+      "gap_err_ms": 0.2271075,
+      "latency_lock_ms": 1.999989,
+      "latency_delete_ms": 2.839416,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.809712,
+      "gap_err_ms": 0.616807,
+      "latency_lock_ms": 2.350005,
+      "latency_delete_ms": 3.624392,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.211724,
+      "gap_err_ms": 0.1348645,
+      "latency_lock_ms": 1.995037,
+      "latency_delete_ms": 2.692529,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.219385,
+      "gap_err_ms": 0.236269,
+      "latency_lock_ms": 2.000193,
+      "latency_delete_ms": 2.843351,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.238522,
+      "gap_err_ms": 0.249949,
+      "latency_lock_ms": 2.397351,
+      "latency_delete_ms": 3.096875,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.609628,
+      "gap_err_ms": 0.701057,
+      "latency_lock_ms": 2.14069,
+      "latency_delete_ms": 3.42673,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.286394,
+      "gap_err_ms": 0.170357,
+      "latency_lock_ms": 2.009476,
+      "latency_delete_ms": 2.949982,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.177218,
+      "gap_err_ms": 0.1959415,
+      "latency_lock_ms": 2.430176,
+      "latency_delete_ms": 3.066602,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.35976,
+      "gap_err_ms": 0.201781,
+      "latency_lock_ms": 2.047932,
+      "latency_delete_ms": 2.871878,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.283929,
+      "gap_err_ms": 0.1683385,
+      "latency_lock_ms": 1.982419,
+      "latency_delete_ms": 2.917394,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.737173,
+      "gap_err_ms": 0.6159455,
+      "latency_lock_ms": 2.13875,
+      "latency_delete_ms": 3.527873,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.293712,
+      "gap_err_ms": 0.180508,
+      "latency_lock_ms": 1.958213,
+      "latency_delete_ms": 2.899986,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.833023,
+      "gap_err_ms": 0.62645,
+      "latency_lock_ms": 2.703551,
+      "latency_delete_ms": 2.39986,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.277393,
+      "gap_err_ms": 0.296831,
+      "latency_lock_ms": 2.197889,
+      "latency_delete_ms": 2.944943,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.808072,
+      "gap_err_ms": 0.621972,
+      "latency_lock_ms": 2.784149,
+      "latency_delete_ms": 2.454974,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.228353,
+      "gap_err_ms": 0.2477205,
+      "latency_lock_ms": 2.074716,
+      "latency_delete_ms": 2.946537,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.818744,
+      "gap_err_ms": 0.622584,
+      "latency_lock_ms": 2.839382,
+      "latency_delete_ms": 2.516179,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.79917,
+      "gap_err_ms": 0.66024,
+      "latency_lock_ms": 1.931089,
+      "latency_delete_ms": 3.388815,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.19954,
+      "gap_err_ms": 0.226469,
+      "latency_lock_ms": 2.007226,
+      "latency_delete_ms": 2.861968,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 1.525322,
+      "gap_err_ms": 0.5538385,
+      "latency_lock_ms": 1.988357,
+      "latency_delete_ms": 1.942618,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.748178,
+      "gap_err_ms": 0.6257575,
+      "latency_lock_ms": 2.03407,
+      "latency_delete_ms": 3.441066,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.769647,
+      "gap_err_ms": 0.5782705,
+      "latency_lock_ms": 2.018471,
+      "latency_delete_ms": 3.287248,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.67245,
+      "gap_err_ms": 0.6940045,
+      "latency_lock_ms": 2.051663,
+      "latency_delete_ms": 3.373953,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.834801,
+      "gap_err_ms": 0.6335975,
+      "latency_lock_ms": 2.267369,
+      "latency_delete_ms": 3.567741,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.740936,
+      "gap_err_ms": 0.62113,
+      "latency_lock_ms": 1.975673,
+      "latency_delete_ms": 3.368527,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     }
+    ],
+    "summary": {
+     "rounds": 100,
+     "both_ok": 21,
+     "lock_ok_version_gone": 21,
+     "delete_ok_version_present": 0,
+     "codes": {
+      "error:404:NoSuchVersion/ok": 12,
+      "error:500:InternalError/ok": 1,
+      "ok/error:403:AccessDenied": 66,
+      "ok/ok": 21
+     },
+     "realised_gap_ms": {
+      "n": 100,
+      "median": -0.315,
+      "p25": -0.744,
+      "p75": -0.22,
+      "min": -0.905,
+      "max": 1.694
+     }
+    },
+    "by_gap": {
+     "0.0": {
+      "rounds": 50,
+      "both_ok": 11,
+      "lock_ok_version_gone": 11,
+      "delete_ok_version_present": 0,
+      "codes": {
+       "error:404:NoSuchVersion/ok": 10,
+       "ok/error:403:AccessDenied": 29,
+       "ok/ok": 11
+      },
+      "realised_gap_ms": {
+       "n": 50,
+       "median": -0.743,
+       "p25": -0.805,
+       "p75": -0.672,
+       "min": -0.905,
+       "max": -0.058
+      }
+     },
+     "0.5": {
+      "rounds": 50,
+      "both_ok": 10,
+      "lock_ok_version_gone": 10,
+      "delete_ok_version_present": 0,
+      "codes": {
+       "error:404:NoSuchVersion/ok": 2,
+       "error:500:InternalError/ok": 1,
+       "ok/error:403:AccessDenied": 37,
+       "ok/ok": 10
+      },
+      "realised_gap_ms": {
+       "n": 50,
+       "median": -0.221,
+       "p25": -0.277,
+       "p75": -0.198,
+       "min": -0.36,
+       "max": 1.694
+      }
+     }
+    }
+   },
+   "retention": {
+    "sequential": {
+     "delete_then_lock": {
+      "ok then error:404:NoSuchVersion; version lost": 5
+     },
+     "lock_then_delete": {
+      "ok then error:403:AccessDenied; version present": 5
+     },
+     "correct": true
+    },
+    "rounds": [
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.634784,
+      "gap_err_ms": 0.662209,
+      "latency_lock_ms": 2.017297,
+      "latency_delete_ms": 3.129257,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.171983,
+      "gap_err_ms": 0.1953065,
+      "latency_lock_ms": 2.160377,
+      "latency_delete_ms": 2.777788,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.310895,
+      "gap_err_ms": 0.155415,
+      "latency_lock_ms": 2.361742,
+      "latency_delete_ms": 2.129628,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.174969,
+      "gap_err_ms": 0.195222,
+      "latency_lock_ms": 2.609329,
+      "latency_delete_ms": 2.327618,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.381082,
+      "gap_err_ms": 0.2239025,
+      "latency_lock_ms": 2.791954,
+      "latency_delete_ms": 2.592061,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 1.541874,
+      "gap_err_ms": 0.577363,
+      "latency_lock_ms": 2.020879,
+      "latency_delete_ms": 1.850918,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.219522,
+      "gap_err_ms": 0.23584,
+      "latency_lock_ms": 2.24234,
+      "latency_delete_ms": 2.928967,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.737468,
+      "gap_err_ms": 0.614499,
+      "latency_lock_ms": 2.154598,
+      "latency_delete_ms": 3.362995,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.322344,
+      "gap_err_ms": 0.1642565,
+      "latency_lock_ms": 2.119036,
+      "latency_delete_ms": 2.912862,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.21987,
+      "gap_err_ms": 0.235835,
+      "latency_lock_ms": 2.197915,
+      "latency_delete_ms": 2.883765,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 1.548099,
+      "gap_err_ms": 0.5740395,
+      "latency_lock_ms": 2.031056,
+      "latency_delete_ms": 1.849559,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.220346,
+      "gap_err_ms": 0.2338825,
+      "latency_lock_ms": 2.202803,
+      "latency_delete_ms": 2.885468,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.2931,
+      "gap_err_ms": 0.178732,
+      "latency_lock_ms": 2.146353,
+      "latency_delete_ms": 2.912224,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.228222,
+      "gap_err_ms": 0.2421165,
+      "latency_lock_ms": 2.235641,
+      "latency_delete_ms": 2.94013,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.782157,
+      "gap_err_ms": 0.5815005,
+      "latency_lock_ms": 2.309139,
+      "latency_delete_ms": 3.565978,
+      "lock": "error:500:InternalError",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.653408,
+      "gap_err_ms": 0.6781465,
+      "latency_lock_ms": 2.196235,
+      "latency_delete_ms": 3.339077,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.750887,
+      "gap_err_ms": 0.631915,
+      "latency_lock_ms": 2.124331,
+      "latency_delete_ms": 3.369247,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.746194,
+      "gap_err_ms": 0.6277005,
+      "latency_lock_ms": 2.017196,
+      "latency_delete_ms": 3.233689,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.889012,
+      "gap_err_ms": 0.687063,
+      "latency_lock_ms": 2.245073,
+      "latency_delete_ms": 3.600773,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.779138,
+      "gap_err_ms": 0.659739,
+      "latency_lock_ms": 2.514189,
+      "latency_delete_ms": 3.778945,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.379465,
+      "gap_err_ms": 0.1865715,
+      "latency_lock_ms": 2.767738,
+      "latency_delete_ms": 2.55213,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 1.538564,
+      "gap_err_ms": 0.5671905,
+      "latency_lock_ms": 2.01604,
+      "latency_delete_ms": 1.825229,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.323136,
+      "gap_err_ms": 0.207185,
+      "latency_lock_ms": 2.052212,
+      "latency_delete_ms": 2.83982,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 1.590856,
+      "gap_err_ms": 0.572688,
+      "latency_lock_ms": 2.071097,
+      "latency_delete_ms": 1.851515,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.2254,
+      "gap_err_ms": 0.2384985,
+      "latency_lock_ms": 2.193139,
+      "latency_delete_ms": 2.879857,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.22652,
+      "gap_err_ms": 0.2407705,
+      "latency_lock_ms": 2.178514,
+      "latency_delete_ms": 2.904715,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.042897,
+      "gap_err_ms": 0.2435005,
+      "latency_lock_ms": 2.257785,
+      "latency_delete_ms": 2.786873,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.300608,
+      "gap_err_ms": 0.187964,
+      "latency_lock_ms": 2.591961,
+      "latency_delete_ms": 3.369994,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 1.580955,
+      "gap_err_ms": 0.5989085,
+      "latency_lock_ms": 2.038999,
+      "latency_delete_ms": 1.779564,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.57053,
+      "gap_err_ms": 0.706519,
+      "latency_lock_ms": 2.280447,
+      "latency_delete_ms": 3.320979,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.663611,
+      "gap_err_ms": 0.6921885,
+      "latency_lock_ms": 2.519648,
+      "latency_delete_ms": 3.65155,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.665218,
+      "gap_err_ms": 0.6910605,
+      "latency_lock_ms": 2.248537,
+      "latency_delete_ms": 3.382886,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.741077,
+      "gap_err_ms": 0.6201075,
+      "latency_lock_ms": 2.17665,
+      "latency_delete_ms": 3.389736,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.33321,
+      "gap_err_ms": 0.175875,
+      "latency_lock_ms": 2.190466,
+      "latency_delete_ms": 2.994173,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.328204,
+      "gap_err_ms": 0.168653,
+      "latency_lock_ms": 2.255932,
+      "latency_delete_ms": 3.045096,
+      "lock": "error:500:InternalError",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.782254,
+      "gap_err_ms": 0.586439,
+      "latency_lock_ms": 2.083849,
+      "latency_delete_ms": 3.332429,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.79992,
+      "gap_err_ms": 0.6202075,
+      "latency_lock_ms": 2.494999,
+      "latency_delete_ms": 2.726309,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.778464,
+      "gap_err_ms": 0.5805695,
+      "latency_lock_ms": 2.606026,
+      "latency_delete_ms": 2.822956,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.30682,
+      "gap_err_ms": 0.1920775,
+      "latency_lock_ms": 2.304946,
+      "latency_delete_ms": 3.075692,
+      "lock": "error:500:InternalError",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.289792,
+      "gap_err_ms": 0.1755215,
+      "latency_lock_ms": 2.057713,
+      "latency_delete_ms": 2.810477,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.55105,
+      "gap_err_ms": 0.687459,
+      "latency_lock_ms": 2.268149,
+      "latency_delete_ms": 3.283892,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.698715,
+      "gap_err_ms": 0.669264,
+      "latency_lock_ms": 2.734455,
+      "latency_delete_ms": 2.991813,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.22841,
+      "gap_err_ms": 0.2411,
+      "latency_lock_ms": 2.739966,
+      "latency_delete_ms": 2.523329,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.743289,
+      "gap_err_ms": 0.621236,
+      "latency_lock_ms": 2.095846,
+      "latency_delete_ms": 3.313623,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.78505,
+      "gap_err_ms": 0.5890795,
+      "latency_lock_ms": 2.3268,
+      "latency_delete_ms": 3.593374,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.295672,
+      "gap_err_ms": 0.181069,
+      "latency_lock_ms": 2.123235,
+      "latency_delete_ms": 2.89925,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.293434,
+      "gap_err_ms": 0.180862,
+      "latency_lock_ms": 2.686946,
+      "latency_delete_ms": 2.535317,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.294804,
+      "gap_err_ms": 0.180379,
+      "latency_lock_ms": 2.075662,
+      "latency_delete_ms": 2.845981,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.293492,
+      "gap_err_ms": 0.179484,
+      "latency_lock_ms": 1.992665,
+      "latency_delete_ms": 2.749505,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.77823,
+      "gap_err_ms": 0.5875655,
+      "latency_lock_ms": 2.240635,
+      "latency_delete_ms": 3.487129,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.228611,
+      "gap_err_ms": 0.2447475,
+      "latency_lock_ms": 2.638715,
+      "latency_delete_ms": 3.341648,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.791052,
+      "gap_err_ms": 0.626838,
+      "latency_lock_ms": 2.216202,
+      "latency_delete_ms": 3.475653,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.224166,
+      "gap_err_ms": 0.235691,
+      "latency_lock_ms": 2.114513,
+      "latency_delete_ms": 2.796771,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.821334,
+      "gap_err_ms": 0.6321895,
+      "latency_lock_ms": 2.205975,
+      "latency_delete_ms": 3.495865,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.79723,
+      "gap_err_ms": 0.603583,
+      "latency_lock_ms": 2.244196,
+      "latency_delete_ms": 3.560568,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.553323,
+      "gap_err_ms": 0.6891695,
+      "latency_lock_ms": 2.814403,
+      "latency_delete_ms": 2.930079,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.833777,
+      "gap_err_ms": 0.6341685,
+      "latency_lock_ms": 2.230565,
+      "latency_delete_ms": 3.53249,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.307033,
+      "gap_err_ms": 0.18821,
+      "latency_lock_ms": 2.037814,
+      "latency_delete_ms": 2.814512,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.180176,
+      "gap_err_ms": 0.2040145,
+      "latency_lock_ms": 2.410515,
+      "latency_delete_ms": 3.060197,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.332925,
+      "gap_err_ms": 0.216593,
+      "latency_lock_ms": 2.230709,
+      "latency_delete_ms": 3.031815,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.294175,
+      "gap_err_ms": 0.180945,
+      "latency_lock_ms": 2.28506,
+      "latency_delete_ms": 3.045772,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.220762,
+      "gap_err_ms": 0.233358,
+      "latency_lock_ms": 2.607972,
+      "latency_delete_ms": 2.392359,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.744285,
+      "gap_err_ms": 0.6234055,
+      "latency_lock_ms": 2.23941,
+      "latency_delete_ms": 3.451372,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.746542,
+      "gap_err_ms": 0.625334,
+      "latency_lock_ms": 2.020023,
+      "latency_delete_ms": 3.23927,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.749932,
+      "gap_err_ms": 0.629105,
+      "latency_lock_ms": 2.250805,
+      "latency_delete_ms": 3.474894,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.657218,
+      "gap_err_ms": 0.686682,
+      "latency_lock_ms": 2.229268,
+      "latency_delete_ms": 3.362052,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 1.616329,
+      "gap_err_ms": 0.5804265,
+      "latency_lock_ms": 2.099166,
+      "latency_delete_ms": 1.879541,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.555104,
+      "gap_err_ms": 0.691013,
+      "latency_lock_ms": 2.509555,
+      "latency_delete_ms": 3.533672,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.744837,
+      "gap_err_ms": 0.6236985,
+      "latency_lock_ms": 2.236414,
+      "latency_delete_ms": 3.454821,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.73822,
+      "gap_err_ms": 0.617591,
+      "latency_lock_ms": 2.270803,
+      "latency_delete_ms": 3.473737,
+      "lock": "error:500:InternalError",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.743628,
+      "gap_err_ms": 0.621044,
+      "latency_lock_ms": 2.267427,
+      "latency_delete_ms": 3.486343,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.179386,
+      "gap_err_ms": 0.1999665,
+      "latency_lock_ms": 2.273488,
+      "latency_delete_ms": 2.939871,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.676085,
+      "gap_err_ms": 0.5659335,
+      "latency_lock_ms": 2.003566,
+      "latency_delete_ms": 3.144431,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.160492,
+      "gap_err_ms": 0.1780585,
+      "latency_lock_ms": 2.069732,
+      "latency_delete_ms": 2.683396,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.756245,
+      "gap_err_ms": 0.6466145,
+      "latency_lock_ms": 2.166147,
+      "latency_delete_ms": 3.37672,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.21506,
+      "gap_err_ms": 0.2359035,
+      "latency_lock_ms": 2.414489,
+      "latency_delete_ms": 3.090556,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.650924,
+      "gap_err_ms": 0.6748175,
+      "latency_lock_ms": 2.208228,
+      "latency_delete_ms": 3.321332,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.100239,
+      "gap_err_ms": 0.234655,
+      "latency_lock_ms": 2.296378,
+      "latency_delete_ms": 2.851552,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.205553,
+      "gap_err_ms": 0.2331705,
+      "latency_lock_ms": 3.634008,
+      "latency_delete_ms": 3.270223,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.683356,
+      "gap_err_ms": 0.5790485,
+      "latency_lock_ms": 2.039008,
+      "latency_delete_ms": 3.186267,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.695824,
+      "gap_err_ms": 0.586975,
+      "latency_lock_ms": 2.204699,
+      "latency_delete_ms": 3.3551,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.018895,
+      "gap_err_ms": 0.1851245,
+      "latency_lock_ms": 2.093529,
+      "latency_delete_ms": 2.571677,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.73613,
+      "gap_err_ms": 0.624752,
+      "latency_lock_ms": 2.087811,
+      "latency_delete_ms": 3.272446,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 1.611918,
+      "gap_err_ms": 0.556925,
+      "latency_lock_ms": 2.004158,
+      "latency_delete_ms": 2.169021,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.36148,
+      "gap_err_ms": 0.1797515,
+      "latency_lock_ms": 2.742776,
+      "latency_delete_ms": 2.553496,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.814201,
+      "gap_err_ms": 0.6303845,
+      "latency_lock_ms": 2.129168,
+      "latency_delete_ms": 3.393415,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.151116,
+      "gap_err_ms": 0.168686,
+      "latency_lock_ms": 2.930033,
+      "latency_delete_ms": 2.524181,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.836766,
+      "gap_err_ms": 0.6487665,
+      "latency_lock_ms": 2.231976,
+      "latency_delete_ms": 3.528153,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.735053,
+      "gap_err_ms": 0.6158985,
+      "latency_lock_ms": 2.131488,
+      "latency_delete_ms": 3.348822,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.292062,
+      "gap_err_ms": 0.1767965,
+      "latency_lock_ms": 2.397911,
+      "latency_delete_ms": 3.162815,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 1.55216,
+      "gap_err_ms": 0.5751685,
+      "latency_lock_ms": 2.038083,
+      "latency_delete_ms": 1.848534,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.833254,
+      "gap_err_ms": 0.6390095,
+      "latency_lock_ms": 2.811769,
+      "latency_delete_ms": 3.072433,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.876837,
+      "gap_err_ms": 0.673306,
+      "latency_lock_ms": 2.30803,
+      "latency_delete_ms": 3.655291,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.74522,
+      "gap_err_ms": 0.623957,
+      "latency_lock_ms": 2.022897,
+      "latency_delete_ms": 3.230162,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.785462,
+      "gap_err_ms": 0.59915,
+      "latency_lock_ms": 2.767822,
+      "latency_delete_ms": 2.99939,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.221438,
+      "gap_err_ms": 0.239023,
+      "latency_lock_ms": 2.7064,
+      "latency_delete_ms": 2.488539,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.572839,
+      "gap_err_ms": 0.70913,
+      "latency_lock_ms": 2.769065,
+      "latency_delete_ms": 2.902973,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.784309,
+      "gap_err_ms": 0.5793095,
+      "latency_lock_ms": 2.502302,
+      "latency_delete_ms": 2.850047,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.319155,
+      "gap_err_ms": 0.2062035,
+      "latency_lock_ms": 2.007532,
+      "latency_delete_ms": 2.789014,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.226822,
+      "gap_err_ms": 0.243598,
+      "latency_lock_ms": 2.225322,
+      "latency_delete_ms": 2.920456,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     }
+    ],
+    "summary": {
+     "rounds": 100,
+     "both_ok": 68,
+     "lock_ok_version_gone": 68,
+     "delete_ok_version_present": 0,
+     "codes": {
+      "error:404:NoSuchVersion/ok": 20,
+      "error:500:InternalError/ok": 4,
+      "ok/error:403:AccessDenied": 8,
+      "ok/ok": 68
+     },
+     "realised_gap_ms": {
+      "n": 100,
+      "median": -0.37,
+      "p25": -0.745,
+      "p75": -0.224,
+      "min": -0.889,
+      "max": 1.616
+     }
+    },
+    "by_gap": {
+     "0.0": {
+      "rounds": 50,
+      "both_ok": 34,
+      "lock_ok_version_gone": 34,
+      "delete_ok_version_present": 0,
+      "codes": {
+       "error:404:NoSuchVersion/ok": 14,
+       "error:500:InternalError/ok": 2,
+       "ok/ok": 34
+      },
+      "realised_gap_ms": {
+       "n": 50,
+       "median": -0.745,
+       "p25": -0.784,
+       "p75": -0.665,
+       "min": -0.889,
+       "max": -0.043
+      }
+     },
+     "0.5": {
+      "rounds": 50,
+      "both_ok": 34,
+      "lock_ok_version_gone": 34,
+      "delete_ok_version_present": 0,
+      "codes": {
+       "error:404:NoSuchVersion/ok": 6,
+       "error:500:InternalError/ok": 2,
+       "ok/error:403:AccessDenied": 8,
+       "ok/ok": 34
+      },
+      "realised_gap_ms": {
+       "n": 50,
+       "median": -0.226,
+       "p25": -0.297,
+       "p75": -0.169,
+       "min": -0.379,
+       "max": 1.616
+      }
+     }
+    }
+   },
+   "governance": {
+    "sequential": {
+     "delete_then_lock": {
+      "ok then error:404:NoSuchVersion; version lost": 5
+     },
+     "lock_then_delete": {
+      "ok then error:403:AccessDenied; version present": 5
+     },
+     "correct": true
+    },
+    "rounds": [
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.945438,
+      "gap_err_ms": 0.776788,
+      "latency_lock_ms": 2.441566,
+      "latency_delete_ms": 2.967374,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.715012,
+      "gap_err_ms": 0.686529,
+      "latency_lock_ms": 2.184679,
+      "latency_delete_ms": 3.351385,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.27633,
+      "gap_err_ms": 0.164874,
+      "latency_lock_ms": 2.378318,
+      "latency_delete_ms": 3.112103,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.797152,
+      "gap_err_ms": 0.602618,
+      "latency_lock_ms": 2.153152,
+      "latency_delete_ms": 3.408817,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.233273,
+      "gap_err_ms": 0.244317,
+      "latency_lock_ms": 2.943204,
+      "latency_delete_ms": 2.616108,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.302246,
+      "gap_err_ms": 0.189627,
+      "latency_lock_ms": 2.952435,
+      "latency_delete_ms": 2.65964,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.375508,
+      "gap_err_ms": 0.1887015,
+      "latency_lock_ms": 2.152491,
+      "latency_delete_ms": 2.997046,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.812972,
+      "gap_err_ms": 0.6347075,
+      "latency_lock_ms": 2.782566,
+      "latency_delete_ms": 2.439921,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.802709,
+      "gap_err_ms": 0.6229495,
+      "latency_lock_ms": 2.859207,
+      "latency_delete_ms": 2.507237,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.38646,
+      "gap_err_ms": 0.189534,
+      "latency_lock_ms": 2.160431,
+      "latency_delete_ms": 3.079483,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 1.695938,
+      "gap_err_ms": 0.5743745,
+      "latency_lock_ms": 2.17924,
+      "latency_delete_ms": 1.940727,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.671603,
+      "gap_err_ms": 0.702677,
+      "latency_lock_ms": 2.186685,
+      "latency_delete_ms": 3.334126,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.786416,
+      "gap_err_ms": 0.659785,
+      "latency_lock_ms": 2.276358,
+      "latency_delete_ms": 3.531881,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.799374,
+      "gap_err_ms": 0.617833,
+      "latency_lock_ms": 2.172448,
+      "latency_delete_ms": 3.440644,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.170084,
+      "gap_err_ms": 0.1893595,
+      "latency_lock_ms": 3.035582,
+      "latency_delete_ms": 2.639124,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.101288,
+      "gap_err_ms": 0.2372125,
+      "latency_lock_ms": 2.249753,
+      "latency_delete_ms": 2.82293,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.351448,
+      "gap_err_ms": 0.1682995,
+      "latency_lock_ms": 2.142973,
+      "latency_delete_ms": 2.964082,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.324885,
+      "gap_err_ms": 0.207747,
+      "latency_lock_ms": 2.135477,
+      "latency_delete_ms": 2.931506,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.21873,
+      "gap_err_ms": 0.2313105,
+      "latency_lock_ms": 2.483982,
+      "latency_delete_ms": 3.191357,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.28669,
+      "gap_err_ms": 0.298817,
+      "latency_lock_ms": 2.765334,
+      "latency_delete_ms": 2.589105,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.056575,
+      "gap_err_ms": 0.2380845,
+      "latency_lock_ms": 2.236725,
+      "latency_delete_ms": 2.778673,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 1.672828,
+      "gap_err_ms": 0.570543,
+      "latency_lock_ms": 2.152698,
+      "latency_delete_ms": 1.887945,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.754069,
+      "gap_err_ms": 0.63359,
+      "latency_lock_ms": 2.922938,
+      "latency_delete_ms": 3.111209,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.709032,
+      "gap_err_ms": 0.679808,
+      "latency_lock_ms": 2.078328,
+      "latency_delete_ms": 3.255162,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.750528,
+      "gap_err_ms": 0.6305205,
+      "latency_lock_ms": 2.078106,
+      "latency_delete_ms": 3.298402,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.222418,
+      "gap_err_ms": 0.238829,
+      "latency_lock_ms": 3.148851,
+      "latency_delete_ms": 4.482447,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.227318,
+      "gap_err_ms": 0.252514,
+      "latency_lock_ms": 2.509416,
+      "latency_delete_ms": 3.217942,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.226522,
+      "gap_err_ms": 0.238542,
+      "latency_lock_ms": 2.155075,
+      "latency_delete_ms": 2.846857,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.829062,
+      "gap_err_ms": 0.631918,
+      "latency_lock_ms": 2.753405,
+      "latency_delete_ms": 3.02164,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.213994,
+      "gap_err_ms": 0.243336,
+      "latency_lock_ms": 2.52213,
+      "latency_delete_ms": 3.207475,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.384988,
+      "gap_err_ms": 0.19028,
+      "latency_lock_ms": 2.103401,
+      "latency_delete_ms": 2.961918,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.225993,
+      "gap_err_ms": 0.252754,
+      "latency_lock_ms": 2.713104,
+      "latency_delete_ms": 3.42186,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.561079,
+      "gap_err_ms": 0.6987365,
+      "latency_lock_ms": 2.337238,
+      "latency_delete_ms": 3.365838,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.281826,
+      "gap_err_ms": 0.165725,
+      "latency_lock_ms": 2.126384,
+      "latency_delete_ms": 2.873335,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.218366,
+      "gap_err_ms": 0.2477275,
+      "latency_lock_ms": 2.292874,
+      "latency_delete_ms": 2.978442,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.238176,
+      "gap_err_ms": 0.246861,
+      "latency_lock_ms": 2.229613,
+      "latency_delete_ms": 2.928372,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.302332,
+      "gap_err_ms": 0.188659,
+      "latency_lock_ms": 2.160662,
+      "latency_delete_ms": 2.92921,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.774201,
+      "gap_err_ms": 0.646423,
+      "latency_lock_ms": 2.342776,
+      "latency_delete_ms": 3.583515,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.806815,
+      "gap_err_ms": 0.624602,
+      "latency_lock_ms": 2.77608,
+      "latency_delete_ms": 2.43182,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.832012,
+      "gap_err_ms": 0.648007,
+      "latency_lock_ms": 2.783661,
+      "latency_delete_ms": 2.474151,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.546165,
+      "gap_err_ms": 0.7541565,
+      "latency_lock_ms": 2.311189,
+      "latency_delete_ms": 3.330998,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 1.572692,
+      "gap_err_ms": 0.5780175,
+      "latency_lock_ms": 2.05673,
+      "latency_delete_ms": 1.863158,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.186295,
+      "gap_err_ms": 0.196828,
+      "latency_lock_ms": 2.22567,
+      "latency_delete_ms": 2.877041,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.7591,
+      "gap_err_ms": 0.6357995,
+      "latency_lock_ms": 2.045872,
+      "latency_delete_ms": 3.270415,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.671197,
+      "gap_err_ms": 0.6939475,
+      "latency_lock_ms": 2.15534,
+      "latency_delete_ms": 3.295094,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.746403,
+      "gap_err_ms": 0.6241625,
+      "latency_lock_ms": 2.130347,
+      "latency_delete_ms": 3.350898,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.747612,
+      "gap_err_ms": 0.625036,
+      "latency_lock_ms": 2.1151,
+      "latency_delete_ms": 3.333609,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.225692,
+      "gap_err_ms": 0.2411275,
+      "latency_lock_ms": 2.271496,
+      "latency_delete_ms": 2.969048,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.743459,
+      "gap_err_ms": 0.622614,
+      "latency_lock_ms": 2.321802,
+      "latency_delete_ms": 3.529018,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.749983,
+      "gap_err_ms": 0.6282475,
+      "latency_lock_ms": 2.080836,
+      "latency_delete_ms": 3.296038,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.670002,
+      "gap_err_ms": 0.6942365,
+      "latency_lock_ms": 2.165612,
+      "latency_delete_ms": 3.303355,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.182019,
+      "gap_err_ms": 0.216009,
+      "latency_lock_ms": 2.655114,
+      "latency_delete_ms": 2.399034,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.180346,
+      "gap_err_ms": 0.2027325,
+      "latency_lock_ms": 2.317558,
+      "latency_delete_ms": 2.967022,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.369948,
+      "gap_err_ms": 0.1824675,
+      "latency_lock_ms": 2.122926,
+      "latency_delete_ms": 2.96564,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.820901,
+      "gap_err_ms": 0.618524,
+      "latency_lock_ms": 2.774368,
+      "latency_delete_ms": 2.45847,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.825268,
+      "gap_err_ms": 0.644042,
+      "latency_lock_ms": 2.764122,
+      "latency_delete_ms": 2.445168,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.196548,
+      "gap_err_ms": 0.21306,
+      "latency_lock_ms": 2.418496,
+      "latency_delete_ms": 3.087557,
+      "lock": "error:500:InternalError",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.38273,
+      "gap_err_ms": 0.188506,
+      "latency_lock_ms": 2.638354,
+      "latency_delete_ms": 2.574415,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.584308,
+      "gap_err_ms": 0.7444735,
+      "latency_lock_ms": 2.311649,
+      "latency_delete_ms": 3.363102,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.225349,
+      "gap_err_ms": 0.2507305,
+      "latency_lock_ms": 2.233486,
+      "latency_delete_ms": 2.945086,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.685132,
+      "gap_err_ms": 0.711621,
+      "latency_lock_ms": 2.241764,
+      "latency_delete_ms": 3.416596,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.225552,
+      "gap_err_ms": 0.237386,
+      "latency_lock_ms": 2.266045,
+      "latency_delete_ms": 2.964549,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.818107,
+      "gap_err_ms": 0.6120635,
+      "latency_lock_ms": 2.762753,
+      "latency_delete_ms": 4.050302,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.304997,
+      "gap_err_ms": 0.188009,
+      "latency_lock_ms": 2.066632,
+      "latency_delete_ms": 2.830226,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.67423,
+      "gap_err_ms": 0.700222,
+      "latency_lock_ms": 2.264688,
+      "latency_delete_ms": 3.411687,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.846598,
+      "gap_err_ms": 0.633678,
+      "latency_lock_ms": 2.345145,
+      "latency_delete_ms": 3.655606,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.812476,
+      "gap_err_ms": 0.629487,
+      "latency_lock_ms": 2.773462,
+      "latency_delete_ms": 2.443049,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.223845,
+      "gap_err_ms": 0.237496,
+      "latency_lock_ms": 2.423233,
+      "latency_delete_ms": 3.111923,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.786717,
+      "gap_err_ms": 0.5968625,
+      "latency_lock_ms": 2.328071,
+      "latency_delete_ms": 3.579924,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.293272,
+      "gap_err_ms": 0.181349,
+      "latency_lock_ms": 2.035596,
+      "latency_delete_ms": 2.783226,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.10706,
+      "gap_err_ms": 0.2688665,
+      "latency_lock_ms": 2.371841,
+      "latency_delete_ms": 2.951592,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.3479,
+      "gap_err_ms": 0.2320585,
+      "latency_lock_ms": 2.658986,
+      "latency_delete_ms": 2.539216,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.330148,
+      "gap_err_ms": 0.2135605,
+      "latency_lock_ms": 2.433981,
+      "latency_delete_ms": 3.228653,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.559961,
+      "gap_err_ms": 0.696442,
+      "latency_lock_ms": 2.541933,
+      "latency_delete_ms": 3.564255,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.566319,
+      "gap_err_ms": 0.7018295,
+      "latency_lock_ms": 2.453413,
+      "latency_delete_ms": 3.489615,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.210426,
+      "gap_err_ms": 0.235895,
+      "latency_lock_ms": 2.142193,
+      "latency_delete_ms": 2.814567,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.739004,
+      "gap_err_ms": 0.6271955,
+      "latency_lock_ms": 2.306905,
+      "latency_delete_ms": 3.511246,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.19963,
+      "gap_err_ms": 0.231124,
+      "latency_lock_ms": 2.847428,
+      "latency_delete_ms": 2.618849,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 1.557288,
+      "gap_err_ms": 0.5762565,
+      "latency_lock_ms": 1.921779,
+      "latency_delete_ms": 2.453378,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.796461,
+      "gap_err_ms": 0.663161,
+      "latency_lock_ms": 1.868393,
+      "latency_delete_ms": 3.12952,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.162035,
+      "gap_err_ms": 0.1833265,
+      "latency_lock_ms": 2.392577,
+      "latency_delete_ms": 3.014347,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.200998,
+      "gap_err_ms": 0.231702,
+      "latency_lock_ms": 2.319584,
+      "latency_delete_ms": 2.972121,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.197314,
+      "gap_err_ms": 0.2234765,
+      "latency_lock_ms": 2.548348,
+      "latency_delete_ms": 2.319521,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.178374,
+      "gap_err_ms": 0.199766,
+      "latency_lock_ms": 2.357032,
+      "latency_delete_ms": 3.249139,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.727772,
+      "gap_err_ms": 0.6133495,
+      "latency_lock_ms": 1.981089,
+      "latency_delete_ms": 3.342652,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.808309,
+      "gap_err_ms": 0.6225345,
+      "latency_lock_ms": 2.747278,
+      "latency_delete_ms": 3.000827,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.737769,
+      "gap_err_ms": 0.627898,
+      "latency_lock_ms": 2.29738,
+      "latency_delete_ms": 3.502275,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.374104,
+      "gap_err_ms": 0.1861835,
+      "latency_lock_ms": 2.33622,
+      "latency_delete_ms": 3.196302,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.312917,
+      "gap_err_ms": 0.1970225,
+      "latency_lock_ms": 2.191872,
+      "latency_delete_ms": 2.99747,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.349822,
+      "gap_err_ms": 0.1905485,
+      "latency_lock_ms": 2.305707,
+      "latency_delete_ms": 3.152201,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.747275,
+      "gap_err_ms": 0.627118,
+      "latency_lock_ms": 2.057516,
+      "latency_delete_ms": 3.30003,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 1.682769,
+      "gap_err_ms": 0.574298,
+      "latency_lock_ms": 2.16401,
+      "latency_delete_ms": 1.802032,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.289549,
+      "gap_err_ms": 0.1729905,
+      "latency_lock_ms": 2.171695,
+      "latency_delete_ms": 2.929387,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.982481,
+      "gap_err_ms": 0.853916,
+      "latency_lock_ms": 2.636359,
+      "latency_delete_ms": 3.178506,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.245728,
+      "gap_err_ms": 0.256096,
+      "latency_lock_ms": 2.519027,
+      "latency_delete_ms": 3.241517,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.214808,
+      "gap_err_ms": 0.2442055,
+      "latency_lock_ms": 2.228169,
+      "latency_delete_ms": 2.914791,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.823295,
+      "gap_err_ms": 0.6358655,
+      "latency_lock_ms": 2.760274,
+      "latency_delete_ms": 2.442666,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.812725,
+      "gap_err_ms": 0.630778,
+      "latency_lock_ms": 2.793392,
+      "latency_delete_ms": 2.453384,
+      "lock": "error:404:NoSuchVersion",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.763109,
+      "gap_err_ms": 0.6443405,
+      "latency_lock_ms": 2.638243,
+      "latency_delete_ms": 2.956619,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.708011,
+      "gap_err_ms": 0.7323535,
+      "latency_lock_ms": 2.76265,
+      "latency_delete_ms": 3.02654,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     }
+    ],
+    "summary": {
+     "rounds": 100,
+     "both_ok": 63,
+     "lock_ok_version_gone": 63,
+     "delete_ok_version_present": 0,
+     "codes": {
+      "error:404:NoSuchVersion/ok": 30,
+      "error:500:InternalError/ok": 1,
+      "ok/error:403:AccessDenied": 6,
+      "ok/ok": 63
+     },
+     "realised_gap_ms": {
+      "n": 100,
+      "median": -0.375,
+      "p25": -0.75,
+      "p75": -0.224,
+      "min": -0.982,
+      "max": 1.696
+     }
+    },
+    "by_gap": {
+     "0.0": {
+      "rounds": 50,
+      "both_ok": 30,
+      "lock_ok_version_gone": 30,
+      "delete_ok_version_present": 0,
+      "codes": {
+       "error:404:NoSuchVersion/ok": 19,
+       "ok/error:403:AccessDenied": 1,
+       "ok/ok": 30
+      },
+      "realised_gap_ms": {
+       "n": 50,
+       "median": -0.75,
+       "p25": -0.809,
+       "p75": -0.674,
+       "min": -0.982,
+       "max": -0.057
+      }
+     },
+     "0.5": {
+      "rounds": 50,
+      "both_ok": 33,
+      "lock_ok_version_gone": 33,
+      "delete_ok_version_present": 0,
+      "codes": {
+       "error:404:NoSuchVersion/ok": 11,
+       "error:500:InternalError/ok": 1,
+       "ok/error:403:AccessDenied": 5,
+       "ok/ok": 33
+      },
+      "realised_gap_ms": {
+       "n": 50,
+       "median": -0.225,
+       "p25": -0.302,
+       "p75": -0.185,
+       "min": -0.386,
+       "max": 1.696
+      }
+     }
+    }
+   }
+  },
+  "upload": {},
+  "version": "1.12.0",
+  "build": {
+   "kind": "native",
+   "binary": "build/bin-versitygw-1.12.0/versitygw",
+   "sha256": "bdd82ce14e0fc06c15fbc00b64e544906fc5b9c013d96ae053122f6054d2b247"
+  }
+ },
+ "seaweedfs-4.59": {
+  "store": "seaweedfs-4.59",
+  "status": "complete",
+  "platform": {
+   "os": "Linux",
+   "kernel": "5.15.0-139-generic",
+   "machine": "x86_64",
+   "cpus": 48,
+   "python": "3.12.13",
+   "container": "none (bare-metal Lenovo ThinkStation P920, 2x Intel Xeon Gold 5118, 125 GB, Ubuntu 20.04; pinned to CPUs 0-11,24-35; load at start 0.34)",
+   "cpu_quota": "",
+   "image": "",
+   "sandbox": false,
+   "switch_interval_s": 0.005,
+   "power": {},
+   "libraries": {
+    "boto3": "1.43.62",
+    "botocore": "1.43.62",
+    "s3transfer": "0.19.2",
+    "urllib3": "2.7.0",
+    "hypothesis": "6.122.3"
+   },
+   "harness": {
+    "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+    "runner": "tiebreak/experiments/object_lock_races.py",
+    "runner_sha256": "669b4afd9ec7c40d86e5bc077edf629aea6cebdec195aa5f0266c001fd1f9867"
+   }
+  },
+  "protect": {
+   "hold": {
+    "sequential": {
+     "delete_then_lock": {
+      "ok then error:404:NoSuchKey; version lost": 5
+     },
+     "lock_then_delete": {
+      "ok then error:403:AccessDenied; version present": 5
+     },
+     "correct": true
+    },
+    "rounds": [
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.036402,
+      "gap_err_ms": 0.104003,
+      "latency_lock_ms": 3.908355,
+      "latency_delete_ms": 4.876253,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.631407,
+      "gap_err_ms": 0.4952395,
+      "latency_lock_ms": 3.738964,
+      "latency_delete_ms": 3.205705,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.622383,
+      "gap_err_ms": 0.489071,
+      "latency_lock_ms": 4.07268,
+      "latency_delete_ms": 3.506339,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.627612,
+      "gap_err_ms": 0.4910545,
+      "latency_lock_ms": 2.766666,
+      "latency_delete_ms": 4.349787,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.576348,
+      "gap_err_ms": 0.4668845,
+      "latency_lock_ms": 4.031237,
+      "latency_delete_ms": 3.440878,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.618607,
+      "gap_err_ms": 0.4852035,
+      "latency_lock_ms": 3.570651,
+      "latency_delete_ms": 3.066754,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034819,
+      "gap_err_ms": 0.098222,
+      "latency_lock_ms": 3.945567,
+      "latency_delete_ms": 4.934188,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.637001,
+      "gap_err_ms": 0.4928145,
+      "latency_lock_ms": 3.725014,
+      "latency_delete_ms": 3.207616,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.003068,
+      "gap_err_ms": 0.059064,
+      "latency_lock_ms": 3.617995,
+      "latency_delete_ms": 4.575583,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.007698,
+      "gap_err_ms": 0.055321,
+      "latency_lock_ms": 4.531174,
+      "latency_delete_ms": 3.371687,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.574433,
+      "gap_err_ms": 0.4669275,
+      "latency_lock_ms": 3.724263,
+      "latency_delete_ms": 3.073892,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.002887,
+      "gap_err_ms": 0.056986,
+      "latency_lock_ms": 4.427615,
+      "latency_delete_ms": 3.542437,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.00828,
+      "gap_err_ms": 0.0535535,
+      "latency_lock_ms": 4.403685,
+      "latency_delete_ms": 3.480021,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.540058,
+      "gap_err_ms": 0.427637,
+      "latency_lock_ms": 3.568215,
+      "latency_delete_ms": 3.004004,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.033844,
+      "gap_err_ms": 0.0973045,
+      "latency_lock_ms": 3.197523,
+      "latency_delete_ms": 4.044223,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034127,
+      "gap_err_ms": 0.0950485,
+      "latency_lock_ms": 3.205502,
+      "latency_delete_ms": 4.039566,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.033597,
+      "gap_err_ms": 0.094968,
+      "latency_lock_ms": 3.150035,
+      "latency_delete_ms": 4.038906,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.638391,
+      "gap_err_ms": 0.513011,
+      "latency_lock_ms": 2.653492,
+      "latency_delete_ms": 4.212344,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.03192,
+      "gap_err_ms": 0.095168,
+      "latency_lock_ms": 4.277073,
+      "latency_delete_ms": 3.092875,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.610178,
+      "gap_err_ms": 0.4807915,
+      "latency_lock_ms": 3.409573,
+      "latency_delete_ms": 2.91208,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.601022,
+      "gap_err_ms": 0.4807145,
+      "latency_lock_ms": 3.587472,
+      "latency_delete_ms": 2.974839,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.315458,
+      "gap_err_ms": 0.20932,
+      "latency_lock_ms": 4.141501,
+      "latency_delete_ms": 3.322807,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.078672,
+      "gap_err_ms": 0.125542,
+      "latency_lock_ms": 4.248823,
+      "latency_delete_ms": 3.36166,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.032802,
+      "gap_err_ms": 0.0977035,
+      "latency_lock_ms": 4.190639,
+      "latency_delete_ms": 3.21549,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.031847,
+      "gap_err_ms": 0.1372295,
+      "latency_lock_ms": 3.552132,
+      "latency_delete_ms": 4.52129,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.620145,
+      "gap_err_ms": 0.4865955,
+      "latency_lock_ms": 3.724649,
+      "latency_delete_ms": 3.159071,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.622058,
+      "gap_err_ms": 0.491179,
+      "latency_lock_ms": 3.59517,
+      "latency_delete_ms": 3.033849,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.623797,
+      "gap_err_ms": 0.4910925,
+      "latency_lock_ms": 3.813479,
+      "latency_delete_ms": 3.252316,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.621154,
+      "gap_err_ms": 0.488939,
+      "latency_lock_ms": 3.943967,
+      "latency_delete_ms": 3.370251,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034354,
+      "gap_err_ms": 0.09677,
+      "latency_lock_ms": 3.55913,
+      "latency_delete_ms": 4.420653,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.61516,
+      "gap_err_ms": 0.484436,
+      "latency_lock_ms": 6.912793,
+      "latency_delete_ms": 6.322374,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.621178,
+      "gap_err_ms": 0.486709,
+      "latency_lock_ms": 3.773249,
+      "latency_delete_ms": 3.25997,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034336,
+      "gap_err_ms": 0.099306,
+      "latency_lock_ms": 4.130795,
+      "latency_delete_ms": 3.205395,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.031068,
+      "gap_err_ms": 0.1321025,
+      "latency_lock_ms": 3.254481,
+      "latency_delete_ms": 4.502668,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034103,
+      "gap_err_ms": 0.099852,
+      "latency_lock_ms": 3.6224,
+      "latency_delete_ms": 4.565286,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.030238,
+      "gap_err_ms": 0.1369975,
+      "latency_lock_ms": 4.344331,
+      "latency_delete_ms": 3.338441,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035615,
+      "gap_err_ms": 0.1021275,
+      "latency_lock_ms": 4.150203,
+      "latency_delete_ms": 5.055159,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.621134,
+      "gap_err_ms": 0.4910365,
+      "latency_lock_ms": 3.807255,
+      "latency_delete_ms": 3.239502,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.584712,
+      "gap_err_ms": 0.471553,
+      "latency_lock_ms": 2.871391,
+      "latency_delete_ms": 4.401874,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.584294,
+      "gap_err_ms": 0.471289,
+      "latency_lock_ms": 3.738648,
+      "latency_delete_ms": 3.188906,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.617078,
+      "gap_err_ms": 0.50605,
+      "latency_lock_ms": 3.822138,
+      "latency_delete_ms": 3.216606,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.621212,
+      "gap_err_ms": 0.490722,
+      "latency_lock_ms": 3.587748,
+      "latency_delete_ms": 3.053033,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.007362,
+      "gap_err_ms": 0.056317,
+      "latency_lock_ms": 4.244719,
+      "latency_delete_ms": 3.288423,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.036029,
+      "gap_err_ms": 0.1038935,
+      "latency_lock_ms": 4.324052,
+      "latency_delete_ms": 3.306111,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035112,
+      "gap_err_ms": 0.097544,
+      "latency_lock_ms": 3.456657,
+      "latency_delete_ms": 4.36505,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.033559,
+      "gap_err_ms": 0.0980355,
+      "latency_lock_ms": 3.306366,
+      "latency_delete_ms": 4.217669,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.03503,
+      "gap_err_ms": 0.0986835,
+      "latency_lock_ms": 3.373197,
+      "latency_delete_ms": 4.272101,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.621753,
+      "gap_err_ms": 0.4908865,
+      "latency_lock_ms": 3.818775,
+      "latency_delete_ms": 3.257152,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.621171,
+      "gap_err_ms": 0.509349,
+      "latency_lock_ms": 3.589735,
+      "latency_delete_ms": 2.985238,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.626515,
+      "gap_err_ms": 0.4954965,
+      "latency_lock_ms": 4.128869,
+      "latency_delete_ms": 3.616836,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.351174,
+      "gap_err_ms": 0.1954665,
+      "latency_lock_ms": 3.331746,
+      "latency_delete_ms": 4.630533,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034594,
+      "gap_err_ms": 0.101486,
+      "latency_lock_ms": 3.517873,
+      "latency_delete_ms": 4.375955,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.004448,
+      "gap_err_ms": 0.0580865,
+      "latency_lock_ms": 3.851294,
+      "latency_delete_ms": 4.822109,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.619266,
+      "gap_err_ms": 0.4866695,
+      "latency_lock_ms": 2.875491,
+      "latency_delete_ms": 4.45132,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.51505,
+      "gap_err_ms": 0.0530325,
+      "latency_lock_ms": 3.6954,
+      "latency_delete_ms": 5.166324,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.624184,
+      "gap_err_ms": 0.492409,
+      "latency_lock_ms": 3.714013,
+      "latency_delete_ms": 3.150058,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035785,
+      "gap_err_ms": 0.101951,
+      "latency_lock_ms": 4.810937,
+      "latency_delete_ms": 3.820824,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.616218,
+      "gap_err_ms": 0.5071415,
+      "latency_lock_ms": 4.094478,
+      "latency_delete_ms": 3.492303,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.616905,
+      "gap_err_ms": 0.5042015,
+      "latency_lock_ms": 4.171036,
+      "latency_delete_ms": 3.626591,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.03485,
+      "gap_err_ms": 0.100805,
+      "latency_lock_ms": 3.797073,
+      "latency_delete_ms": 4.706683,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035529,
+      "gap_err_ms": 0.0986625,
+      "latency_lock_ms": 3.325093,
+      "latency_delete_ms": 4.235718,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.098062,
+      "gap_err_ms": 0.113676,
+      "latency_lock_ms": 3.524768,
+      "latency_delete_ms": 4.606017,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.821362,
+      "gap_err_ms": 0.691919,
+      "latency_lock_ms": 3.180244,
+      "latency_delete_ms": 2.816518,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.046104,
+      "gap_err_ms": 0.1085435,
+      "latency_lock_ms": 4.209835,
+      "latency_delete_ms": 3.185186,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.02388,
+      "gap_err_ms": 0.114158,
+      "latency_lock_ms": 4.290895,
+      "latency_delete_ms": 3.28393,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.627418,
+      "gap_err_ms": 0.491243,
+      "latency_lock_ms": 3.566124,
+      "latency_delete_ms": 2.996743,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034534,
+      "gap_err_ms": 0.099849,
+      "latency_lock_ms": 3.697598,
+      "latency_delete_ms": 4.611423,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.622956,
+      "gap_err_ms": 0.491847,
+      "latency_lock_ms": 3.961903,
+      "latency_delete_ms": 3.409325,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.03624,
+      "gap_err_ms": 0.098992,
+      "latency_lock_ms": 3.67882,
+      "latency_delete_ms": 4.595041,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.618341,
+      "gap_err_ms": 0.5094455,
+      "latency_lock_ms": 4.018789,
+      "latency_delete_ms": 3.413461,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.614501,
+      "gap_err_ms": 0.504573,
+      "latency_lock_ms": 3.770054,
+      "latency_delete_ms": 3.213776,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034852,
+      "gap_err_ms": 0.098577,
+      "latency_lock_ms": 4.29863,
+      "latency_delete_ms": 3.312017,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.618431,
+      "gap_err_ms": 0.489861,
+      "latency_lock_ms": 2.960602,
+      "latency_delete_ms": 4.537315,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034817,
+      "gap_err_ms": 0.099093,
+      "latency_lock_ms": 4.637742,
+      "latency_delete_ms": 3.620147,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.622782,
+      "gap_err_ms": 0.4919335,
+      "latency_lock_ms": 2.92164,
+      "latency_delete_ms": 4.50536,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.622256,
+      "gap_err_ms": 0.4888275,
+      "latency_lock_ms": 3.836708,
+      "latency_delete_ms": 3.301791,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.581986,
+      "gap_err_ms": 0.46779,
+      "latency_lock_ms": 4.115351,
+      "latency_delete_ms": 3.522214,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.029116,
+      "gap_err_ms": 0.134203,
+      "latency_lock_ms": 3.668045,
+      "latency_delete_ms": 4.589346,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.610623,
+      "gap_err_ms": 0.4988825,
+      "latency_lock_ms": 2.993243,
+      "latency_delete_ms": 4.581994,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035247,
+      "gap_err_ms": 0.099123,
+      "latency_lock_ms": 3.686348,
+      "latency_delete_ms": 4.614336,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.62693,
+      "gap_err_ms": 0.4918705,
+      "latency_lock_ms": 3.663655,
+      "latency_delete_ms": 3.15618,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.03525,
+      "gap_err_ms": 0.0962045,
+      "latency_lock_ms": 3.582507,
+      "latency_delete_ms": 4.562726,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.033542,
+      "gap_err_ms": 0.102682,
+      "latency_lock_ms": 4.26247,
+      "latency_delete_ms": 3.248528,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.619188,
+      "gap_err_ms": 0.489294,
+      "latency_lock_ms": 3.771198,
+      "latency_delete_ms": 3.201447,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.092322,
+      "gap_err_ms": 0.1239175,
+      "latency_lock_ms": 4.538886,
+      "latency_delete_ms": 3.681038,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035499,
+      "gap_err_ms": 0.0967345,
+      "latency_lock_ms": 4.810808,
+      "latency_delete_ms": 3.551322,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.617365,
+      "gap_err_ms": 0.4854435,
+      "latency_lock_ms": 4.014369,
+      "latency_delete_ms": 3.496173,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.617832,
+      "gap_err_ms": 0.485877,
+      "latency_lock_ms": 3.840409,
+      "latency_delete_ms": 3.271327,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.030617,
+      "gap_err_ms": 0.1358245,
+      "latency_lock_ms": 5.100635,
+      "latency_delete_ms": 4.119741,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.029643,
+      "gap_err_ms": 0.135638,
+      "latency_lock_ms": 4.384761,
+      "latency_delete_ms": 3.22633,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 1.257198,
+      "gap_err_ms": 0.049713,
+      "latency_lock_ms": 5.293658,
+      "latency_delete_ms": 3.104317,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.03546,
+      "gap_err_ms": 0.097728,
+      "latency_lock_ms": 3.366828,
+      "latency_delete_ms": 4.32224,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.61938,
+      "gap_err_ms": 0.5076385,
+      "latency_lock_ms": 3.446455,
+      "latency_delete_ms": 2.892986,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.612682,
+      "gap_err_ms": 0.501076,
+      "latency_lock_ms": 3.477068,
+      "latency_delete_ms": 2.914721,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034838,
+      "gap_err_ms": 0.1000575,
+      "latency_lock_ms": 3.952331,
+      "latency_delete_ms": 4.8635,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.61575,
+      "gap_err_ms": 0.5052685,
+      "latency_lock_ms": 3.942794,
+      "latency_delete_ms": 3.359534,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.610194,
+      "gap_err_ms": 0.4997045,
+      "latency_lock_ms": 3.829165,
+      "latency_delete_ms": 3.278199,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 1.29267,
+      "gap_err_ms": 0.049292,
+      "latency_lock_ms": 4.152796,
+      "latency_delete_ms": 4.015899,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.562742,
+      "gap_err_ms": 0.456082,
+      "latency_lock_ms": 3.850536,
+      "latency_delete_ms": 3.26932,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.565764,
+      "gap_err_ms": 0.4602765,
+      "latency_lock_ms": 3.772285,
+      "latency_delete_ms": 3.217992,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     }
+    ],
+    "summary": {
+     "rounds": 100,
+     "both_ok": 39,
+     "lock_ok_version_gone": 20,
+     "delete_ok_version_present": 19,
+     "codes": {
+      "error:404:NoSuchKey/ok": 58,
+      "ok/error:403:AccessDenied": 3,
+      "ok/ok": 39
+     },
+     "realised_gap_ms": {
+      "n": 100,
+      "median": -0.433,
+      "p25": -0.619,
+      "p75": 0.034,
+      "min": -0.821,
+      "max": 1.293
+     }
+    },
+    "by_gap": {
+     "0.0": {
+      "rounds": 50,
+      "both_ok": 1,
+      "lock_ok_version_gone": 0,
+      "delete_ok_version_present": 1,
+      "codes": {
+       "error:404:NoSuchKey/ok": 49,
+       "ok/ok": 1
+      },
+      "realised_gap_ms": {
+       "n": 50,
+       "median": -0.619,
+       "p25": -0.622,
+       "p75": -0.611,
+       "min": -0.821,
+       "max": -0.092
+      }
+     },
+     "0.5": {
+      "rounds": 50,
+      "both_ok": 38,
+      "lock_ok_version_gone": 20,
+      "delete_ok_version_present": 18,
+      "codes": {
+       "error:404:NoSuchKey/ok": 9,
+       "ok/error:403:AccessDenied": 3,
+       "ok/ok": 38
+      },
+      "realised_gap_ms": {
+       "n": 50,
+       "median": 0.034,
+       "p25": 0.028,
+       "p75": 0.035,
+       "min": -0.515,
+       "max": 1.293
+      }
+     }
+    }
+   },
+   "retention": {
+    "sequential": {
+     "delete_then_lock": {
+      "ok then error:404:NoSuchKey; version lost": 5
+     },
+     "lock_then_delete": {
+      "ok then error:403:AccessDenied; version present": 5
+     },
+     "correct": true
+    },
+    "rounds": [
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.579842,
+      "gap_err_ms": 0.469598,
+      "latency_lock_ms": 3.90818,
+      "latency_delete_ms": 3.299504,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.617149,
+      "gap_err_ms": 0.5052715,
+      "latency_lock_ms": 3.769529,
+      "latency_delete_ms": 3.184358,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.60905,
+      "gap_err_ms": 0.499463,
+      "latency_lock_ms": 3.815907,
+      "latency_delete_ms": 3.214425,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.607507,
+      "gap_err_ms": 0.485694,
+      "latency_lock_ms": 3.700968,
+      "latency_delete_ms": 3.155602,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.515124,
+      "gap_err_ms": 0.0547425,
+      "latency_lock_ms": 4.745746,
+      "latency_delete_ms": 4.08451,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.029636,
+      "gap_err_ms": 0.1323665,
+      "latency_lock_ms": 3.761529,
+      "latency_delete_ms": 4.694699,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.030571,
+      "gap_err_ms": 0.0945975,
+      "latency_lock_ms": 4.234925,
+      "latency_delete_ms": 3.363794,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.634076,
+      "gap_err_ms": 0.500662,
+      "latency_lock_ms": 3.513439,
+      "latency_delete_ms": 5.096606,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034242,
+      "gap_err_ms": 0.1006875,
+      "latency_lock_ms": 3.649436,
+      "latency_delete_ms": 4.554826,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.603349,
+      "gap_err_ms": 0.4920705,
+      "latency_lock_ms": 4.198456,
+      "latency_delete_ms": 3.613429,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.069106,
+      "gap_err_ms": 0.1331625,
+      "latency_lock_ms": 3.541545,
+      "latency_delete_ms": 4.45507,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035147,
+      "gap_err_ms": 0.1001245,
+      "latency_lock_ms": 3.597957,
+      "latency_delete_ms": 4.535129,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.62682,
+      "gap_err_ms": 0.490358,
+      "latency_lock_ms": 3.85827,
+      "latency_delete_ms": 3.299065,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.033401,
+      "gap_err_ms": 0.0985905,
+      "latency_lock_ms": 3.594536,
+      "latency_delete_ms": 4.454516,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.621021,
+      "gap_err_ms": 0.490941,
+      "latency_lock_ms": 3.556397,
+      "latency_delete_ms": 3.034228,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.619594,
+      "gap_err_ms": 0.5061495,
+      "latency_lock_ms": 3.864766,
+      "latency_delete_ms": 3.263457,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.612556,
+      "gap_err_ms": 0.49935,
+      "latency_lock_ms": 3.780317,
+      "latency_delete_ms": 3.170567,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.625279,
+      "gap_err_ms": 0.4933105,
+      "latency_lock_ms": 4.103929,
+      "latency_delete_ms": 3.582736,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034304,
+      "gap_err_ms": 0.0984875,
+      "latency_lock_ms": 4.697816,
+      "latency_delete_ms": 3.703248,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.619145,
+      "gap_err_ms": 0.485735,
+      "latency_lock_ms": 3.988383,
+      "latency_delete_ms": 3.416063,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.62458,
+      "gap_err_ms": 0.4912965,
+      "latency_lock_ms": 3.949175,
+      "latency_delete_ms": 3.438044,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035698,
+      "gap_err_ms": 0.1001085,
+      "latency_lock_ms": 3.408849,
+      "latency_delete_ms": 4.328322,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034316,
+      "gap_err_ms": 0.0980655,
+      "latency_lock_ms": 4.494748,
+      "latency_delete_ms": 3.509303,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.618725,
+      "gap_err_ms": 0.4870215,
+      "latency_lock_ms": 3.818628,
+      "latency_delete_ms": 3.252382,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.620992,
+      "gap_err_ms": 0.4886015,
+      "latency_lock_ms": 3.480346,
+      "latency_delete_ms": 2.96597,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035414,
+      "gap_err_ms": 0.0972495,
+      "latency_lock_ms": 4.38763,
+      "latency_delete_ms": 3.406461,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.503436,
+      "gap_err_ms": 0.054494,
+      "latency_lock_ms": 4.219033,
+      "latency_delete_ms": 3.582992,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035753,
+      "gap_err_ms": 0.0975295,
+      "latency_lock_ms": 4.347543,
+      "latency_delete_ms": 3.363185,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.607928,
+      "gap_err_ms": 0.478474,
+      "latency_lock_ms": 3.638111,
+      "latency_delete_ms": 3.109702,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.614777,
+      "gap_err_ms": 0.4822735,
+      "latency_lock_ms": 3.640201,
+      "latency_delete_ms": 3.128775,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.088768,
+      "gap_err_ms": 0.1130615,
+      "latency_lock_ms": 4.29497,
+      "latency_delete_ms": 3.44159,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035761,
+      "gap_err_ms": 0.0965315,
+      "latency_lock_ms": 4.441359,
+      "latency_delete_ms": 3.422492,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.62159,
+      "gap_err_ms": 0.48821,
+      "latency_lock_ms": 3.710669,
+      "latency_delete_ms": 3.132416,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.029814,
+      "gap_err_ms": 0.133311,
+      "latency_lock_ms": 3.412726,
+      "latency_delete_ms": 4.33634,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.614236,
+      "gap_err_ms": 0.5055295,
+      "latency_lock_ms": 3.5047,
+      "latency_delete_ms": 2.98167,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.032964,
+      "gap_err_ms": 0.10212,
+      "latency_lock_ms": 3.539902,
+      "latency_delete_ms": 4.475562,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.619538,
+      "gap_err_ms": 0.486025,
+      "latency_lock_ms": 4.353543,
+      "latency_delete_ms": 3.841068,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.626968,
+      "gap_err_ms": 0.492312,
+      "latency_lock_ms": 3.696018,
+      "latency_delete_ms": 3.136006,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.624806,
+      "gap_err_ms": 0.491104,
+      "latency_lock_ms": 3.732969,
+      "latency_delete_ms": 3.150316,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.00738,
+      "gap_err_ms": 0.0616225,
+      "latency_lock_ms": 4.534434,
+      "latency_delete_ms": 3.595027,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.625303,
+      "gap_err_ms": 0.489006,
+      "latency_lock_ms": 3.052867,
+      "latency_delete_ms": 4.664461,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.624388,
+      "gap_err_ms": 0.49164,
+      "latency_lock_ms": 2.725767,
+      "latency_delete_ms": 4.291535,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035368,
+      "gap_err_ms": 0.0983765,
+      "latency_lock_ms": 4.383493,
+      "latency_delete_ms": 3.401381,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035169,
+      "gap_err_ms": 0.0993375,
+      "latency_lock_ms": 3.385629,
+      "latency_delete_ms": 4.282503,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.572796,
+      "gap_err_ms": 0.4634945,
+      "latency_lock_ms": 3.914436,
+      "latency_delete_ms": 3.286999,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.579261,
+      "gap_err_ms": 0.4656785,
+      "latency_lock_ms": 3.894107,
+      "latency_delete_ms": 3.293807,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.626362,
+      "gap_err_ms": 0.489795,
+      "latency_lock_ms": 4.130674,
+      "latency_delete_ms": 3.573805,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.619106,
+      "gap_err_ms": 0.5046225,
+      "latency_lock_ms": 3.746184,
+      "latency_delete_ms": 3.141397,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.03457,
+      "gap_err_ms": 0.102538,
+      "latency_lock_ms": 4.421925,
+      "latency_delete_ms": 3.487677,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034768,
+      "gap_err_ms": 0.098927,
+      "latency_lock_ms": 4.451603,
+      "latency_delete_ms": 3.469745,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.620592,
+      "gap_err_ms": 0.4874395,
+      "latency_lock_ms": 2.909604,
+      "latency_delete_ms": 4.482925,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.625238,
+      "gap_err_ms": 0.493767,
+      "latency_lock_ms": 2.983597,
+      "latency_delete_ms": 4.619947,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.634619,
+      "gap_err_ms": 0.503511,
+      "latency_lock_ms": 2.86254,
+      "latency_delete_ms": 4.435876,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.043815,
+      "gap_err_ms": 0.106671,
+      "latency_lock_ms": 3.531108,
+      "latency_delete_ms": 4.46344,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.036838,
+      "gap_err_ms": 0.099024,
+      "latency_lock_ms": 4.232594,
+      "latency_delete_ms": 3.296621,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034661,
+      "gap_err_ms": 0.097935,
+      "latency_lock_ms": 4.457244,
+      "latency_delete_ms": 3.460891,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.032348,
+      "gap_err_ms": 0.136726,
+      "latency_lock_ms": 4.541826,
+      "latency_delete_ms": 3.535571,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.030088,
+      "gap_err_ms": 0.138124,
+      "latency_lock_ms": 4.273468,
+      "latency_delete_ms": 3.350349,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035132,
+      "gap_err_ms": 0.104331,
+      "latency_lock_ms": 4.363894,
+      "latency_delete_ms": 3.351322,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034957,
+      "gap_err_ms": 0.098948,
+      "latency_lock_ms": 4.067199,
+      "latency_delete_ms": 3.136061,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035166,
+      "gap_err_ms": 0.099503,
+      "latency_lock_ms": 4.210792,
+      "latency_delete_ms": 3.28449,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.614235,
+      "gap_err_ms": 0.4639735,
+      "latency_lock_ms": 3.847446,
+      "latency_delete_ms": 3.246763,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.030045,
+      "gap_err_ms": 0.132152,
+      "latency_lock_ms": 4.352144,
+      "latency_delete_ms": 3.370152,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.32304,
+      "gap_err_ms": 0.215436,
+      "latency_lock_ms": 4.189029,
+      "latency_delete_ms": 3.371431,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.581266,
+      "gap_err_ms": 0.468776,
+      "latency_lock_ms": 3.74363,
+      "latency_delete_ms": 3.129101,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.007556,
+      "gap_err_ms": 0.055704,
+      "latency_lock_ms": 4.226759,
+      "latency_delete_ms": 3.266253,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.619409,
+      "gap_err_ms": 0.4883165,
+      "latency_lock_ms": 3.939946,
+      "latency_delete_ms": 3.346772,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.622343,
+      "gap_err_ms": 0.4909345,
+      "latency_lock_ms": 3.70915,
+      "latency_delete_ms": 3.14412,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.621795,
+      "gap_err_ms": 0.488814,
+      "latency_lock_ms": 3.650083,
+      "latency_delete_ms": 3.092434,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.037129,
+      "gap_err_ms": 0.1036165,
+      "latency_lock_ms": 4.362571,
+      "latency_delete_ms": 3.372529,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.283879,
+      "gap_err_ms": 0.313664,
+      "latency_lock_ms": 3.493061,
+      "latency_delete_ms": 4.157337,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.418471,
+      "gap_err_ms": 0.2639585,
+      "latency_lock_ms": 4.063619,
+      "latency_delete_ms": 3.329392,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.64054,
+      "gap_err_ms": 0.498662,
+      "latency_lock_ms": 3.868016,
+      "latency_delete_ms": 3.283269,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.764208,
+      "gap_err_ms": 0.5801555,
+      "latency_lock_ms": 3.54156,
+      "latency_delete_ms": 2.921902,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.574828,
+      "gap_err_ms": 0.4678615,
+      "latency_lock_ms": 2.905899,
+      "latency_delete_ms": 4.36031,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.004601,
+      "gap_err_ms": 0.055019,
+      "latency_lock_ms": 4.436953,
+      "latency_delete_ms": 3.474263,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.615896,
+      "gap_err_ms": 0.470355,
+      "latency_lock_ms": 3.987917,
+      "latency_delete_ms": 3.44008,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034236,
+      "gap_err_ms": 0.0959005,
+      "latency_lock_ms": 3.433117,
+      "latency_delete_ms": 4.276051,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": 0.034672,
+      "gap_err_ms": 0.0955545,
+      "latency_lock_ms": 3.204283,
+      "latency_delete_ms": 4.043833,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.528118,
+      "gap_err_ms": 0.422905,
+      "latency_lock_ms": 3.42485,
+      "latency_delete_ms": 2.812774,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.539043,
+      "gap_err_ms": 0.5088485,
+      "latency_lock_ms": 3.49959,
+      "latency_delete_ms": 2.951755,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.032862,
+      "gap_err_ms": 0.09176,
+      "latency_lock_ms": 3.315414,
+      "latency_delete_ms": 4.209846,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.59986,
+      "gap_err_ms": 0.490495,
+      "latency_lock_ms": 3.647222,
+      "latency_delete_ms": 3.076825,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035931,
+      "gap_err_ms": 0.1013925,
+      "latency_lock_ms": 3.348915,
+      "latency_delete_ms": 4.174447,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.038005,
+      "gap_err_ms": 0.1000095,
+      "latency_lock_ms": 4.516561,
+      "latency_delete_ms": 3.508081,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034546,
+      "gap_err_ms": 0.098436,
+      "latency_lock_ms": 3.347232,
+      "latency_delete_ms": 4.522709,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.632231,
+      "gap_err_ms": 0.4967745,
+      "latency_lock_ms": 3.976561,
+      "latency_delete_ms": 3.466569,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.345664,
+      "gap_err_ms": 0.190852,
+      "latency_lock_ms": 4.111632,
+      "latency_delete_ms": 3.32154,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.582364,
+      "gap_err_ms": 0.4694525,
+      "latency_lock_ms": 3.091345,
+      "latency_delete_ms": 4.635707,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.094675,
+      "gap_err_ms": 0.10981,
+      "latency_lock_ms": 4.210411,
+      "latency_delete_ms": 3.146103,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.613227,
+      "gap_err_ms": 0.4825315,
+      "latency_lock_ms": 3.778561,
+      "latency_delete_ms": 3.260885,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.323679,
+      "gap_err_ms": 0.2159515,
+      "latency_lock_ms": 4.146381,
+      "latency_delete_ms": 3.343265,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034446,
+      "gap_err_ms": 0.0945745,
+      "latency_lock_ms": 4.633806,
+      "latency_delete_ms": 3.672226,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.620699,
+      "gap_err_ms": 0.4861995,
+      "latency_lock_ms": 4.144628,
+      "latency_delete_ms": 3.63116,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.575757,
+      "gap_err_ms": 0.465172,
+      "latency_lock_ms": 3.021893,
+      "latency_delete_ms": 4.551221,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034257,
+      "gap_err_ms": 0.1010205,
+      "latency_lock_ms": 3.591382,
+      "latency_delete_ms": 4.484625,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.629018,
+      "gap_err_ms": 0.483504,
+      "latency_lock_ms": 2.819251,
+      "latency_delete_ms": 4.399628,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.641225,
+      "gap_err_ms": 0.0553275,
+      "latency_lock_ms": 4.930459,
+      "latency_delete_ms": 4.440645,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.045469,
+      "gap_err_ms": 0.1063835,
+      "latency_lock_ms": 4.376715,
+      "latency_delete_ms": 3.339632,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.03508,
+      "gap_err_ms": 0.0967835,
+      "latency_lock_ms": 3.480147,
+      "latency_delete_ms": 4.435763,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     }
+    ],
+    "summary": {
+     "rounds": 100,
+     "both_ok": 41,
+     "lock_ok_version_gone": 16,
+     "delete_ok_version_present": 25,
+     "codes": {
+      "error:404:NoSuchKey/ok": 57,
+      "ok/error:403:AccessDenied": 2,
+      "ok/ok": 41
+     },
+     "realised_gap_ms": {
+      "n": 100,
+      "median": -0.522,
+      "p25": -0.62,
+      "p75": 0.034,
+      "min": -0.764,
+      "max": 0.284
+     }
+    },
+    "by_gap": {
+     "0.0": {
+      "rounds": 50,
+      "both_ok": 1,
+      "lock_ok_version_gone": 1,
+      "delete_ok_version_present": 0,
+      "codes": {
+       "error:404:NoSuchKey/ok": 49,
+       "ok/ok": 1
+      },
+      "realised_gap_ms": {
+       "n": 50,
+       "median": -0.619,
+       "p25": -0.625,
+       "p75": -0.606,
+       "min": -0.764,
+       "max": 0.035
+      }
+     },
+     "0.5": {
+      "rounds": 50,
+      "both_ok": 40,
+      "lock_ok_version_gone": 15,
+      "delete_ok_version_present": 25,
+      "codes": {
+       "error:404:NoSuchKey/ok": 8,
+       "ok/error:403:AccessDenied": 2,
+       "ok/ok": 40
+      },
+      "realised_gap_ms": {
+       "n": 50,
+       "median": 0.034,
+       "p25": -0.005,
+       "p75": 0.035,
+       "min": -0.641,
+       "max": 0.284
+      }
+     }
+    }
+   },
+   "governance": {
+    "sequential": {
+     "delete_then_lock": {
+      "ok then error:404:NoSuchKey; version lost": 5
+     },
+     "lock_then_delete": {
+      "ok then error:403:AccessDenied; version present": 5
+     },
+     "correct": true
+    },
+    "rounds": [
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.007185,
+      "gap_err_ms": 0.055566,
+      "latency_lock_ms": 4.623625,
+      "latency_delete_ms": 3.695592,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035941,
+      "gap_err_ms": 0.098607,
+      "latency_lock_ms": 3.638912,
+      "latency_delete_ms": 4.560944,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034834,
+      "gap_err_ms": 0.10164,
+      "latency_lock_ms": 3.647911,
+      "latency_delete_ms": 4.509097,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.036043,
+      "gap_err_ms": 0.099023,
+      "latency_lock_ms": 4.546256,
+      "latency_delete_ms": 3.564911,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.007792,
+      "gap_err_ms": 0.0538785,
+      "latency_lock_ms": 3.671965,
+      "latency_delete_ms": 4.63136,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035318,
+      "gap_err_ms": 0.098246,
+      "latency_lock_ms": 3.496512,
+      "latency_delete_ms": 4.440676,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.622687,
+      "gap_err_ms": 0.489148,
+      "latency_lock_ms": 4.155416,
+      "latency_delete_ms": 3.636627,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035956,
+      "gap_err_ms": 0.099365,
+      "latency_lock_ms": 3.69847,
+      "latency_delete_ms": 4.617121,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.62216,
+      "gap_err_ms": 0.489016,
+      "latency_lock_ms": 3.723787,
+      "latency_delete_ms": 3.214828,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.06869,
+      "gap_err_ms": 0.100386,
+      "latency_lock_ms": 3.682273,
+      "latency_delete_ms": 4.702103,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.6175,
+      "gap_err_ms": 0.5050595,
+      "latency_lock_ms": 3.123897,
+      "latency_delete_ms": 4.701219,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.624256,
+      "gap_err_ms": 0.491451,
+      "latency_lock_ms": 3.807673,
+      "latency_delete_ms": 3.246487,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.006309,
+      "gap_err_ms": 0.0549395,
+      "latency_lock_ms": 4.730385,
+      "latency_delete_ms": 3.73427,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.036635,
+      "gap_err_ms": 0.100934,
+      "latency_lock_ms": 3.607409,
+      "latency_delete_ms": 4.524353,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.622189,
+      "gap_err_ms": 0.509244,
+      "latency_lock_ms": 4.319221,
+      "latency_delete_ms": 3.78121,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.635076,
+      "gap_err_ms": 0.501757,
+      "latency_lock_ms": 3.03101,
+      "latency_delete_ms": 4.618738,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.007061,
+      "gap_err_ms": 0.054005,
+      "latency_lock_ms": 3.811346,
+      "latency_delete_ms": 4.787044,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.62185,
+      "gap_err_ms": 0.492018,
+      "latency_lock_ms": 3.984595,
+      "latency_delete_ms": 3.464403,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.029934,
+      "gap_err_ms": 0.136957,
+      "latency_lock_ms": 4.643261,
+      "latency_delete_ms": 3.6537,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.630475,
+      "gap_err_ms": 0.494778,
+      "latency_lock_ms": 2.733941,
+      "latency_delete_ms": 4.317835,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.625498,
+      "gap_err_ms": 0.4946465,
+      "latency_lock_ms": 2.907723,
+      "latency_delete_ms": 4.480477,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.651098,
+      "gap_err_ms": 0.493219,
+      "latency_lock_ms": 3.910881,
+      "latency_delete_ms": 3.348315,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.090714,
+      "gap_err_ms": 0.1224925,
+      "latency_lock_ms": 4.321093,
+      "latency_delete_ms": 3.465301,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.03748,
+      "gap_err_ms": 0.1020325,
+      "latency_lock_ms": 3.699438,
+      "latency_delete_ms": 4.647004,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.634334,
+      "gap_err_ms": 0.5022865,
+      "latency_lock_ms": 3.721585,
+      "latency_delete_ms": 3.173162,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.627483,
+      "gap_err_ms": 0.4953245,
+      "latency_lock_ms": 4.124765,
+      "latency_delete_ms": 3.53959,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.507801,
+      "gap_err_ms": 0.55303,
+      "latency_lock_ms": 5.222588,
+      "latency_delete_ms": 4.555351,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.04971,
+      "gap_err_ms": 0.110744,
+      "latency_lock_ms": 4.822486,
+      "latency_delete_ms": 3.838629,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.765056,
+      "gap_err_ms": 0.855746,
+      "latency_lock_ms": 2.505906,
+      "latency_delete_ms": 4.250051,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.003276,
+      "gap_err_ms": 0.060822,
+      "latency_lock_ms": 4.533956,
+      "latency_delete_ms": 3.337413,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.637806,
+      "gap_err_ms": 0.5054695,
+      "latency_lock_ms": 3.948222,
+      "latency_delete_ms": 3.393147,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.036364,
+      "gap_err_ms": 0.09852,
+      "latency_lock_ms": 4.62807,
+      "latency_delete_ms": 3.604201,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.03728,
+      "gap_err_ms": 0.101299,
+      "latency_lock_ms": 3.704071,
+      "latency_delete_ms": 4.62332,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.621123,
+      "gap_err_ms": 0.5086725,
+      "latency_lock_ms": 3.737187,
+      "latency_delete_ms": 3.176829,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034498,
+      "gap_err_ms": 0.0992425,
+      "latency_lock_ms": 4.574255,
+      "latency_delete_ms": 3.581137,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.622046,
+      "gap_err_ms": 0.511249,
+      "latency_lock_ms": 3.676896,
+      "latency_delete_ms": 3.089841,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.050575,
+      "gap_err_ms": 0.0745885,
+      "latency_lock_ms": 4.589514,
+      "latency_delete_ms": 3.69111,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.634768,
+      "gap_err_ms": 0.503254,
+      "latency_lock_ms": 4.22475,
+      "latency_delete_ms": 3.729389,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.62981,
+      "gap_err_ms": 0.499069,
+      "latency_lock_ms": 4.11644,
+      "latency_delete_ms": 3.617441,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.64401,
+      "gap_err_ms": 0.51049,
+      "latency_lock_ms": 4.002015,
+      "latency_delete_ms": 3.422331,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.62975,
+      "gap_err_ms": 0.499101,
+      "latency_lock_ms": 4.191209,
+      "latency_delete_ms": 3.683872,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.036097,
+      "gap_err_ms": 0.0978915,
+      "latency_lock_ms": 3.478904,
+      "latency_delete_ms": 4.554429,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035025,
+      "gap_err_ms": 0.099187,
+      "latency_lock_ms": 3.691089,
+      "latency_delete_ms": 4.627592,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.623705,
+      "gap_err_ms": 0.4941105,
+      "latency_lock_ms": 4.483192,
+      "latency_delete_ms": 3.919638,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034041,
+      "gap_err_ms": 0.0987465,
+      "latency_lock_ms": 4.58211,
+      "latency_delete_ms": 3.641752,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.711459,
+      "gap_err_ms": 0.5381075,
+      "latency_lock_ms": 3.725056,
+      "latency_delete_ms": 3.267449,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.631428,
+      "gap_err_ms": 0.4982775,
+      "latency_lock_ms": 3.668343,
+      "latency_delete_ms": 3.16496,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.628512,
+      "gap_err_ms": 0.4982105,
+      "latency_lock_ms": 2.924101,
+      "latency_delete_ms": 4.509155,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.594624,
+      "gap_err_ms": 0.4756125,
+      "latency_lock_ms": 3.667825,
+      "latency_delete_ms": 3.121545,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.58247,
+      "gap_err_ms": 0.471891,
+      "latency_lock_ms": 3.220921,
+      "latency_delete_ms": 4.745766,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 1.330192,
+      "gap_err_ms": 0.0489335,
+      "latency_lock_ms": 3.26738,
+      "latency_delete_ms": 3.134687,
+      "lock": "ok",
+      "delete": "error:403:AccessDenied",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.604293,
+      "gap_err_ms": 0.4997195,
+      "latency_lock_ms": 4.219001,
+      "latency_delete_ms": 3.691443,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.020543,
+      "gap_err_ms": 0.1102515,
+      "latency_lock_ms": 3.311434,
+      "latency_delete_ms": 4.200954,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.568764,
+      "gap_err_ms": 0.461747,
+      "latency_lock_ms": 3.873364,
+      "latency_delete_ms": 3.29951,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.584815,
+      "gap_err_ms": 0.477357,
+      "latency_lock_ms": 3.871387,
+      "latency_delete_ms": 3.323818,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.073832,
+      "gap_err_ms": 0.135979,
+      "latency_lock_ms": 4.527468,
+      "latency_delete_ms": 3.543218,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.032613,
+      "gap_err_ms": 0.0936355,
+      "latency_lock_ms": 4.626488,
+      "latency_delete_ms": 3.66171,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.037618,
+      "gap_err_ms": 0.099203,
+      "latency_lock_ms": 3.731598,
+      "latency_delete_ms": 4.577812,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.575464,
+      "gap_err_ms": 0.4641775,
+      "latency_lock_ms": 3.01641,
+      "latency_delete_ms": 4.531363,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.652033,
+      "gap_err_ms": 0.5014685,
+      "latency_lock_ms": 3.690153,
+      "latency_delete_ms": 3.149491,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.096087,
+      "gap_err_ms": 0.1287935,
+      "latency_lock_ms": 4.8444,
+      "latency_delete_ms": 4.041933,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.624869,
+      "gap_err_ms": 0.493328,
+      "latency_lock_ms": 3.577055,
+      "latency_delete_ms": 5.266237,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.604063,
+      "gap_err_ms": 0.478172,
+      "latency_lock_ms": 3.060892,
+      "latency_delete_ms": 4.620592,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034886,
+      "gap_err_ms": 0.098527,
+      "latency_lock_ms": 4.358318,
+      "latency_delete_ms": 3.421632,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.446842,
+      "gap_err_ms": 0.476402,
+      "latency_lock_ms": 3.840724,
+      "latency_delete_ms": 5.234616,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035348,
+      "gap_err_ms": 0.1006495,
+      "latency_lock_ms": 4.538209,
+      "latency_delete_ms": 3.590264,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.008814,
+      "gap_err_ms": 0.055943,
+      "latency_lock_ms": 3.545207,
+      "latency_delete_ms": 4.508825,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034644,
+      "gap_err_ms": 0.100953,
+      "latency_lock_ms": 3.936035,
+      "latency_delete_ms": 4.801208,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034833,
+      "gap_err_ms": 0.1014155,
+      "latency_lock_ms": 4.324564,
+      "latency_delete_ms": 3.346174,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034626,
+      "gap_err_ms": 0.0990605,
+      "latency_lock_ms": 4.564052,
+      "latency_delete_ms": 3.579734,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.617112,
+      "gap_err_ms": 0.5070005,
+      "latency_lock_ms": 4.258515,
+      "latency_delete_ms": 3.715285,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034822,
+      "gap_err_ms": 0.097734,
+      "latency_lock_ms": 3.813229,
+      "latency_delete_ms": 4.731291,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.036407,
+      "gap_err_ms": 0.1027405,
+      "latency_lock_ms": 3.755493,
+      "latency_delete_ms": 4.61624,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.050365,
+      "gap_err_ms": 0.074197,
+      "latency_lock_ms": 3.791691,
+      "latency_delete_ms": 4.802092,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.62442,
+      "gap_err_ms": 0.493693,
+      "latency_lock_ms": 3.656173,
+      "latency_delete_ms": 3.140727,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.008032,
+      "gap_err_ms": 0.05687,
+      "latency_lock_ms": 4.110821,
+      "latency_delete_ms": 3.19923,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.092759,
+      "gap_err_ms": 0.1245775,
+      "latency_lock_ms": 2.930163,
+      "latency_delete_ms": 3.928753,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.6229,
+      "gap_err_ms": 0.4912935,
+      "latency_lock_ms": 3.800808,
+      "latency_delete_ms": 3.225076,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.627733,
+      "gap_err_ms": 0.4957915,
+      "latency_lock_ms": 3.851693,
+      "latency_delete_ms": 3.279135,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.627477,
+      "gap_err_ms": 0.5161515,
+      "latency_lock_ms": 3.617438,
+      "latency_delete_ms": 3.033536,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.035058,
+      "gap_err_ms": 0.100766,
+      "latency_lock_ms": 4.290707,
+      "latency_delete_ms": 3.361413,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.034606,
+      "gap_err_ms": 0.097874,
+      "latency_lock_ms": 3.954139,
+      "latency_delete_ms": 4.90582,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.626104,
+      "gap_err_ms": 0.49118,
+      "latency_lock_ms": 4.086697,
+      "latency_delete_ms": 3.571165,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.029923,
+      "gap_err_ms": 0.1383265,
+      "latency_lock_ms": 3.867177,
+      "latency_delete_ms": 4.775568,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": -0.101337,
+      "gap_err_ms": 0.1155765,
+      "latency_lock_ms": 3.590664,
+      "latency_delete_ms": 4.653976,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.629244,
+      "gap_err_ms": 0.4957475,
+      "latency_lock_ms": 3.842511,
+      "latency_delete_ms": 3.333631,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.036885,
+      "gap_err_ms": 0.100865,
+      "latency_lock_ms": 3.351982,
+      "latency_delete_ms": 4.260914,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.586792,
+      "gap_err_ms": 0.474044,
+      "latency_lock_ms": 4.029049,
+      "latency_delete_ms": 3.436992,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.030346,
+      "gap_err_ms": 0.131949,
+      "latency_lock_ms": 3.225085,
+      "latency_delete_ms": 4.156499,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.036047,
+      "gap_err_ms": 0.1044005,
+      "latency_lock_ms": 4.212968,
+      "latency_delete_ms": 3.176011,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.637805,
+      "gap_err_ms": 0.5068955,
+      "latency_lock_ms": 3.627909,
+      "latency_delete_ms": 3.072388,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.044786,
+      "gap_err_ms": 0.1076925,
+      "latency_lock_ms": 3.439894,
+      "latency_delete_ms": 4.325182,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.82478,
+      "gap_err_ms": 0.6891275,
+      "latency_lock_ms": 2.991929,
+      "latency_delete_ms": 2.59938,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.625434,
+      "gap_err_ms": 0.4932405,
+      "latency_lock_ms": 3.918901,
+      "latency_delete_ms": 3.409075,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.633774,
+      "gap_err_ms": 0.5012445,
+      "latency_lock_ms": 3.595939,
+      "latency_delete_ms": 3.042797,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.03355,
+      "gap_err_ms": 0.097741,
+      "latency_lock_ms": 3.652712,
+      "latency_delete_ms": 4.605373,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.5,
+      "gap_ms": 0.039577,
+      "gap_err_ms": 0.1406625,
+      "latency_lock_ms": 4.270584,
+      "latency_delete_ms": 3.233746,
+      "lock": "ok",
+      "delete": "ok",
+      "after": "present"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.63295,
+      "gap_err_ms": 0.500723,
+      "latency_lock_ms": 3.55195,
+      "latency_delete_ms": 2.991245,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.620772,
+      "gap_err_ms": 0.5101615,
+      "latency_lock_ms": 2.968321,
+      "latency_delete_ms": 4.528724,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     },
+     {
+      "gap_nominal_ms": 0.0,
+      "gap_ms": -0.63879,
+      "gap_err_ms": 0.50219,
+      "latency_lock_ms": 2.790548,
+      "latency_delete_ms": 4.377601,
+      "lock": "error:404:NoSuchKey",
+      "delete": "ok",
+      "after": "lost"
+     }
+    ],
+    "summary": {
+     "rounds": 100,
+     "both_ok": 45,
+     "lock_ok_version_gone": 24,
+     "delete_ok_version_present": 21,
+     "codes": {
+      "error:404:NoSuchKey/ok": 53,
+      "ok/error:403:AccessDenied": 2,
+      "ok/ok": 45
+     },
+     "realised_gap_ms": {
+      "n": 100,
+      "median": -0.274,
+      "p25": -0.625,
+      "p75": 0.035,
+      "min": -0.825,
+      "max": 1.33
+     }
+    },
+    "by_gap": {
+     "0.0": {
+      "rounds": 50,
+      "both_ok": 1,
+      "lock_ok_version_gone": 1,
+      "delete_ok_version_present": 0,
+      "codes": {
+       "error:404:NoSuchKey/ok": 49,
+       "ok/ok": 1
+      },
+      "realised_gap_ms": {
+       "n": 50,
+       "median": -0.625,
+       "p25": -0.634,
+       "p75": -0.62,
+       "min": -0.825,
+       "max": -0.093
+      }
+     },
+     "0.5": {
+      "rounds": 50,
+      "both_ok": 44,
+      "lock_ok_version_gone": 23,
+      "delete_ok_version_present": 21,
+      "codes": {
+       "error:404:NoSuchKey/ok": 4,
+       "ok/error:403:AccessDenied": 2,
+       "ok/ok": 44
+      },
+      "realised_gap_ms": {
+       "n": 50,
+       "median": 0.035,
+       "p25": -0.006,
+       "p75": 0.036,
+       "min": -0.447,
+       "max": 1.33
+      }
+     }
+    }
+   }
+  },
+  "upload": {},
+  "version": "4.59 [4.59 @ 60e76eee9]",
+  "build": {
+   "kind": "native",
+   "binary": "build/bin-seaweedfs-4.59/weed",
+   "sha256": "a8cb85fffcb7cee02df912625505386986e14923d0f7669f938365b196ee3b52"
+  }
+ },
+ "run": {
+  "schema": 3,
+  "status": "complete",
+  "started": "2026-12-21T16:17:45+00:00",
+  "ended": "2026-12-21T16:18:08+00:00",
+  "experiment": "object_lock_races",
+  "argv": [
+   "--stores",
+   "versity-1.12.0",
+   "seaweedfs-4.59",
+   "--families",
+   "protect",
+   "--protect-gaps",
+   "0",
+   "0.5",
+   "--rounds",
+   "50",
+   "--sequential",
+   "5",
+   "--seed",
+   "2",
+   "--tag",
+   "baremetal-trial2"
+  ],
+  "suspended_s": 0.0
+ }
+}

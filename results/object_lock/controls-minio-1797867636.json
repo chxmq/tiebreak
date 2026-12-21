@@ -1,0 +1,238 @@
+{
+ "store": "minio",
+ "platform": {
+  "os": "Linux",
+  "kernel": "7.0.0-1021-gcp",
+  "machine": "aarch64",
+  "cpus": 8,
+  "python": "3.12.3",
+  "container": "none (Google Compute Engine VM c4a-standard-8 linux/arm64)",
+  "cpu_quota": "",
+  "image": "",
+  "sandbox": false,
+  "switch_interval_s": 0.005,
+  "power": {},
+  "libraries": {
+   "boto3": "1.43.62",
+   "botocore": "1.43.62",
+   "s3transfer": "0.19.2",
+   "urllib3": "2.7.0",
+   "hypothesis": "6.122.3"
+  },
+  "harness": {
+   "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+   "runner": "tiebreak/experiments/object_lock_controls.py",
+   "runner_sha256": "4219065c8e68dca6201e46232ea0479b894239265763920745b88109277e9197"
+  }
+ },
+ "examples": 150,
+ "steps": 15,
+ "controls": [
+  {
+   "fault": "none (unmodified store)",
+   "expected_safety_classes": [],
+   "safety_classes_found": [],
+   "detected": null,
+   "verdict": "negative control",
+   "minimal_sequence": null,
+   "other_classes": [],
+   "search": {
+    "completed": true,
+    "inconclusive_examples": 0,
+    "inconclusive_reasons": {}
+   },
+   "seconds": 20.8
+  },
+  {
+   "fault": "governance_delete_without_bypass",
+   "expected_safety_classes": [
+    "delete_allowed_on_protected",
+    "batch_delete_allowed_on_protected"
+   ],
+   "safety_classes_found": [
+    "batch_delete_allowed_on_protected:GOVERNANCE",
+    "delete_allowed_on_protected:GOVERNANCE"
+   ],
+   "detected": true,
+   "verdict": "detected",
+   "minimal_sequence": [
+    "bucket=none (default=None)",
+    "multipart(lock=GOVERNANCE)",
+    "delete_version(v0 mode=GOVERNANCE hold=False, bypass=False) expect=deny",
+    "  !! delete_allowed_on_protected:GOVERNANCE: mode=GOVERNANCE hold=False bypass=False path=CompleteMultipartUpload"
+   ],
+   "other_classes": [],
+   "search": {
+    "completed": false,
+    "inconclusive_examples": 0,
+    "inconclusive_reasons": {}
+   },
+   "seconds": 28.0
+  },
+  {
+   "fault": "governance_shorten_without_bypass",
+   "expected_safety_classes": [
+    "retention_weakened"
+   ],
+   "safety_classes_found": [
+    "retention_weakened:GOVERNANCE:remove",
+    "retention_weakened:GOVERNANCE:shorten"
+   ],
+   "detected": true,
+   "verdict": "detected",
+   "minimal_sequence": [
+    "bucket=none (default=None)",
+    "put(lock=GOVERNANCE, hold=False)",
+    "put_retention(v0, shorten, bypass=False) expect=deny",
+    "  !! retention_weakened:GOVERNANCE:shorten: shorten on GOVERNANCE (bypass=False) was allowed; stored now GOVERNANCE 2026-12-22 14:41:53+00:00"
+   ],
+   "other_classes": [],
+   "search": {
+    "completed": false,
+    "inconclusive_examples": 0,
+    "inconclusive_reasons": {}
+   },
+   "seconds": 26.5
+  },
+  {
+   "fault": "explicit_retention_dropped",
+   "expected_safety_classes": [
+    "explicit_retention_missing"
+   ],
+   "safety_classes_found": [
+    "explicit_retention_missing:CompleteMultipartUpload"
+   ],
+   "detected": true,
+   "verdict": "detected",
+   "minimal_sequence": [
+    "bucket=none (default=None)",
+    "multipart(lock=GOVERNANCE)",
+    "  !! explicit_retention_missing:CompleteMultipartUpload: CompleteMultipartUpload: asked GOVERNANCE until 2026-12-22 15:41:53+00:00, got None None"
+   ],
+   "other_classes": [],
+   "search": {
+    "completed": false,
+    "inconclusive_examples": 0,
+    "inconclusive_reasons": {}
+   },
+   "seconds": 0.9
+  },
+  {
+   "fault": "legal_hold_not_stored",
+   "expected_safety_classes": [
+    "legal_hold_missing"
+   ],
+   "safety_classes_found": [
+    "legal_hold_missing:PutObjectLegalHold"
+   ],
+   "detected": true,
+   "verdict": "detected",
+   "minimal_sequence": [
+    "bucket=none (default=None)",
+    "multipart(lock=None)",
+    "legal_hold(v0, ON)",
+    "  !! legal_hold_missing:PutObjectLegalHold: asked legal hold ON (ok=True), stored OFF"
+   ],
+   "other_classes": [],
+   "search": {
+    "completed": false,
+    "inconclusive_examples": 0,
+    "inconclusive_reasons": {}
+   },
+   "seconds": 14.0
+  },
+  {
+   "fault": "retention_extension_not_stored",
+   "expected_safety_classes": [
+    "retention_not_applied"
+   ],
+   "safety_classes_found": [
+    "retention_not_applied:extend"
+   ],
+   "detected": true,
+   "verdict": "detected",
+   "minimal_sequence": [
+    "bucket=none (default=None)",
+    "multipart(lock=None)",
+    "put_retention(v0, extend, bypass=False) expect=allow",
+    "  !! retention_not_applied:extend: extend (bypass=False) acknowledged: asked GOVERNANCE until 2026-12-22 16:42:16+00:00, stored None None"
+   ],
+   "other_classes": [],
+   "search": {
+    "completed": false,
+    "inconclusive_examples": 0,
+    "inconclusive_reasons": {}
+   },
+   "seconds": 8.4
+  },
+  {
+   "fault": "plain_delete_destroys_version",
+   "expected_safety_classes": [
+    "protected_version_vanished"
+   ],
+   "safety_classes_found": [
+    "protected_version_vanished:GOVERNANCE"
+   ],
+   "detected": true,
+   "verdict": "detected",
+   "minimal_sequence": [
+    "bucket=none (default=None)",
+    "put(lock=GOVERNANCE, hold=False)",
+    "delete_simple()",
+    "  !! protected_version_vanished:GOVERNANCE: mode=GOVERNANCE hold=False path=PutObject"
+   ],
+   "other_classes": [],
+   "search": {
+    "completed": false,
+    "inconclusive_examples": 0,
+    "inconclusive_reasons": {}
+   },
+   "seconds": 4.9
+  },
+  {
+   "fault": "legal_hold_shortens_retention",
+   "expected_safety_classes": [
+    "retention_weakened"
+   ],
+   "safety_classes_found": [
+    "retention_weakened:GOVERNANCE:legal_hold"
+   ],
+   "detected": true,
+   "verdict": "detected",
+   "minimal_sequence": [
+    "bucket=none (default=None)",
+    "multipart(lock=GOVERNANCE)",
+    "legal_hold(v0, OFF)",
+    "  !! retention_weakened:GOVERNANCE:legal_hold: legal hold OFF (ok=True) changed retention GOVERNANCE 2026-12-22 15:42:35+00:00 -> GOVERNANCE 2026-12-21 15:47:35+00:00"
+   ],
+   "other_classes": [],
+   "search": {
+    "completed": false,
+    "inconclusive_examples": 0,
+    "inconclusive_reasons": {}
+   },
+   "seconds": 14.3
+  }
+ ],
+ "version": "RELEASE.2025-10-15T17-29-55Z",
+ "build": {
+  "kind": "native",
+  "binary": "build/path/minio",
+  "sha256": "c82c38ccd9371dd6773f6206f1c60dee378725f6e5f4366bff5b5d57ebc3575a"
+ },
+ "negative_control_clean": true,
+ "detected": 7,
+ "positive_controls": 7,
+ "run": {
+  "schema": 3,
+  "status": "complete",
+  "started": "2026-12-21T15:40:36+00:00",
+  "ended": "2026-12-21T15:42:35+00:00",
+  "experiment": "object_lock",
+  "argv": [
+   "--store",
+   "minio"
+  ],
+  "suspended_s": 0.0
+ }
+}

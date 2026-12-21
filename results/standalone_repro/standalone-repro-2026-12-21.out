@@ -1,0 +1,119 @@
+store seaweedfs 4.53
+$ python3 repro/seaweedfs_12619_conditional_delete.py <endpoint> 50
+boto3 1.43.62
+versioning=off       rounds=50 both-succeeded=0 statuses={(204, 412): 50}
+versioning=Enabled   rounds=50 both-succeeded=50 statuses={(204, 204): 50} delete-markers-per-key={2: 50}
+versioning=Suspended rounds=50 both-succeeded=46 statuses={(204, 204): 46, (204, 412): 4} delete-markers-per-key={1: 50}
+clean-up: removed 3 of 3 buckets created by this run
+VERDICT: DEFECT OBSERVED: both conditional deletes succeeded in 96 of 150 rounds (exit code 1)
+exit code: 1
+store seaweedfs-fix-versioned-conditional-delete 4.53 [fix-versioned-conditional-delete @ 3694c5c43]
+$ python3 repro/seaweedfs_12619_conditional_delete.py <endpoint> 50
+boto3 1.43.62
+versioning=off       rounds=50 both-succeeded=0 statuses={(204, 412): 50}
+versioning=Enabled   rounds=50 both-succeeded=0 statuses={(204, 412): 50} delete-markers-per-key={1: 50}
+versioning=Suspended rounds=50 both-succeeded=0 statuses={(204, 412): 50} delete-markers-per-key={1: 50}
+clean-up: removed 3 of 3 buckets created by this run
+VERDICT: defect not observed: exactly one delete succeeded in each of 150 rounds (exit code 0)
+exit code: 0
+store seaweedfs-4.59 4.59 [4.59 @ 60e76eee9]
+$ python3 repro/seaweedfs_12619_conditional_delete.py <endpoint> 50
+boto3 1.43.62
+versioning=off       rounds=50 both-succeeded=0 statuses={(204, 412): 50}
+versioning=Enabled   rounds=50 both-succeeded=0 statuses={(204, 412): 50} delete-markers-per-key={1: 50}
+versioning=Suspended rounds=50 both-succeeded=0 statuses={(204, 412): 50} delete-markers-per-key={1: 50}
+clean-up: removed 3 of 3 buckets created by this run
+VERDICT: defect not observed: exactly one delete succeeded in each of 150 rounds (exit code 0)
+exit code: 0
+store versity 1.11.0
+$ python3 repro/versity_2200_lost_version.py <endpoint>
+boto3 1.43.62
+  lost: PUT returned VersionId 01MACRHF5RHPRJ5Q4P2S4P6T0Q; GET of that version -> 404 NoSuchVersion
+  lost: PUT returned VersionId 01MACRHF7XAXYX2JJERS4QVNJH; GET of that version -> 404 NoSuchVersion
+acknowledged PUTs: 98/100; version missing afterwards: 2; wrong bytes: 0
+clean-up: removed bucket lost-put-602d92a4
+VERDICT: DEFECT OBSERVED: of 98 acknowledged uploads, 2 could not be read back and 0 returned other bytes (exit code 1)
+exit code: 1
+store versity 1.11.0
+$ python3 repro/versity_2200_lost_version.py <endpoint>
+boto3 1.43.62
+acknowledged PUTs: 100/100; version missing afterwards: 0; wrong bytes: 0
+clean-up: removed bucket lost-put-5fadb801
+VERDICT: defect not observed: all 100 acknowledged uploads were readable afterwards (exit code 0). The race depends on timing; this does not show that the defect is absent
+exit code: 0
+store versity 1.11.0
+$ python3 repro/versity_2200_lost_version.py <endpoint>
+boto3 1.43.62
+  lost: PUT returned VersionId 01MACRHHYC27FCE84VCEXHP2DE; GET of that version -> 404 NoSuchVersion
+  lost: PUT returned VersionId 01MACRHJ0X9RZ0B407SCV2DAK0; GET of that version -> 404 NoSuchVersion
+acknowledged PUTs: 100/100; version missing afterwards: 2; wrong bytes: 0
+clean-up: removed bucket lost-put-db95228b
+VERDICT: DEFECT OBSERVED: of 100 acknowledged uploads, 2 could not be read back and 0 returned other bytes (exit code 1)
+exit code: 1
+store versity-1.12.0 1.12.0
+$ python3 repro/versity_2200_lost_version.py <endpoint>
+boto3 1.43.62
+acknowledged PUTs: 100/100; version missing afterwards: 0; wrong bytes: 0
+clean-up: removed bucket lost-put-154098c3
+VERDICT: defect not observed: all 100 acknowledged uploads were readable afterwards (exit code 0). The race depends on timing; this does not show that the defect is absent
+exit code: 0
+store ceph-v21.2.1 Ceph RGW v21.2.1 (RADOS, 1 OSD)
+$ python3 repro/object_lock_vs_delete.py <endpoint> 30
+boto3 1.43.62
+  sequential retention, delete, then lock: ok, then 404 NoSuchKey; version gone
+  sequential retention, lock, then delete: ok, then 403 AccessDenied; version present
+  sequential legal hold, delete, then lock: ok, then 404 NoSuchKey; version gone
+  sequential legal hold, lock, then delete: ok, then 403 AccessDenied; version present
+  race retention: both succeeded in 30/30 rounds; version gone after an acknowledged lock in 30/30; answers {'lock ok / delete ok': 30}
+  race legal hold: both succeeded in 30/30 rounds; version gone after an acknowledged lock in 30/30; answers {'lock ok / delete ok': 30}
+clean-up: removed bucket lock-race-9008a98a
+VERDICT: DEFECT OBSERVED: in 60 rounds a lock was acknowledged on a version that the concurrent delete removed (exit code 1)
+exit code: 1
+store versity-1.12.0 1.12.0
+$ python3 repro/object_lock_vs_delete.py <endpoint> 30
+boto3 1.43.62
+  sequential retention, delete, then lock: ok, then 404 NoSuchVersion; version gone
+  sequential retention, lock, then delete: ok, then 403 AccessDenied; version present
+  sequential legal hold, delete, then lock: ok, then 404 NoSuchVersion; version gone
+  sequential legal hold, lock, then delete: ok, then 403 AccessDenied; version present
+  race retention: both succeeded in 9/30 rounds; version gone after an acknowledged lock in 9/30; answers {'lock 404 NoSuchVersion / delete ok': 17, 'lock 500 InternalError / delete ok': 3, 'lock ok / delete 403 AccessDenied': 1, 'lock ok / delete ok': 9}
+  race legal hold: both succeeded in 7/30 rounds; version gone after an acknowledged lock in 7/30; answers {'lock 404 NoSuchVersion / delete ok': 9, 'lock ok / delete 403 AccessDenied': 14, 'lock ok / delete ok': 7}
+clean-up: removed bucket lock-race-e64f0d2d
+VERDICT: DEFECT OBSERVED: in 16 rounds a lock was acknowledged on a version that the concurrent delete removed (exit code 1)
+exit code: 1
+store seaweedfs-4.59 4.59 [4.59 @ 60e76eee9]
+$ python3 repro/object_lock_vs_delete.py <endpoint> 300
+boto3 1.43.62
+  sequential retention, delete, then lock: ok, then 404 NoSuchKey; version gone
+  sequential retention, lock, then delete: ok, then 403 AccessDenied; version present
+  sequential legal hold, delete, then lock: ok, then 404 NoSuchKey; version gone
+  sequential legal hold, lock, then delete: ok, then 403 AccessDenied; version present
+  race retention: both succeeded in 64/300 rounds; version gone after an acknowledged lock in 12/300; answers {'lock 404 NoSuchKey / delete ok': 236, 'lock ok / delete ok': 64}
+  race legal hold: both succeeded in 47/300 rounds; version gone after an acknowledged lock in 9/300; answers {'lock 404 NoSuchKey / delete ok': 252, 'lock ok / delete 403 AccessDenied': 1, 'lock ok / delete ok': 47}
+clean-up: removed bucket lock-race-f2cfbfba
+VERDICT: DEFECT OBSERVED: in 21 rounds a lock was acknowledged on a version that the concurrent delete removed (exit code 1)
+exit code: 1
+store minio RELEASE.2025-10-15T17-29-55Z
+$ python3 repro/object_lock_vs_delete.py <endpoint> 30
+boto3 1.43.62
+  sequential retention, delete, then lock: ok, then 404 NoSuchVersion; version gone
+  sequential retention, lock, then delete: ok, then 400 InvalidRequest; version present
+  sequential legal hold, delete, then lock: ok, then 404 NoSuchVersion; version gone
+  sequential legal hold, lock, then delete: ok, then 400 InvalidRequest; version present
+  race retention: both succeeded in 0/30 rounds; version gone after an acknowledged lock in 0/30; answers {'lock 404 NoSuchVersion / delete ok': 29, 'lock ok / delete 400 InvalidRequest': 1}
+  race legal hold: both succeeded in 0/30 rounds; version gone after an acknowledged lock in 0/30; answers {'lock 404 NoSuchVersion / delete ok': 29, 'lock ok / delete 400 InvalidRequest': 1}
+clean-up: removed bucket lock-race-b3d9293c
+VERDICT: defect not observed (exit code 0). The race depends on timing; this does not show that the defect is absent
+exit code: 0
+store rustfs RustFS 1.0.5
+$ python3 repro/object_lock_vs_delete.py <endpoint> 30
+boto3 1.43.62
+  sequential retention, delete, then lock: ok, then 404 NoSuchVersion; version gone
+  sequential retention, lock, then delete: ok, then 403 AccessDenied; version present
+  sequential legal hold, delete, then lock: ok, then 500 InternalError; version gone
+  sequential legal hold, lock, then delete: ok, then 403 AccessDenied; version present
+  race retention: both succeeded in 0/30 rounds; version gone after an acknowledged lock in 0/30; answers {'lock 404 NoSuchVersion / delete ok': 26, 'lock ok / delete 403 AccessDenied': 4}
+  race legal hold: both succeeded in 0/30 rounds; version gone after an acknowledged lock in 0/30; answers {'lock 500 InternalError / delete ok': 15, 'lock ok / delete 403 AccessDenied': 15}
+clean-up: removed bucket lock-race-04877837
+VERDICT: defect not observed (exit code 0). The race depends on timing; this does not show that the defect is absent
+exit code: 0

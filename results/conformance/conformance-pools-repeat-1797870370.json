@@ -1,0 +1,179 @@
+{
+ "minio-pools": {
+  "store": "minio-pools",
+  "status": "complete",
+  "platform": {
+   "os": "Linux",
+   "kernel": "7.0.0-1021-gcp",
+   "machine": "aarch64",
+   "cpus": 8,
+   "python": "3.12.3",
+   "container": "none (Google Compute Engine VM c4a-standard-8 linux/arm64)",
+   "cpu_quota": "",
+   "image": "",
+   "sandbox": false,
+   "switch_interval_s": 0.005,
+   "power": {},
+   "libraries": {
+    "boto3": "1.43.62",
+    "botocore": "1.43.62",
+    "s3transfer": "0.19.2",
+    "urllib3": "2.7.0",
+    "hypothesis": "6.122.3"
+   },
+   "harness": {
+    "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+    "runner": "tiebreak/experiments/conformance_checks.py",
+    "runner_sha256": "0d87f324d89b687672b6cac3b949a3a9ca404addc7bbb72a6722649972975152"
+   }
+  },
+  "checks": [
+   {
+    "id": "C1",
+    "check": "PutObject If-Match on missing key",
+    "expected": "404",
+    "observed": "404",
+    "side_effect_ok": true,
+    "ok": true,
+    "versioning_setup": "ok"
+   },
+   {
+    "id": "C2",
+    "check": "CompleteMultipartUpload If-Match on missing key",
+    "expected": "404",
+    "observed": "404",
+    "side_effect_ok": true,
+    "ok": true,
+    "versioning_setup": "ok"
+   },
+   {
+    "id": "C3",
+    "check": "PutObject If-Match(old etag) when current version is a delete marker",
+    "expected": "404",
+    "observed": "404",
+    "side_effect_ok": true,
+    "ok": true,
+    "versioning_setup": "ok"
+   },
+   {
+    "id": "C4",
+    "check": "PutObject If-None-Match:* when current version is a delete marker",
+    "expected": "200",
+    "observed": "200",
+    "side_effect_ok": true,
+    "ok": true,
+    "versioning_setup": "ok"
+   },
+   {
+    "id": "C5",
+    "check": "CompleteMultipartUpload If-None-Match:* when current version is a delete marker",
+    "expected": "200",
+    "observed": "200",
+    "side_effect_ok": true,
+    "ok": true,
+    "versioning_setup": "ok"
+   },
+   {
+    "id": "C6",
+    "check": "CopyObject If-None-Match:* onto existing destination",
+    "expected": "412",
+    "observed": "200",
+    "side_effect_ok": false,
+    "ok": false,
+    "versioning_setup": "ok"
+   },
+   {
+    "id": "C7",
+    "check": "CopyObject If-Match(wrong etag) onto existing destination",
+    "expected": "412",
+    "observed": "200",
+    "side_effect_ok": false,
+    "ok": false,
+    "versioning_setup": "ok"
+   },
+   {
+    "id": "C8",
+    "check": "CopyObject If-Match(current etag) onto existing destination",
+    "expected": "200",
+    "observed": "200",
+    "side_effect_ok": true,
+    "ok": true,
+    "versioning_setup": "ok"
+   },
+   {
+    "id": "C9",
+    "check": "CopyObject If-Match onto missing destination",
+    "expected": "404",
+    "observed": "200",
+    "side_effect_ok": false,
+    "ok": false,
+    "versioning_setup": "ok"
+   },
+   {
+    "id": "C10",
+    "check": "DeleteObject If-Match(wrong etag)",
+    "expected": "412",
+    "observed": "204",
+    "side_effect_ok": false,
+    "ok": false,
+    "versioning_setup": "ok"
+   },
+   {
+    "id": "C11",
+    "check": "DeleteObject If-Match(current etag)",
+    "expected": "204",
+    "observed": "204",
+    "side_effect_ok": true,
+    "ok": true,
+    "versioning_setup": "ok"
+   },
+   {
+    "id": "C12",
+    "check": "DeleteObject If-Match:* when current version is a delete marker",
+    "expected": "404",
+    "observed": "204",
+    "side_effect_ok": true,
+    "ok": false,
+    "versioning_setup": "ok"
+   },
+   {
+    "id": "C13",
+    "check": "DeleteObjects with mismatched per-object ETag",
+    "expected": "error-element",
+    "observed": "deleted-element",
+    "side_effect_ok": false,
+    "ok": false,
+    "versioning_setup": "ok"
+   },
+   {
+    "id": "C14",
+    "check": "CompleteMultipartUpload If-None-Match:* onto existing object",
+    "expected": "412",
+    "observed": "412",
+    "side_effect_ok": true,
+    "ok": true,
+    "versioning_setup": "ok"
+   }
+  ],
+  "version": "RELEASE.2025-10-15T17-29-55Z (2 pools x 4 drives)",
+  "build": {
+   "kind": "native",
+   "binary": "build/path/minio",
+   "sha256": "c82c38ccd9371dd6773f6206f1c60dee378725f6e5f4366bff5b5d57ebc3575a"
+  }
+ },
+ "run": {
+  "schema": 3,
+  "status": "complete",
+  "started": "2026-12-21T16:26:10+00:00",
+  "ended": "2026-12-21T16:26:11+00:00",
+  "experiment": "conformance",
+  "argv": [
+   "--stores",
+   "minio-pools",
+   "--tag",
+   "pools-repeat"
+  ],
+  "suspended_s": 0.0
+ }
+}

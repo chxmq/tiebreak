@@ -1,0 +1,341 @@
+{
+ "note": "Images, suite commits and package versions behind the results; the binary hashes below are those of the 2026-11-24 macOS recording, while the 2026-12 re-run built each store natively per machine from the commits in cloud/gce_bootstrap.sh and records each binary's hash in its result file. Recorded by content on 2026-11-24 from the machine that ran them (read-only checks, no network). Binaries are identified by sha256; that hash, not the version string, is the identity. Upstream MinIO's repository has been archived (reported by the 2026-11 DevOps audit, not re-checked here): the tested release RELEASE.2025-10-15T17-29-55Z may no longer be downloadable, so the minio sha256 and source commit below are what identify it. Homebrew now ships a SeaweedFS release that already contains the fix for #12619, so the defect must be reproduced from a source build at the pinned commit (scripts/build_prefix_stores.sh).",
+ "paths": "Paths are relative to the project root unless they start with $HOMEBREW_PREFIX (/opt/homebrew on the recording machine). No home-directory paths are recorded. 'make pins-check' recomputes every sha256 below whose file exists.",
+ "recorded": "2026-11-24",
+
+ "python": {
+  "version": "3.12.13",
+  "interpreter": "pyenv CPython 3.12.13 (the 'python3' on PATH used by scripts/*.sh)",
+  "caveat": "Result files record only the Python version. The project's .venv is also CPython 3.12.13 but holds boto3 1.35.49 / botocore 1.35.99 / hypothesis 6.170.15. No script activates it, so the pyenv interpreter below is assumed to be the one that ran the experiments; the result files cannot confirm this."
+ },
+ "packages": {
+  "_source": "python3 -m pip show, closure of requirements.txt (Requires, recursively) in the pyenv interpreter",
+  "boto3": "1.43.62",
+  "botocore": "1.43.62",
+  "hypothesis": "6.122.3",
+  "pytest": "9.1.1",
+  "s3transfer": "0.19.2",
+  "urllib3": "2.7.0",
+  "jmespath": "1.1.0",
+  "python-dateutil": "2.9.0.post0",
+  "six": "1.17.0",
+  "attrs": "26.1.0",
+  "sortedcontainers": "2.4.0",
+  "iniconfig": "2.3.0",
+  "packaging": "26.2",
+  "pluggy": "1.6.0",
+  "pygments": "2.20.0"
+ },
+ "analysis_packages": {
+  "_source": "python3 -m pip show matplotlib and its Requires, recursively (analysis/make_figures.py)",
+  "matplotlib": "3.11.0",
+  "contourpy": "1.3.3",
+  "cycler": "0.12.1",
+  "fonttools": "4.63.0",
+  "kiwisolver": "1.5.0",
+  "numpy": "2.5.1",
+  "packaging": "26.2",
+  "pillow": "12.3.0",
+  "pyparsing": "3.3.2",
+  "python-dateutil": "2.9.0.post0",
+  "six": "1.17.0"
+ },
+
+ "native_stores": {
+  "_source": "command -v <name> -> realpath; '<name> --version' ('weed version'); shasum -a 256; 'go version -m <file>' for Go build info; Homebrew INSTALL_RECEIPT.json",
+  "minio": {
+   "registry_names": ["minio", "minio-pools"],
+   "command": "$HOMEBREW_PREFIX/bin/minio",
+   "path": "$HOMEBREW_PREFIX/Cellar/minio/2025-10-15T17-29-55Z/bin/minio",
+   "sha256": "c01d9ed7ef751b888a9c9e24b5a37f8cc800f2a31656172c383f7b089226fd12",
+   "version_output": "minio version RELEASE.2025-10-15T17-29-55Z (commit-id=9e49d5e7a648f00e26f2246f4dc28e6b07f8c84a)",
+   "source": "https://github.com/minio/minio (Homebrew formula: git tag RELEASE.2025-10-15T17-29-55Z, revision below)",
+   "source_commit": "9e49d5e7a648f00e26f2246f4dc28e6b07f8c84a",
+   "license": "AGPL-3.0-or-later (Homebrew formula)",
+   "build": "go1.27.1, darwin/arm64, CGO_ENABLED=1, -trimpath, vcs.modified=false",
+   "homebrew": "homebrew/core bottle, formula version 2025-10-15T17-29-55Z, poured 2026-11-13T03:44:32Z"
+  },
+  "weed": {
+   "registry_names": ["seaweedfs"],
+   "command": "$HOMEBREW_PREFIX/bin/weed",
+   "path": "$HOMEBREW_PREFIX/Cellar/seaweedfs/4.53/bin/weed",
+   "sha256": "45a28a59cf6814d8a2eae490b630bc9c8b4aadd4294d1da5b1faf8204329b818",
+   "version_output": "version 30GB 4.53  darwin arm64",
+   "version_note": "'30GB' is the build variant (volume size limit), not part of the version.",
+   "source": "https://github.com/seaweedfs/seaweedfs (Homebrew formula: git tag 4.53, revision below)",
+   "source_commit": "4ab66fb76da83700739f5839e62fcaf15fb7d02a",
+   "license": "Apache-2.0 (Homebrew formula)",
+   "build": "go1.27.3, darwin/arm64, CGO_ENABLED=1, -trimpath, vcs.modified=false",
+   "homebrew": "homebrew/core bottle, formula version 4.53, poured 2026-11-13T03:44:34Z"
+  },
+  "garage": {
+   "registry_names": ["garage"],
+   "command": "$HOMEBREW_PREFIX/bin/garage",
+   "path": "$HOMEBREW_PREFIX/Cellar/garage/2.5.0/bin/garage",
+   "sha256": "54b811d538dc14cd1c8b14c9bd69f823af06822d1a0acec416ad9b6b9dc4456c",
+   "version_output": "garage cargo:2.5.0 [features: bundled-libs, k2v, lmdb, metrics, sqlite]",
+   "source": "https://git.deuxfleurs.fr/Deuxfleurs/garage/archive/v2.5.0.tar.gz (Homebrew formula)",
+   "source_tarball_sha256": "f6ae76cd694b0dd4a625dfd6b167da73a339ababc88b32cd61434fe3af076d51",
+   "source_commit": "not recorded (Rust binary; no embedded commit)",
+   "license": "AGPL-3.0-or-later (Homebrew formula)",
+   "homebrew": "homebrew/core bottle, formula version 2.5.0, poured 2026-11-13T03:44:35Z"
+  },
+  "versitygw": {
+   "registry_names": ["versity"],
+   "command": "$HOMEBREW_PREFIX/bin/versitygw",
+   "path": "$HOMEBREW_PREFIX/Cellar/versitygw/1.11.0/bin/versitygw",
+   "sha256": "94c090bcc3b2f880ecf3daa5ec8cb904799f4083d8b1ff636168f51e0d7d6ee7",
+   "version_output": "Version  : 1.11.0 | Build    : Homebrew | BuildTime: 2026-11-06T22:51:18Z",
+   "source": "https://github.com/versity/versitygw/archive/refs/tags/v1.11.0.tar.gz (Homebrew formula)",
+   "source_tarball_sha256": "97d35b99ce46c23c56723dbc46526de17b3b23e33b00e8044e9e3f420a3927c4",
+   "source_commit": "not embedded (built from the release tarball); tag v1.11.0 is e42ae7ab8107201e64e52ee024824e8cab3683b3 in build/third_party/versitygw-v1.11.0",
+   "license": "Apache-2.0 (Homebrew formula)",
+   "build": "go1.27.3, darwin/arm64, CGO_ENABLED=1, -trimpath",
+   "homebrew": "homebrew/core bottle, formula version 1.11.0, poured 2026-11-13T17:04:14Z"
+  }
+ },
+
+ "seaweedfs_source_builds": {
+  "_source": "build/seaweedfs-<label>.sha, shasum -a 256, 'weed version', 'go version -m' (vcs.revision matches the .sha file in every case), git -C build/src-seaweedfs-<label> rev-parse HEAD / status --porcelain",
+  "4.51": {
+   "registry_name": "seaweedfs-4.51",
+   "path": "build/bin-seaweedfs-4.51/weed",
+   "sha256": "3e96d7700e9dabbb3ec5d95887cda7d355b00b4f0dc9da8d1a309636f9e04094",
+   "commit": "153ab668c99731a6d29492bf6c61d0b4fa701101",
+   "upstream_ref": "tag 4.51",
+   "version_output": "version 30GB 4.51  darwin arm64",
+   "build": "go1.27.4, darwin/arm64, CGO_ENABLED=1, no -trimpath, vcs.modified=false",
+   "src_dir": "build/src-seaweedfs-4.51 (clean)"
+  },
+  "fix-versioned-conditional-delete": {
+   "registry_name": "seaweedfs-fix-versioned-conditional-delete",
+   "path": "build/bin-seaweedfs-fix-versioned-conditional-delete/weed",
+   "sha256": "589b942d256f2953e27fcdbaf774989501879791db07013953059cfb5be94c91",
+   "commit": "3694c5c43cbcc714b3cd3ffaf6710ed4f65f7383",
+   "upstream_ref": "branch fix-versioned-conditional-delete (since deleted upstream, per the 2026-11 audit); fetch by commit",
+   "version_output": "version 30GB 4.53  darwin arm64",
+   "build": "go1.27.4, darwin/arm64, CGO_ENABLED=1, no -trimpath, vcs.modified=false",
+   "src_dir": "build/src-seaweedfs-fix-versioned-conditional-delete (clean)"
+  },
+  "fix-latest": {
+   "registry_name": "seaweedfs-fix-latest",
+   "path": "build/bin-seaweedfs-fix-latest/weed",
+   "sha256": "8107161a0670342a5f493ad6af40a9414bdec512dd7241556007e33e530a9a75",
+   "commit": "814baf7dc4508fb07aed9958c82ee1b5f64d05ef",
+   "upstream_ref": "not recorded on disk; the 2026-11 audit reports it as a later commit of the same fix branch",
+   "version_output": "version 30GB 4.53  darwin arm64",
+   "build": "go1.27.4, darwin/arm64, CGO_ENABLED=1, no -trimpath, vcs.modified=false",
+   "src_dir": "build/src-seaweedfs-fix-latest (clean)"
+  },
+  "4.54": {
+   "registry_name": "seaweedfs-4.54",
+   "path": "build/bin-seaweedfs-4.54/weed",
+   "sha256": "01e2319a8ac8da15300a233d439297c9ad3ecb95ddc55a5b6042e5ea8d4ed427",
+   "commit": "5ef99c1d8dbbeb4a035c055e3b464620506aefac",
+   "upstream_ref": "tag 4.54 (the first release with the fix for #12619); built with scripts/build_prefix_stores.sh 4.54 <commit>, added 2026-12 for the Object Lock races",
+   "version_output": "version 30GB 4.54  darwin arm64",
+   "build": "go1.27.4, darwin/arm64, CGO_ENABLED=1, -trimpath, vcs.modified=false",
+   "src_dir": "build/src-seaweedfs-4.54 (clean)"
+  },
+  "4.59": {
+   "registry_name": "seaweedfs-4.59",
+   "path": "build/bin-seaweedfs-4.59/weed",
+   "sha256": "ac91b0a745887d4700566fcad58f0f46045241f9c936adefa3ebee8fd1e67334",
+   "commit": "60e76eee9075655a9020b59f1251431b2241f40a",
+   "upstream_ref": "tag 4.59; built with scripts/build_prefix_stores.sh 4.59 <commit>, added 2026-12 for the Object Lock races",
+   "version_output": "version 30GB 4.59  darwin arm64",
+   "build": "go1.27.4, darwin/arm64, CGO_ENABLED=1, -trimpath, vcs.modified=false",
+   "src_dir": "build/src-seaweedfs-4.59 (clean)"
+  },
+  "upstream_fix": "Issue #12619 was fixed upstream by PR #12624, squash-merged as 45cd6033a (short hash; the full hash is not on this machine) and first released in SeaweedFS 4.54."
+ },
+
+ "versitygw_source_builds": {
+  "_source": "build/versitygw-<version>.sha, shasum -a 256, 'go version -m' (vcs.revision matches the .sha file), git -C build/src-versitygw-<version> rev-parse HEAD. Added 2026-12 for the Object Lock races; the Homebrew build of 1.11.0 is under native_stores.",
+  "1.12.0": {
+   "registry_name": "versity-1.12.0",
+   "path": "build/bin-versitygw-1.12.0/versitygw",
+   "sha256": "8464d85f44150f32bc4ce24e26d03e42311800d07a3221d2fd18db5718091362",
+   "commit": "830eaa9e09dc69ac2c9305d27bc1682d264f83c9",
+   "upstream_ref": "tag v1.12.0 (https://github.com/versity/versitygw)",
+   "command": "go build -trimpath -ldflags \"-X main.Version=1.12.0 -X main.Build=830eaa9e\" -o build/bin-versitygw-1.12.0/versitygw ./cmd/versitygw (run in a checkout of the tag)",
+   "version_output": "Version  : 1.12.0 | Build    : 830eaa9e | BuildTime: none",
+   "build": "go1.27.4, darwin/arm64, CGO_ENABLED=1, -trimpath, vcs.modified=false",
+   "src_dir": "build/src-versitygw-1.12.0 (clean)"
+  }
+ },
+
+ "linux_vm_builds": {
+  "_source": "cloud/gce_bootstrap.sh, which builds everything below on the VM itself (Google Compute Engine c4a-standard-8, Ubuntu 24.04, linux/arm64, Go go1.27.4 from go.dev) and checks every commit before building. Recorded from the script, not from a VM: no sha256 is pinned, because a rebuild differs byte for byte. Compare the commit instead (go version -m <binary> prints vcs.revision).",
+  "seaweedfs-4.53": {"commit": "4ab66fb76da83700739f5839e62fcaf15fb7d02a", "command": "bash scripts/build_prefix_stores.sh 4.53 <commit>", "path": "build/plain-seaweedfs-4.53/weed (store 'seaweedfs')"},
+  "seaweedfs-4.54": {"commit": "5ef99c1d8dbbeb4a035c055e3b464620506aefac", "command": "bash scripts/build_prefix_stores.sh 4.54 <commit>", "path": "build/bin-seaweedfs-4.54/weed"},
+  "seaweedfs-4.59": {"commit": "60e76eee9075655a9020b59f1251431b2241f40a", "command": "bash scripts/build_prefix_stores.sh 4.59 <commit>", "path": "build/bin-seaweedfs-4.59/weed"},
+  "versitygw-1.11.0": {
+   "commit": "resolved from tag v1.11.0 with git ls-remote at build time (e42ae7ab8107201e64e52ee024824e8cab3683b3 in the macOS checkout)",
+   "command": "go build -trimpath -ldflags \"-X main.Version=1.11.0 -X main.Build=<first 8 of commit>\" ./cmd/versitygw",
+   "path": "build/plain-versitygw-1.11.0/versitygw (store 'versity')"
+  },
+  "versitygw-1.12.0": {
+   "commit": "830eaa9e09dc69ac2c9305d27bc1682d264f83c9",
+   "command": "go build -trimpath -ldflags \"-X main.Version=1.12.0 -X main.Build=830eaa9e\" ./cmd/versitygw",
+   "path": "build/bin-versitygw-1.12.0/versitygw"
+  },
+  "minio": {
+   "version": "RELEASE.2025-10-15T17-29-55Z",
+   "commit": "9e49d5e7a648f00e26f2246f4dc28e6b07f8c84a",
+   "why_from_source": "The release binaries for this version return HTTP 410 and no container image of it exists.",
+   "command": "go build -trimpath -ldflags \"-s -w -X github.com/minio/minio/cmd.Version=2025-10-15T17:29:55Z -X github.com/minio/minio/cmd.ReleaseTag=RELEASE.2025-10-15T17-29-55Z -X github.com/minio/minio/cmd.CommitID=9e49d5e7a648f00e26f2246f4dc28e6b07f8c84a\" (run in a checkout of the tag)",
+   "path": "build/path/minio (store 'minio')"
+  }
+ },
+
+ "linux_arm64_binaries": {
+  "_source": "ls build/linux-arm64; shasum -a 256; 'go version -m' (these are ELF files and were not executed on macOS). Used by the Linux runner (scripts/run_linux.sh), which sets TIEBREAK_BIN_DIR=/work/build/linux-arm64 and puts bin-seaweedfs-4.53 and bin-versity first on PATH.",
+  "seaweedfs-4.51": {
+   "path": "build/linux-arm64/bin-seaweedfs-4.51/weed",
+   "sha256": "0bf2e5f30a47452855590d040da93a7476c0e3cccefac81798718462c3b0e24d",
+   "what": "SeaweedFS 4.51, source build",
+   "commit": "153ab668c99731a6d29492bf6c61d0b4fa701101",
+   "build": "go1.27.4, linux/arm64, CGO_ENABLED=0 (static), no -trimpath, vcs.modified=false"
+  },
+  "seaweedfs-4.53": {
+   "path": "build/linux-arm64/bin-seaweedfs-4.53/weed",
+   "sha256": "967ec42b4880bd8e589743b7bd19915b0260d94e2666422061a5881a1e21af8f",
+   "what": "SeaweedFS 4.53, source build (registry name 'seaweedfs' inside the runner). Same commit as the macOS Homebrew bottle, but a different build.",
+   "commit": "4ab66fb76da83700739f5839e62fcaf15fb7d02a",
+   "build": "go1.27.4, linux/arm64, CGO_ENABLED=0 (static), no -trimpath, vcs.modified=false",
+   "src_dir": "build/src-seaweedfs-4.53 (clean; no .sha file was written for it)"
+  },
+  "seaweedfs-fix-versioned-conditional-delete": {
+   "path": "build/linux-arm64/bin-seaweedfs-fix-versioned-conditional-delete/weed",
+   "sha256": "a0fc28fbbff016b6611762d87e7e3f5e817bd63069953a719751ef039a828938",
+   "what": "SeaweedFS fix-branch build",
+   "commit": "3694c5c43cbcc714b3cd3ffaf6710ed4f65f7383",
+   "build": "go1.27.4, linux/arm64, CGO_ENABLED=0 (static), no -trimpath, vcs.modified=false"
+  },
+  "versity": {
+   "path": "build/linux-arm64/bin-versity/versitygw",
+   "sha256": "cb1be2da35870feb80124e1bc2aabb7829a9d5328cf4feef84f931033d7bf283",
+   "what": "Versity S3 Gateway v1.11.0, source build (registry name 'versity' inside the runner)",
+   "commit": "e42ae7ab8107201e64e52ee024824e8cab3683b3",
+   "build": "go1.27.4, linux/arm64, CGO_ENABLED=0 (static), no -trimpath, module version v1.11.0, vcs.modified=false"
+  },
+  "build_logs": "build/linux-arm64/build-*.log hold only 'go: downloading' lines; the exact build command was not recorded."
+ },
+
+ "images": {
+  "_source": "docker image inspect <image> (local image store). RepoDigests is the registry digest of the tag at pull time; for a multi-platform image this is the index digest. Id is the local image config digest.",
+  "rustfs/rustfs:1.0.5": {
+   "registry_names": ["rustfs"],
+   "id": "sha256:ec2330721a110ee9bae68fb5e117224b0edf178974ed4bb1ac94bb287f146545",
+   "repo_digests": ["rustfs/rustfs@sha256:b81d16a90ee25bd9511280127ca1471788c6e874cf0f0da759645f46b2dc1d74"],
+   "platform": "linux/arm64",
+   "created": "2026-11-10T17:57:26Z",
+   "source_commit_label": "34e6449ed90e3d3a106f6655342e0b3127f33082"
+  },
+  "rustfs/rustfs:1.0.4": {
+   "registry_names": ["rustfs-1.0.4"],
+   "id": "sha256:22826c1475c85c5aab7ad4bffabaa9ad9be4a288c393dc826f291775a1ebf22e",
+   "repo_digests": ["rustfs/rustfs@sha256:ed9210d6411d77ffceb70d94b964a3cb7d225983368bc25bebe01e995293dcc2"],
+   "platform": "linux/arm64",
+   "created": "2026-10-25T16:28:32Z",
+   "source_commit_label": "46337942d55f3a8e6a97b147ca98d9ea8115555d"
+  },
+  "quay.io/ceph/ceph:v21.2.0": {
+   "registry_names": ["ceph"],
+   "id": "sha256:82dd81d6f94b23a80b175eb5c5af4ccbc940dfe4a726b59c0398605410c2ad67",
+   "repo_digests": ["quay.io/ceph/ceph@sha256:c9e6ed4ac3fcf67b28f38358bb9619dee4d1dfb96ddd4b9b583eee316a15f04d"],
+   "platform": "linux/arm64/v8",
+   "created": "2026-10-27T17:46:21Z",
+   "source_commit_label": "CEPH_SHA1=b060042deb05d33e6cc358970cfb8221240bcf3e"
+  },
+  "quay.io/ceph/ceph:v21.2.1": {
+   "registry_names": ["ceph-v21.2.1"],
+   "id": "sha256:8cc6ee88c91a8138f7762b9a7b13e53f133f7434acfa21f8fca3904918819cd1",
+   "repo_digests": ["quay.io/ceph/ceph@sha256:b50269589f61b5c4ffa23d98b861b1584a1c300d1874599dd408b5f2a96d7244"],
+   "platform": "linux/arm64",
+   "note": "Added 2026-12 for the Object Lock races; the Linux VMs pull it by tag (cloud/gce_bootstrap.sh)."
+  },
+  "ghcr.io/scality/cloudserver:9.5.5": {
+   "registry_names": ["cloudserver"],
+   "id": "sha256:c543c38ec015c621178c16e38063d2bd7deecad5ee2bf6406d3251c5442d6b82",
+   "repo_digests": ["ghcr.io/scality/cloudserver@sha256:d4bacb4665468fa902fc9c99346c09c2c01d5e1745db200118cfca8595e98709"],
+   "platform": "linux/amd64 (run under emulation on Apple silicon)",
+   "created": "2026-11-12T09:00:27Z"
+  },
+  "tiebreak-linux:latest": {
+   "id": "sha256:daf4b20ebc0cccbb7a7f1e15a4c73ea6659beb079d08312bc4b9bc11535bbc14",
+   "repo_digests": [],
+   "repo_digests_note": "Built locally from docker/Dockerfile.linux-runner, never pushed, so it has no RepoDigest. The Id identifies it on this machine only.",
+   "platform": "linux/arm64",
+   "created": "2026-11-13T19:47:32Z",
+   "base_image": "python:3.12.13-slim (tag only; the base image is not in the local image store, so its digest could not be read)",
+   "python_source_sha256": "PYTHON_SHA256=c08bc65a81971c1dd5783182826503369466c7e67374d1646519adf05207b684 (from the image's Env)",
+   "packages_note": "Built from requirements.txt as it was then (4 top-level pins). The transitive package versions inside the image were not read, because that needs a container run."
+  }
+ },
+
+ "suites": {
+  "_source": "git -C <dir> remote -v / rev-parse HEAD / status --porcelain; virtualenv packages from the *.dist-info names in build/venvs/<suite>/lib/python3.12/site-packages",
+  "ceph-s3-tests": {
+   "dir": "build/third_party/ceph-s3-tests",
+   "url": "https://github.com/ceph/s3-tests",
+   "commit": "5b3987116eca0b4b8fa57d6b10f3db57bab196b6",
+   "dirty": false,
+   "used_by": "tiebreak.experiments.existing_suites (suite 's3tests')",
+   "venv": "build/venvs/s3tests (CPython 3.12.13, no system site-packages)",
+   "venv_packages": {
+    "boto3": "1.44.2", "botocore": "1.44.2", "cachetools": "8.0.0", "certifi": "2026.10.23",
+    "charset-normalizer": "3.5.2", "colorama": "0.4.6", "distlib": "0.4.4", "filelock": "4.2.10",
+    "gevent": "26.9.0", "greenlet": "3.5.6", "httplib2": "0.32.1", "idna": "3.20", "iniconfig": "2.3.1",
+    "isodate": "0.7.2", "jmespath": "1.1.0", "lxml": "6.1.3", "munch": "4.0.0", "packaging": "26.3",
+    "platformdirs": "4.14.5", "pluggy": "1.7.0", "pygments": "2.21.0", "pyparsing": "3.3.3",
+    "pyproject-api": "1.12.5", "pytest": "9.2.0", "python-dateutil": "2.9.0.post0",
+    "python-discovery": "1.9.5", "pytz": "2026.6", "pyyaml": "6.0.3", "requests": "2.34.2",
+    "s3transfer": "0.19.3", "six": "1.17.0", "tomli-w": "1.2.0", "tox": "4.67.13",
+    "typing-extensions": "4.16.0", "urllib3": "2.8.0", "virtualenv": "21.15.6", "zope-event": "6.2",
+    "zope-interface": "8.7"
+   },
+   "venv_pip": "25.0.1"
+  },
+  "msst-s3": {
+   "dir": "build/third_party/msst-s3",
+   "url": "https://github.com/linux-kdevops/msst-s3",
+   "commit": "b84a323cca5ee862e87677043f672f156c46b448",
+   "dirty": true,
+   "dirty_files": ["?? .sdk_capabilities.json"],
+   "dirty_note": "Untracked file written by the suite's own conftest.py on its first run (an SDK capability profile, then reused by later runs). No tracked file is modified.",
+   "used_by": "tiebreak.experiments.existing_suites (suites 'msst' and 'msst_numbered')",
+   "venv": "build/venvs/msst (CPython 3.12.13, no system site-packages)",
+   "venv_packages": {
+    "attrs": "26.1.0", "boto3": "1.44.2", "botocore": "1.44.2", "certifi": "2026.10.23",
+    "charset-normalizer": "3.5.2", "click": "8.5.1", "idna": "3.20", "iniconfig": "2.3.1",
+    "jinja2": "3.1.6", "jmespath": "1.1.0", "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1", "kconfiglib": "14.1.0", "markupsafe": "3.0.4",
+    "packaging": "26.3", "pluggy": "1.7.0", "pygments": "2.21.0", "pytest": "9.2.0",
+    "python-dateutil": "2.9.0.post0", "pyyaml": "6.0.3", "referencing": "0.37.0", "requests": "2.34.2",
+    "rpds-py": "2026.9.1", "s3transfer": "0.19.3", "six": "1.17.0", "tabulate": "0.10.0",
+    "typing-extensions": "4.16.0", "urllib3": "2.8.0"
+   },
+   "venv_pip": "25.0.1"
+  },
+  "versitygw-v1.11.0": {
+   "dir": "build/third_party/versitygw-v1.11.0",
+   "url": "https://github.com/versity/versitygw",
+   "commit": "e42ae7ab8107201e64e52ee024824e8cab3683b3",
+   "tag": "v1.11.0",
+   "dirty": false,
+   "used_by": "tiebreak.experiments.practitioner_race: go test -run 'TestLiveSequentialRoundTrip|TestLiveIfMatchRace|TestLiveIfNoneMatchRace' ./tests/conditionalrace/ (GOFLAGS=-mod=mod, GOPROXY=off)",
+   "go_mod": "go 1.26.0, no toolchain line",
+   "modules_note": "Go modules come from the local module cache; nothing is downloaded during the run. The cache contents were not hashed; go.sum in the checkout pins them."
+  }
+ },
+
+ "toolchain": {
+  "go": "go version go1.27.4 darwin/arm64 (every local source build above embeds go1.27.4)",
+  "docker": "Docker Desktop 4.99.0 (build 245822), engine 29.9.3, buildx v0.38.1. Read from /Applications/Docker.app/Contents/Resources/componentsVersion.json on 2026-11-24, not from the daemon; Docker Desktop may have updated since the Linux runs of 2026-11-14.",
+  "linux_vm": "Linux results record kernel 7.0.14-linuxkit, aarch64, 10 CPUs visible (Docker Desktop's Linux VM on the same Mac, CPU quota 8 by default).",
+  "macos": "macOS 27.2 (platform.mac_ver), Darwin kernel 27.2.0, arm64 (Apple silicon), 10 CPUs",
+  "python": "CPython 3.12.13 via pyenv; pip 25.0.1"
+ }
+}

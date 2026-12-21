@@ -1,0 +1,182 @@
+{
+ "region": "ap-southeast-2",
+ "rounds": 15,
+ "started": "2026-11-13T19:03:38.722446+00:00",
+ "probe_passes": true,
+ "conformance": [
+  {
+   "id": "C1",
+   "check": "PutObject If-Match on missing key",
+   "expected": "404",
+   "observed": "404",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C2",
+   "check": "CompleteMultipartUpload If-Match on missing key",
+   "expected": "404",
+   "observed": "404",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C3",
+   "check": "PutObject If-Match(old etag) when current version is a delete marker",
+   "expected": "404",
+   "observed": "404",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C4",
+   "check": "PutObject If-None-Match:* when current version is a delete marker",
+   "expected": "200",
+   "observed": "200",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C5",
+   "check": "CompleteMultipartUpload If-None-Match:* when current version is a delete marker",
+   "expected": "200",
+   "observed": "200",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C6",
+   "check": "CopyObject If-None-Match:* onto existing destination",
+   "expected": "412",
+   "observed": "412",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C7",
+   "check": "CopyObject If-Match(wrong etag) onto existing destination",
+   "expected": "412",
+   "observed": "412",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C8",
+   "check": "CopyObject If-Match(current etag) onto existing destination",
+   "expected": "200",
+   "observed": "200",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C9",
+   "check": "CopyObject If-Match onto missing destination",
+   "expected": "404",
+   "observed": "404",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C10",
+   "check": "DeleteObject If-Match(wrong etag)",
+   "expected": "412",
+   "observed": "412",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C11",
+   "check": "DeleteObject If-Match(current etag)",
+   "expected": "204",
+   "observed": "204",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C12",
+   "check": "DeleteObject If-Match:* when current version is a delete marker",
+   "expected": "412",
+   "observed": "404",
+   "side_effect_ok": true,
+   "ok": false
+  },
+  {
+   "id": "C13",
+   "check": "DeleteObjects with mismatched per-object ETag",
+   "expected": "error-element",
+   "observed": "error-element",
+   "side_effect_ok": true,
+   "ok": true
+  },
+  {
+   "id": "C14",
+   "check": "CompleteMultipartUpload If-None-Match:* onto existing object",
+   "expected": "412",
+   "observed": "412",
+   "side_effect_ok": true,
+   "ok": true
+  }
+ ],
+ "conditional_delete": {
+  "plain": {
+   "sequential": {
+    "ok->404": 5
+   },
+   "wrong_etag": {
+    "rounds": 3,
+    "rounds_where_wrong_etag_delete_succeeded_or_object_lost": 0
+   },
+   "concurrent_2": {
+    "rounds": 15,
+    "writers": 2,
+    "rounds_with_multiple_successful_deletes": 0,
+    "successes_per_round_histogram": {
+     "1": 15
+    },
+    "delete_markers_in_multi_success_rounds (versioning Enabled)": {}
+   },
+   "concurrent_8": {
+    "rounds": 15,
+    "writers": 8,
+    "rounds_with_multiple_successful_deletes": 0,
+    "successes_per_round_histogram": {
+     "1": 15
+    },
+    "delete_markers_in_multi_success_rounds (versioning Enabled)": {}
+   }
+  },
+  "ver": {
+   "sequential": {
+    "ok->404": 5
+   },
+   "wrong_etag": {
+    "rounds": 3,
+    "rounds_where_wrong_etag_delete_succeeded_or_object_lost": 0
+   },
+   "concurrent_2": {
+    "rounds": 15,
+    "writers": 2,
+    "rounds_with_multiple_successful_deletes": 0,
+    "successes_per_round_histogram": {
+     "1": 15
+    },
+    "delete_markers_in_multi_success_rounds (versioning Enabled)": {}
+   },
+   "concurrent_8": {
+    "rounds": 15,
+    "writers": 8,
+    "rounds_with_multiple_successful_deletes": 0,
+    "successes_per_round_histogram": {
+     "1": 15
+    },
+    "delete_markers_in_multi_success_rounds (versioning Enabled)": {}
+   }
+  }
+ },
+ "cleanup": {
+  "ism-validation-o-plain-8a3f451b": "FAILED: 403 AccessDenied",
+  "ism-validation-o-ver-8a3f451b": "FAILED: 403 AccessDenied",
+  "ism-validation-o-susp-8a3f451b": "FAILED: 403 AccessDenied",
+  "ism-validation-o-lock-8a3f451b": "FAILED: 403 AccessDenied"
+ }
+}

@@ -1,0 +1,302 @@
+{
+ "rustfs": {
+  "store": "rustfs",
+  "status": "complete",
+  "platform": {
+   "os": "Linux",
+   "kernel": "7.0.0-1021-gcp",
+   "machine": "aarch64",
+   "cpus": 8,
+   "python": "3.12.3",
+   "container": "none (Google Compute Engine VM c4a-standard-8 linux/arm64)",
+   "cpu_quota": "",
+   "image": "",
+   "sandbox": false,
+   "switch_interval_s": 0.005,
+   "power": {},
+   "libraries": {
+    "boto3": "1.43.62",
+    "botocore": "1.43.62",
+    "s3transfer": "0.19.2",
+    "urllib3": "2.7.0",
+    "hypothesis": "6.122.3"
+   },
+   "harness": {
+    "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+    "runner": "tiebreak/experiments/object_lock.py",
+    "runner_sha256": "ce956b3c1f9bf4826d7fc6e20b2e9381b53f7d2cc3cb75b67a12abd74a5c60d8"
+   }
+  },
+  "examples": 150,
+  "steps": 15,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "violations": [
+   {
+    "class": "default_retention_applied_despite_legal_hold:PutObject",
+    "safety": false,
+    "detail": "PutObject: AWS applies no default retention with a legal-hold header; got GOVERNANCE 2026-12-22 15:47:49.225000+00:00",
+    "minimal_sequence": [
+     "bucket=gov (default=GOVERNANCE)",
+     "put(lock=None, hold=True)",
+     "  !! default_retention_applied_despite_legal_hold:PutObject: PutObject: AWS applies no default retention with a legal-hold header; got GOVERNANCE 2026-12-22 15:47:49.225000+00:00"
+    ],
+    "seed": 0
+   },
+   {
+    "class": "retention_change_not_stored:remove",
+    "safety": false,
+    "detail": "remove (bypass=False) acknowledged: asked None until None, stored  None",
+    "minimal_sequence": [
+     "bucket=none (default=None)",
+     "multipart(lock=None)",
+     "put_retention(v0, remove, bypass=False) expect=either",
+     "  !! retention_change_not_stored:remove: remove (bypass=False) acknowledged: asked None until None, stored  None"
+    ],
+    "seed": 0
+   },
+   {
+    "class": "legit_op_denied:put_retention:to_gov",
+    "safety": false,
+    "detail": "put_retention to_gov on GOVERNANCE bypass=False: 403:AccessDenied",
+    "minimal_sequence": [
+     "bucket=comp (default=COMPLIANCE)",
+     "multipart(lock=None)",
+     "put_retention(v0, to_comp, bypass=False) expect=allow",
+     "  !! legit_op_denied:put_retention:to_comp: put_retention to_comp on COMPLIANCE bypass=False: 403:AccessDenied"
+    ],
+    "seed": 0
+   },
+   {
+    "class": "legit_op_denied:put_retention:to_comp",
+    "safety": false,
+    "detail": "put_retention to_comp on COMPLIANCE bypass=False: 403:AccessDenied",
+    "minimal_sequence": [
+     "bucket=comp (default=COMPLIANCE)",
+     "multipart(lock=None)",
+     "put_retention(v0, to_comp, bypass=False) expect=allow",
+     "  !! legit_op_denied:put_retention:to_comp: put_retention to_comp on COMPLIANCE bypass=False: 403:AccessDenied"
+    ],
+    "seed": 0
+   }
+  ],
+  "per_seed": [
+   {
+    "seed": 0,
+    "completed": true,
+    "inconclusive_examples": 0,
+    "inconclusive_reasons": {},
+    "classes_found": [
+     "default_retention_applied_despite_legal_hold:PutObject",
+     "retention_change_not_stored:remove",
+     "legit_op_denied:put_retention:to_gov",
+     "legit_op_denied:put_retention:to_comp"
+    ]
+   },
+   {
+    "seed": 1,
+    "completed": true,
+    "inconclusive_examples": 0,
+    "inconclusive_reasons": {},
+    "classes_found": []
+   },
+   {
+    "seed": 2,
+    "completed": true,
+    "inconclusive_examples": 0,
+    "inconclusive_reasons": {},
+    "classes_found": []
+   }
+  ],
+  "safety_classes": [],
+  "op_stats": {
+   "complete_multipart_upload:ok": 3233,
+   "copy_object:ok": 692,
+   "create_multipart_upload:ok": 3233,
+   "delete_object:403:AccessDenied": 529,
+   "delete_object:ok": 3169,
+   "delete_objects:ok": 1134,
+   "get_object:ok": 26936,
+   "get_object_legal_hold:ok": 7198,
+   "get_object_retention:ok": 7198,
+   "put_bucket_versioning:409:InvalidBucketState": 821,
+   "put_object:ok": 1645,
+   "put_object_legal_hold:ok": 837,
+   "put_object_retention:403:AccessDenied": 311,
+   "put_object_retention:ok": 476,
+   "upload_part:ok": 3233
+  },
+  "version": "RustFS 1.0.5",
+  "build": {
+   "kind": "image",
+   "image": "rustfs/rustfs:1.0.5",
+   "image_id": "sha256:b81d16a90ee25bd9511280127ca1471788c6e874cf0f0da759645f46b2dc1d74",
+   "repo_digests": [
+    "rustfs/rustfs@sha256:b81d16a90ee25bd9511280127ca1471788c6e874cf0f0da759645f46b2dc1d74"
+   ],
+   "architecture": "arm64"
+  },
+  "seconds": 232.7,
+  "searches_completed": 3,
+  "inconclusive_examples": 0
+ },
+ "ceph": {
+  "store": "ceph",
+  "status": "complete",
+  "platform": {
+   "os": "Linux",
+   "kernel": "7.0.0-1021-gcp",
+   "machine": "aarch64",
+   "cpus": 8,
+   "python": "3.12.3",
+   "container": "none (Google Compute Engine VM c4a-standard-8 linux/arm64)",
+   "cpu_quota": "",
+   "image": "",
+   "sandbox": false,
+   "switch_interval_s": 0.005,
+   "power": {},
+   "libraries": {
+    "boto3": "1.43.62",
+    "botocore": "1.43.62",
+    "s3transfer": "0.19.2",
+    "urllib3": "2.7.0",
+    "hypothesis": "6.122.3"
+   },
+   "harness": {
+    "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+    "runner": "tiebreak/experiments/object_lock.py",
+    "runner_sha256": "ce956b3c1f9bf4826d7fc6e20b2e9381b53f7d2cc3cb75b67a12abd74a5c60d8"
+   }
+  },
+  "examples": 150,
+  "steps": 15,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "violations": [
+   {
+    "class": "version_id_missing:CopyObject",
+    "safety": false,
+    "detail": "CopyObject: response has no VersionId on a versioned bucket",
+    "minimal_sequence": [
+     "bucket=gov (default=GOVERNANCE)",
+     "put(lock=None, hold=True)",
+     "  !! default_retention_applied_despite_legal_hold:PutObject: PutObject: AWS applies no default retention with a legal-hold header; got GOVERNANCE 2026-12-22 15:54:03.168880+00:00"
+    ],
+    "seed": 0
+   },
+   {
+    "class": "default_retention_applied_despite_legal_hold:PutObject",
+    "safety": false,
+    "detail": "PutObject: AWS applies no default retention with a legal-hold header; got GOVERNANCE 2026-12-22 15:54:03.168880+00:00",
+    "minimal_sequence": [
+     "bucket=gov (default=GOVERNANCE)",
+     "put(lock=None, hold=True)",
+     "  !! default_retention_applied_despite_legal_hold:PutObject: PutObject: AWS applies no default retention with a legal-hold header; got GOVERNANCE 2026-12-22 15:54:03.168880+00:00"
+    ],
+    "seed": 0
+   },
+   {
+    "class": "legit_op_denied:put_retention:remove",
+    "safety": false,
+    "detail": "put_retention remove on GOVERNANCE bypass=True: 400:MalformedXML",
+    "minimal_sequence": [
+     "bucket=none (default=None)",
+     "multipart(lock=GOVERNANCE)",
+     "put_retention(v0, remove, bypass=True) expect=allow",
+     "  !! legit_op_denied:put_retention:remove: put_retention remove on GOVERNANCE bypass=True: 400:MalformedXML"
+    ],
+    "seed": 0
+   }
+  ],
+  "per_seed": [
+   {
+    "seed": 0,
+    "completed": true,
+    "inconclusive_examples": 0,
+    "inconclusive_reasons": {},
+    "classes_found": [
+     "version_id_missing:CopyObject",
+     "default_retention_applied_despite_legal_hold:PutObject",
+     "legit_op_denied:put_retention:remove"
+    ]
+   },
+   {
+    "seed": 1,
+    "completed": true,
+    "inconclusive_examples": 0,
+    "inconclusive_reasons": {},
+    "classes_found": []
+   },
+   {
+    "seed": 2,
+    "completed": true,
+    "inconclusive_examples": 0,
+    "inconclusive_reasons": {},
+    "classes_found": []
+   }
+  ],
+  "safety_classes": [],
+  "op_stats": {
+   "complete_multipart_upload:ok": 2129,
+   "copy_object:ok": 529,
+   "create_multipart_upload:ok": 2129,
+   "delete_object:403:AccessDenied": 288,
+   "delete_object:ok": 2019,
+   "delete_objects:ok": 752,
+   "get_object:ok": 18604,
+   "get_object_legal_hold:404:ObjectLockConfigurationNotFoundError": 3616,
+   "get_object_legal_hold:ok": 1362,
+   "get_object_retention:404:ObjectLockConfigurationNotFoundError": 769,
+   "get_object_retention:ok": 4209,
+   "put_bucket_versioning:409:InvalidBucketState": 572,
+   "put_object:ok": 1161,
+   "put_object_legal_hold:ok": 637,
+   "put_object_retention:400:MalformedXML": 161,
+   "put_object_retention:403:AccessDenied": 114,
+   "put_object_retention:ok": 235,
+   "upload_part:ok": 2129
+  },
+  "version": "Ceph RGW v21.2.0 (RADOS, 1 OSD)",
+  "build": {
+   "kind": "image",
+   "image": "quay.io/ceph/ceph:v21.2.0",
+   "image_id": "sha256:c9e6ed4ac3fcf67b28f38358bb9619dee4d1dfb96ddd4b9b583eee316a15f04d",
+   "repo_digests": [
+    "quay.io/ceph/ceph@sha256:c9e6ed4ac3fcf67b28f38358bb9619dee4d1dfb96ddd4b9b583eee316a15f04d"
+   ],
+   "architecture": "arm64"
+  },
+  "seconds": 2016.5,
+  "searches_completed": 3,
+  "inconclusive_examples": 0
+ },
+ "run": {
+  "schema": 3,
+  "status": "complete",
+  "started": "2026-12-21T15:47:43+00:00",
+  "ended": "2026-12-21T16:25:13+00:00",
+  "experiment": "object_lock",
+  "argv": [
+   "--stores",
+   "rustfs",
+   "ceph",
+   "--examples",
+   "150",
+   "--steps",
+   "15",
+   "--seeds",
+   "0",
+   "1",
+   "2",
+   "--tag",
+   "v3-container"
+  ],
+  "suspended_s": 0.0
+ }
+}

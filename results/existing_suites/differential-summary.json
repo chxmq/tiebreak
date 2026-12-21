@@ -1,0 +1,547 @@
+{
+ "K1": {
+  "description": "concurrent conditional CompleteMultipartUpload has several winners",
+  "reference": "SeaweedFS #12208",
+  "class": "concurrency",
+  "buggy": "seaweedfs-4.51",
+  "reference_builds": [
+   "seaweedfs"
+  ],
+  "s3tests": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 47,
+   "relevant_tests_run": 47,
+   "differential_tests": [],
+   "excluded_after_review": {}
+  },
+  "msst": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 10,
+   "relevant_tests_run": 10,
+   "differential_tests": [],
+   "excluded_after_review": {}
+  },
+  "msst_numbered": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 6,
+   "relevant_tests_run": 6,
+   "differential_tests": [],
+   "excluded_after_review": {}
+  }
+ },
+ "N1": {
+  "description": "concurrent conditional deletes on versioned buckets succeed more than once",
+  "reference": "SeaweedFS #12619",
+  "class": "concurrency",
+  "buggy": "seaweedfs",
+  "reference_builds": [
+   "seaweedfs-fix-versioned-conditional-delete"
+  ],
+  "s3tests": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 62,
+   "relevant_tests_run": 62,
+   "differential_tests": [],
+   "excluded_after_review": {}
+  },
+  "msst": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 7,
+   "relevant_tests_run": 7,
+   "differential_tests": [],
+   "excluded_after_review": {}
+  },
+  "msst_numbered": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 7,
+   "relevant_tests_run": 7,
+   "differential_tests": [],
+   "excluded_after_review": {
+    "test_concurrent_metadata_updates": "MSST 3009: unconditional CopyObject metadata updates under load; 49 of 50 succeeded on 4.53. Nothing conditional or deleting"
+   }
+  }
+ },
+ "K7": {
+  "description": "acknowledged upload lost when it races a delete",
+  "reference": "Versity #2200",
+  "class": "concurrency",
+  "buggy": "versity",
+  "reference_builds": [
+   "minio",
+   "seaweedfs",
+   "rustfs"
+  ],
+  "s3tests": {
+   "verdict": "DETECTED",
+   "verdict_if_fails_on_aws_tests_are_skipped": "DETECTED",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 3,
+   "relevant_tests_run": 3,
+   "differential_tests": [
+    "s3tests.functional.test_s3::test_versioned_concurrent_object_create_concurrent_remove"
+   ],
+   "excluded_after_review": {
+    "test_versioning_concurrent_multi_object_delete": "fails at CreateBucket (BucketAlreadyOwnedByYou), before any race; MinIO fails the same way"
+   }
+  },
+  "msst": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 1,
+   "relevant_tests_run": 1,
+   "differential_tests": [],
+   "excluded_after_review": {}
+  },
+  "msst_numbered": {
+   "verdict": "no test",
+   "verdict_if_fails_on_aws_tests_are_skipped": "no test",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 0,
+   "relevant_tests_run": 0,
+   "differential_tests": [],
+   "excluded_after_review": {}
+  }
+ },
+ "C1": {
+  "description": "conditional writes in a versioned bucket have several winners",
+  "reference": "Ceph #80925",
+  "class": "concurrency",
+  "buggy": "ceph",
+  "reference_builds": [
+   "minio",
+   "seaweedfs",
+   "rustfs",
+   "versity"
+  ],
+  "s3tests": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 85,
+   "relevant_tests_run": 85,
+   "differential_tests": [],
+   "excluded_after_review": {
+    "test_copy_object_ifnonematch_good": "fails with 304 instead of 412 on a copy-SOURCE precondition, a different Ceph issue (#82230)"
+   }
+  },
+  "msst": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 33,
+   "relevant_tests_run": 33,
+   "differential_tests": [],
+   "excluded_after_review": {
+    "test_complete_multipart_upload_concurrent_complete_attempts": "completes one upload twice and expects the second to fail; unconditional; passes only on MinIO",
+    "test_complete_multipart_upload_racey_success": "completes one upload twice and expects the second to fail; unconditional; passes only on MinIO",
+    "test_copy_object_if_none_match_fails": "fails with 304 instead of 412 on a copy-SOURCE precondition, a different Ceph issue (#82230)",
+    "test_upload_part_copy_conditional_copy_if_match": "UploadPartCopy source precondition; not a conditional write or delete",
+    "test_upload_part_copy_conditional_copy_if_modified_since": "UploadPartCopy source precondition; not a conditional write or delete",
+    "test_upload_part_copy_conditional_copy_if_none_match": "UploadPartCopy source precondition; not a conditional write or delete",
+    "test_upload_part_copy_conditional_copy_if_unmodified_since": "UploadPartCopy source precondition; not a conditional write or delete"
+   }
+  },
+  "msst_numbered": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 7,
+   "relevant_tests_run": 7,
+   "differential_tests": [],
+   "excluded_after_review": {}
+  }
+ },
+ "C2": {
+  "description": "a conditional request that loses a race is answered success or 500",
+  "reference": "Ceph #80906",
+  "class": "concurrency",
+  "buggy": "ceph",
+  "reference_builds": [
+   "minio",
+   "seaweedfs",
+   "rustfs",
+   "versity"
+  ],
+  "s3tests": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 85,
+   "relevant_tests_run": 85,
+   "differential_tests": [],
+   "excluded_after_review": {
+    "test_copy_object_ifnonematch_good": "fails with 304 instead of 412 on a copy-SOURCE precondition, a different Ceph issue (#82230)"
+   }
+  },
+  "msst": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 33,
+   "relevant_tests_run": 33,
+   "differential_tests": [],
+   "excluded_after_review": {
+    "test_complete_multipart_upload_concurrent_complete_attempts": "completes one upload twice and expects the second to fail; unconditional; passes only on MinIO",
+    "test_complete_multipart_upload_racey_success": "completes one upload twice and expects the second to fail; unconditional; passes only on MinIO",
+    "test_copy_object_if_none_match_fails": "fails with 304 instead of 412 on a copy-SOURCE precondition, a different Ceph issue (#82230)",
+    "test_upload_part_copy_conditional_copy_if_match": "UploadPartCopy source precondition; not a conditional write or delete",
+    "test_upload_part_copy_conditional_copy_if_modified_since": "UploadPartCopy source precondition; not a conditional write or delete",
+    "test_upload_part_copy_conditional_copy_if_none_match": "UploadPartCopy source precondition; not a conditional write or delete",
+    "test_upload_part_copy_conditional_copy_if_unmodified_since": "UploadPartCopy source precondition; not a conditional write or delete"
+   }
+  },
+  "msst_numbered": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 7,
+   "relevant_tests_run": 7,
+   "differential_tests": [],
+   "excluded_after_review": {}
+  }
+ },
+ "K2/K3": {
+  "description": "conditional PutObject and CompleteMultipartUpload checked in the wrong pool",
+  "reference": "SILO #199, PR #190",
+  "class": "single-request",
+  "buggy": "minio-pools",
+  "reference_builds": [
+   "minio"
+  ],
+  "s3tests": {
+   "verdict": "DETECTED",
+   "verdict_if_fails_on_aws_tests_are_skipped": "DETECTED",
+   "differential_tests_marked_fails_on_aws": [
+    "test_atomic_dual_conditional_write_1mb",
+    "test_put_object_ifmatch_good",
+    "test_put_object_ifmatch_overwrite_existed_good",
+    "test_put_object_ifnonmatch_failed"
+   ],
+   "relevant_tests": 43,
+   "relevant_tests_run": 43,
+   "differential_tests": [
+    "s3tests.functional.test_s3::test_atomic_dual_conditional_write_1mb",
+    "s3tests.functional.test_s3::test_multipart_put_current_object_if_match",
+    "s3tests.functional.test_s3::test_multipart_put_current_object_if_none_match",
+    "s3tests.functional.test_s3::test_multipart_put_object_if_match",
+    "s3tests.functional.test_s3::test_put_current_object_if_match",
+    "s3tests.functional.test_s3::test_put_current_object_if_none_match",
+    "s3tests.functional.test_s3::test_put_object_current_if_match",
+    "s3tests.functional.test_s3::test_put_object_if_match",
+    "s3tests.functional.test_s3::test_put_object_ifmatch_good",
+    "s3tests.functional.test_s3::test_put_object_ifmatch_overwrite_existed_good",
+    "s3tests.functional.test_s3::test_put_object_ifnonmatch_failed"
+   ],
+   "excluded_after_review": {}
+  },
+  "msst": {
+   "verdict": "DETECTED",
+   "verdict_if_fails_on_aws_tests_are_skipped": "DETECTED",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 27,
+   "relevant_tests_run": 27,
+   "differential_tests": [
+    "build.third_party.msst-s3.tests.edge.test_complete_multipart_advanced_features::test_complete_multipart_upload_if_match_fail",
+    "build.third_party.msst-s3.tests.edge.test_complete_multipart_advanced_features::test_complete_multipart_upload_if_match_success",
+    "build.third_party.msst-s3.tests.edge.test_put_object_conditionals::test_put_object_if_match_fails",
+    "build.third_party.msst-s3.tests.edge.test_put_object_conditionals::test_put_object_if_match_success"
+   ],
+   "excluded_after_review": {}
+  },
+  "msst_numbered": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 3,
+   "relevant_tests_run": 3,
+   "differential_tests": [],
+   "excluded_after_review": {}
+  }
+ },
+ "K6": {
+  "description": "If-Match succeeds when the current version is a delete marker",
+  "reference": "RustFS #9081",
+  "class": "single-request",
+  "buggy": "rustfs-1.0.4",
+  "reference_builds": [
+   "rustfs",
+   "minio",
+   "seaweedfs"
+  ],
+  "s3tests": {
+   "verdict": "DETECTED",
+   "verdict_if_fails_on_aws_tests_are_skipped": "DETECTED",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 43,
+   "relevant_tests_run": 43,
+   "differential_tests": [
+    "s3tests.functional.test_s3::test_put_object_current_if_match"
+   ],
+   "excluded_after_review": {
+    "test_delete_objects_if_match": "fails with KeyError 'Errors': 1.0.4 ignores per-key ETags in DeleteObjects, a different change between 1.0.4 and 1.0.5, not delete-marker handling",
+    "test_delete_objects_version_if_match": "fails with KeyError 'Errors' for the same reason"
+   }
+  },
+  "msst": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 27,
+   "relevant_tests_run": 27,
+   "differential_tests": [],
+   "excluded_after_review": {
+    "test_upload_part_copy_conditional_copy_if_modified_since": "UploadPartCopy source precondition; not a conditional write or delete",
+    "test_upload_part_copy_conditional_copy_if_unmodified_since": "UploadPartCopy source precondition; not a conditional write or delete"
+   }
+  },
+  "msst_numbered": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 3,
+   "relevant_tests_run": 3,
+   "differential_tests": [],
+   "excluded_after_review": {}
+  }
+ },
+ "C3": {
+  "description": "conditional delete of a missing object is answered 204",
+  "reference": "Ceph #80922",
+  "class": "single-request",
+  "buggy": "ceph",
+  "reference_builds": [
+   "minio",
+   "seaweedfs",
+   "rustfs",
+   "versity"
+  ],
+  "s3tests": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 18,
+   "relevant_tests_run": 18,
+   "differential_tests": [],
+   "excluded_after_review": {}
+  },
+  "msst": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 1,
+   "relevant_tests_run": 1,
+   "differential_tests": [],
+   "excluded_after_review": {}
+  },
+  "msst_numbered": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 1,
+   "relevant_tests_run": 1,
+   "differential_tests": [],
+   "excluded_after_review": {}
+  }
+ },
+ "K4": {
+  "description": "all conditional write headers ignored",
+  "reference": "Garage #1052",
+  "class": "ignored",
+  "buggy": "garage",
+  "reference_builds": [
+   "minio",
+   "seaweedfs",
+   "rustfs"
+  ],
+  "s3tests": {
+   "verdict": "cannot run",
+   "verdict_if_fails_on_aws_tests_are_skipped": "cannot run",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 21,
+   "relevant_tests_run": 0,
+   "differential_tests": [],
+   "excluded_after_review": {}
+  },
+  "msst": {
+   "verdict": "DETECTED",
+   "verdict_if_fails_on_aws_tests_are_skipped": "DETECTED",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 17,
+   "relevant_tests_run": 17,
+   "differential_tests": [
+    "build.third_party.msst-s3.tests.edge.test_complete_multipart_advanced_features::test_complete_multipart_upload_if_match_fail",
+    "build.third_party.msst-s3.tests.edge.test_complete_multipart_advanced_features::test_complete_multipart_upload_if_none_match_fail",
+    "build.third_party.msst-s3.tests.edge.test_put_object_conditionals::test_put_object_if_match_and_if_none_match",
+    "build.third_party.msst-s3.tests.edge.test_put_object_conditionals::test_put_object_if_match_fails",
+    "build.third_party.msst-s3.tests.edge.test_put_object_conditionals::test_put_object_if_none_match_fails"
+   ],
+   "excluded_after_review": {
+    "test_upload_part_copy_conditional_copy_if_match": "UploadPartCopy rejected (source too small)",
+    "test_upload_part_copy_conditional_copy_if_modified_since": "UploadPartCopy rejected (source too small)",
+    "test_upload_part_copy_conditional_copy_if_none_match": "UploadPartCopy rejected (source too small)",
+    "test_upload_part_copy_conditional_copy_if_unmodified_since": "UploadPartCopy rejected (source too small)"
+   }
+  },
+  "msst_numbered": {
+   "verdict": "DETECTED",
+   "verdict_if_fails_on_aws_tests_are_skipped": "DETECTED",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 2,
+   "relevant_tests_run": 2,
+   "differential_tests": [
+    "tests.production.3014::test_atomic_counter_with_cas"
+   ],
+   "excluded_after_review": {}
+  }
+ },
+ "K5": {
+  "description": "conditional deletes ignored",
+  "reference": "SILO #10",
+  "class": "ignored",
+  "buggy": "minio",
+  "reference_builds": [
+   "seaweedfs",
+   "rustfs",
+   "versity"
+  ],
+  "s3tests": {
+   "verdict": "DETECTED",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [
+    "test_delete_object_version_if_match_last_modified_time",
+    "test_delete_object_version_if_match_size",
+    "test_delete_objects_if_match",
+    "test_delete_objects_if_match_last_modified_time",
+    "test_delete_objects_if_match_size",
+    "test_delete_objects_version_if_match",
+    "test_delete_objects_version_if_match_last_modified_time",
+    "test_delete_objects_version_if_match_size"
+   ],
+   "relevant_tests": 18,
+   "relevant_tests_run": 18,
+   "differential_tests": [
+    "s3tests.functional.test_s3::test_delete_object_version_if_match_last_modified_time",
+    "s3tests.functional.test_s3::test_delete_object_version_if_match_size",
+    "s3tests.functional.test_s3::test_delete_objects_if_match",
+    "s3tests.functional.test_s3::test_delete_objects_if_match_last_modified_time",
+    "s3tests.functional.test_s3::test_delete_objects_if_match_size",
+    "s3tests.functional.test_s3::test_delete_objects_version_if_match",
+    "s3tests.functional.test_s3::test_delete_objects_version_if_match_last_modified_time",
+    "s3tests.functional.test_s3::test_delete_objects_version_if_match_size"
+   ],
+   "excluded_after_review": {}
+  },
+  "msst": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 1,
+   "relevant_tests_run": 1,
+   "differential_tests": [],
+   "excluded_after_review": {}
+  },
+  "msst_numbered": {
+   "verdict": "DETECTED",
+   "verdict_if_fails_on_aws_tests_are_skipped": "DETECTED",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 1,
+   "relevant_tests_run": 1,
+   "differential_tests": [
+    "tests.production.3014::test_conditional_delete_pattern"
+   ],
+   "excluded_after_review": {}
+  }
+ },
+ "C4": {
+  "description": "CopyObject destination conditions ignored",
+  "reference": "Ceph #79570",
+  "class": "ignored",
+  "buggy": "ceph",
+  "reference_builds": [
+   "minio",
+   "seaweedfs",
+   "rustfs",
+   "versity"
+  ],
+  "s3tests": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 4,
+   "relevant_tests_run": 4,
+   "differential_tests": [],
+   "excluded_after_review": {
+    "test_copy_object_ifnonematch_good": "fails with 304 instead of 412 on a copy-SOURCE precondition, a different Ceph issue (#82230)"
+   }
+  },
+  "msst": {
+   "verdict": "missed",
+   "verdict_if_fails_on_aws_tests_are_skipped": "missed",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 7,
+   "relevant_tests_run": 7,
+   "differential_tests": [],
+   "excluded_after_review": {
+    "test_copy_object_if_none_match_fails": "fails with 304 instead of 412 on a copy-SOURCE precondition, a different Ceph issue (#82230)",
+    "test_upload_part_copy_conditional_copy_if_match": "UploadPartCopy source precondition; not a conditional write or delete",
+    "test_upload_part_copy_conditional_copy_if_modified_since": "UploadPartCopy source precondition; not a conditional write or delete",
+    "test_upload_part_copy_conditional_copy_if_none_match": "UploadPartCopy source precondition; not a conditional write or delete",
+    "test_upload_part_copy_conditional_copy_if_unmodified_since": "UploadPartCopy source precondition; not a conditional write or delete"
+   }
+  },
+  "msst_numbered": {
+   "verdict": "no test",
+   "verdict_if_fails_on_aws_tests_are_skipped": "no test",
+   "differential_tests_marked_fails_on_aws": [],
+   "relevant_tests": 0,
+   "relevant_tests_run": 0,
+   "differential_tests": [],
+   "excluded_after_review": {}
+  }
+ },
+ "_inputs": {
+  "existing_suites/ceph-msst-1797879149.json": "a98ad223b15f3f761b617733ace4532909b6c6bca3e28939b2722e526450daf4",
+  "existing_suites/ceph-msst_numbered-1797879457.json": "45356e9413648ba09450cea5d8e3ed0bfc0930f3bf831065b5866cfcb7bf2df5",
+  "existing_suites/ceph-s3tests-1797878089.json": "b1365e1d87a2d0c6df3520179aef0e6a72012180f5d02735bd2e42e191edb160",
+  "existing_suites/garage-msst-1797875424.json": "9950297cad15fd8948a6f84eafa75162f6d0f247606c7ca2e57c8db3501ceada",
+  "existing_suites/garage-msst_numbered-1797875658.json": "b1048d6d1594ab362800b1cb6ba011b5cb1b156f98bdc9174a29d64822ed076d",
+  "existing_suites/garage-s3tests-1797875384.json": "322a3d417635fd00c48df71568819abc622f3e0e7de6c86d0924173e6e100455",
+  "existing_suites/minio-msst-1797873673.json": "5dafdd8fe6d4404cfb084a19928b15e3cbaea71adf178c9b298cc86da04f2955",
+  "existing_suites/minio-msst_numbered-1797873817.json": "5f2ad39312bca69b37fbf8c42b8ac3b61271c6c602b793ef65d33b575997642b",
+  "existing_suites/minio-pools-msst-1797874549.json": "729459f01f469359478b42b7ce5feb0847a3489a5d69e2e2e4bab87739d80569",
+  "existing_suites/minio-pools-msst_numbered-1797874706.json": "7da1d46675e998647284c33dfc2240ae7735df8f02097304478ba2483d9314af",
+  "existing_suites/minio-pools-s3tests-1797876730.json": "2fcadaeaadb20105ae32c2dc6a0b465f1919eed41989b11ef1b998de565d962a",
+  "existing_suites/minio-s3tests-1797876584.json": "94a19e698f82b7ed1b6fa3c5240acafb355ca088f818cd181cf7b2e90378196d",
+  "existing_suites/rustfs-1.0.4-msst-1797876313.json": "482b03d151f0decdca9c21eda98230a01a98aa53e4c6d87b9a2c85ab11112261",
+  "existing_suites/rustfs-1.0.4-msst_numbered-1797876591.json": "4fbc907f8da5e8ad8a392b04c1db3b8227f27a11891001f5c9cac009b7a4d210",
+  "existing_suites/rustfs-1.0.4-s3tests-1797879592.json": "d62a952e9ee94ecb6cd3caadab370747f35d599a425da496751355d52456f39b",
+  "existing_suites/rustfs-msst-1797877675.json": "e2a84902080d7eb67bf4d7835c45ce2b2d8ec7d7eefd701e0d4ebb469f77227f",
+  "existing_suites/rustfs-msst_numbered-1797877939.json": "9ac852e75e70780efa279aac1bad92ce680a3f17436bd725b3baa29e51684954",
+  "existing_suites/rustfs-s3tests-1797876793.json": "14dfe528cea110dae7bb446d3026f3a5d3e199bd6e6c114c38e5134bd65a01b2",
+  "existing_suites/seaweedfs-4.51-msst-1797875014.json": "42ba2263de31ecc0ebeaa610ccb8c1a16e49d488447bb8f50815646f16f5d8c8",
+  "existing_suites/seaweedfs-4.51-msst_numbered-1797875379.json": "e4f0c3716edbf3cedf091c5b157376e9a081b59e6f07779f77f74f471105eca5",
+  "existing_suites/seaweedfs-4.51-s3tests-1797877709.json": "55c986456181d5e391c4c765a5a4ce62cbdb93c88e1cf40cf30fa51863e541f2",
+  "existing_suites/seaweedfs-fix-versioned-conditional-delete-msst-1797876160.json": "f9c6164c2d9d828a3089762f6475449f7741c9b089c339ae33c0381cba9b81a6",
+  "existing_suites/seaweedfs-fix-versioned-conditional-delete-msst_numbered-1797876339.json": "788add9ef3fef4fd303388818acc2f67cae6ea8c1d7acadc3d8750ee4e77a4ed",
+  "existing_suites/seaweedfs-fix-versioned-conditional-delete-s3tests-1797879641.json": "1ca298c60fe42d35bab9574ad88c194dfec3e1ce95ccca66689b220b9f884e7e",
+  "existing_suites/seaweedfs-msst-1797875686.json": "02edf91f941f645b105e3f9813c62c10144b7eae2628569b5ffd38d93baf0e87",
+  "existing_suites/seaweedfs-msst_numbered-1797875865.json": "3007e9cd637e26a1d299f87091a72a51b2e0d724bd70f782ac65cfe25dd8cae5",
+  "existing_suites/seaweedfs-s3tests-1797878676.json": "83639aa55e8eb2ab059dd10950713a4880ef4f7cf755759a26d00349091c3737",
+  "existing_suites/versity-msst-1797875939.json": "8865f930afba0cd6765fd08b78c127c5b2bbef6b18ca276d91531cb3a180bc44",
+  "existing_suites/versity-msst_numbered-1797876161.json": "e052bfe04ea17261ba03e28aa665981cf066050676966648bed05734e281f484",
+  "existing_suites/versity-s3tests-1797875738.json": "024cb7c5eae26fbe7bbc978664b95b1d574ec857c22c07e871be2616d3c6b193"
+ }
+}
