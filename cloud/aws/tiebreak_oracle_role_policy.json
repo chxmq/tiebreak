@@ -18,7 +18,10 @@
       "Resource": "arn:aws:s3:::ism-validation-*",
       "Condition": {
         "StringEquals": {
-          "aws:RequestedRegion": "ap-southeast-2",
+          "aws:RequestedRegion": [
+            "ap-southeast-2",
+            "ap-south-1"
+          ],
           "s3:ResourceAccount": "ACCOUNT_ID"
         }
       }
@@ -43,7 +46,10 @@
       "Resource": "arn:aws:s3:::ism-validation-*/*",
       "Condition": {
         "StringEquals": {
-          "aws:RequestedRegion": "ap-southeast-2",
+          "aws:RequestedRegion": [
+            "ap-southeast-2",
+            "ap-south-1"
+          ],
           "s3:ResourceAccount": "ACCOUNT_ID"
         }
       }
