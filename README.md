@@ -159,9 +159,9 @@ file.
   request takes on the machine.
 * Rates depend on the machine, the operating system and the load: the same race gave 1 of 250 rounds on one of our
   platforms and 63 of 250 on another. Compare builds on the same machine.
-* All results are from Linux: two cloud VMs (Arm and x86) and one physical server (timing runs only, no Docker, so no
-  RustFS, Ceph or CloudServer there), each measured once on 2026-12-21. The harness also runs on macOS, but no
-  result comes from it.
+* All results from the stores we ran ourselves are from Linux: two cloud VMs (Arm and x86) and one physical server (timing runs only, no Docker, so no
+  RustFS, Ceph or CloudServer there), each measured once on 2026-12-21. The harness also runs on macOS, and the
+  Amazon S3 runs were driven from a Mac over the internet. No other result comes from macOS.
 
 ## Reproducing the results
 Every result was produced on Linux by the scripts in `cloud/`, one role per machine so that batches never share a
