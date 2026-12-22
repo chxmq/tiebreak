@@ -27,7 +27,9 @@ Gold 5118) for the timing runs. The exceptions are the Amazon S3 reference runs 
   and 33 of 312 retention rounds over three trials in `ap-southeast-2`; only when the delete left at most 24 ms
   after the lock). Each store refuses either request after the other when they are sent one at a time. MinIO and
   RustFS showed no such outcome. No already protected version is deleted: the lock request gets a false "ok".
-  Reported to AWS, Ceph, Versity and SeaweedFS on 2026-12-22. Reproduce with `repro/object_lock_vs_delete.py`.
+  Reported to AWS, Ceph, Versity and SeaweedFS on 2026-12-22. SeaweedFS's maintainer reproduced it the same day
+  and opened a fix ([#14169](https://github.com/seaweedfs/seaweedfs/pull/14169), under review).
+  Reproduce with `repro/object_lock_vs_delete.py`.
 * **New:** SeaweedFS 4.59 still showed 4 rounds (of 1,620) of the conditional-delete-versus-upload race of
   [#14025](https://github.com/seaweedfs/seaweedfs/issues/14025) after its upstream fix.
 * **Known:** SeaweedFS [#12208](https://github.com/seaweedfs/seaweedfs/issues/12208). Concurrent conditional multipart
