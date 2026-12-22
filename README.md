@@ -16,11 +16,20 @@ Every number comes from a file in `results/`; `results/manifest.json` pins the e
 one. Every result in the repository was measured on
 2026-12-21 with the code frozen (core hash `fe03ecfe...913464b`), on three Linux platforms: two Google Compute Engine VMs
 (Arm `c4a-standard-8`, the primary one, and Intel `n2-standard-8`) and a physical Lenovo ThinkStation P920 (2x Xeon
-Gold 5118) for the timing runs. The exceptions are the Amazon S3 reference runs (2026-11-14 and the Object Lock race of 2026-12-22).
+Gold 5118) for the timing runs. The exceptions are the Amazon S3 reference runs (2026-11-14, and the Object Lock race trials of 2026-12-21 and 22).
 
 * **New:** SeaweedFS [#12619](https://github.com/seaweedfs/seaweedfs/issues/12619). Two concurrent conditional deletes
   of the same version on a versioned bucket can both succeed. Fixed upstream in
   [PR #12624](https://github.com/seaweedfs/seaweedfs/pull/12624), first released in SeaweedFS 4.54.
+* **New:** Object Lock. A legal hold or retention request and a `DeleteObject` of the same version, sent
+  milliseconds apart, can both be acknowledged while the version is gone. Seen in Ceph RGW v21.2.0 and v21.2.1,
+  Versity Gateway 1.11.0 and 1.12.0, SeaweedFS 4.53, 4.54 and 4.59, and in Amazon S3 itself (40 of 312 legal-hold
+  and 33 of 312 retention rounds over three trials in `ap-southeast-2`; only when the delete left at most 24 ms
+  after the lock). Each store refuses either request after the other when they are sent one at a time. MinIO and
+  RustFS showed no such outcome. No already protected version is deleted: the lock request gets a false "ok".
+  Reported to AWS, Ceph, Versity and SeaweedFS on 2026-12-22. Reproduce with `repro/object_lock_vs_delete.py`.
+* **New:** SeaweedFS 4.59 still showed 4 rounds (of 1,620) of the conditional-delete-versus-upload race of
+  [#14025](https://github.com/seaweedfs/seaweedfs/issues/14025) after its upstream fix.
 * **Known:** SeaweedFS [#12208](https://github.com/seaweedfs/seaweedfs/issues/12208). Concurrent conditional multipart
   completions can both win (found in 4.51; 4.53 does not show it).
 * **Known:** Versity Gateway [#2200](https://github.com/versity/versitygw/issues/2200). An upload racing a delete on a

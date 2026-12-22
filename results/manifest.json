@@ -266,5 +266,17 @@
  "matrix_ceph": {
   "file": "results/concurrency/matrix-ceph-1797867324.json",
   "sha256": "c97674528c18ef3456492e854e2907d518768b9142584f53fbeee2261a8ab5cd"
+ },
+ "aws_object_lock_races_trial2": {
+  "file": "results/aws_object_lock_races/aws-object-lock-races-ap-southeast-2-trial2-1797895212.json",
+  "sha256": "61389a1cdddee2b5ceea3f1aba03eda433c3b46cad126c6fcff49de6e132b337"
+ },
+ "aws_object_lock_races_trial3": {
+  "file": "results/aws_object_lock_races/aws-object-lock-races-ap-southeast-2-trial3-1797898995.json",
+  "sha256": "fbd673bb1d4e147c9dce16b0dacc2796fe5ee6b2e7b26aa235effdc61ee3278f"
+ },
+ "aws_object_lock_races_trial4": {
+  "file": "results/aws_object_lock_races/aws-object-lock-races-ap-southeast-2-trial4-1797900727.json",
+  "sha256": "6424a055df5b08552197eff96244c9fcd3775278d1bd1416ca7075f196e4a2f0"
  }
 }

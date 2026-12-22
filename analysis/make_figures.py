@@ -101,7 +101,7 @@ def fig_window() -> None:
         if key == "window_seaweedfs_arm":
             lat = d["baseline_latency_ms"]["conditional_delete"]["median"]
             a.axvline(lat, color=MUTED, lw=0.7, ls=(0, (3, 2)), zorder=1)
-            a.text(lat + 0.05, 0.56, "median\nlatency", color=MUTED, va="top", linespacing=0.95)
+            a.text(lat - 0.04, 0.56, "median\nlatency", color=MUTED, va="top", ha="right", linespacing=0.95)
     _percent_axis(a)
     a.set_xlim(-0.1, 3.0)
     a.set_xlabel("Client-side send gap between deletes (ms)\n(a)")
@@ -123,9 +123,9 @@ def fig_window() -> None:
         if key == "window_versity_arm":
             lat = d["baseline_latency_ms"]["put"]["median"]
             b.axvline(lat, color=MUTED, lw=0.7, ls=(0, (3, 2)), zorder=1)
-            b.text(lat + 0.25, 1.0, "median\nlatency", color=MUTED, va="top", linespacing=0.95)
+            b.text(lat + 0.1, 1.0, "median\nlatency", color=MUTED, va="top", linespacing=0.95)
     _percent_axis(b)
-    b.set_xlim(-8.2, 8.2)
+    b.set_xlim(-3.2, 3.2)
     b.axvline(0, color=GRID, lw=0.6, zorder=0)
     b.set_xlabel("Client-side send gap (ms), negative if delete sent first\n(b)")
     b.set_ylabel("Version readback\nviolations")
@@ -147,7 +147,7 @@ def fig_replication() -> None:
     platforms = [("arm", "ARM VM", BLUE, "o", -0.23, False),
                  ("x86", "x86 VM", ORANGE, "s", 0.0, True),
                  ("baremetal", "Bare metal", AQUA, "D", 0.23, True)]
-    fig, ax = plt.subplots(figsize=(COLW, 3.4))
+    fig, ax = plt.subplots(figsize=(COLW, 2.6))
     for i, (label, key, writers) in enumerate(rows):
         for suffix, plabel, colour, marker, dy, hollow in platforms:
             try:
@@ -179,7 +179,7 @@ def fig_replication() -> None:
     handles, labels = ax.get_legend_handles_labels()
     fig.legend(handles, labels, frameon=False, loc="upper center", ncol=3,
                handlelength=1.5, handletextpad=0.4, columnspacing=0.8)
-    fig.tight_layout(rect=(0, 0, 1, 0.93), pad=0.3)
+    fig.tight_layout(rect=(0, 0, 1, 0.91), pad=0.3)
     _save(fig, "replication")
 
 
