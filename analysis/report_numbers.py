@@ -196,18 +196,19 @@ def delete_vs_put() -> None:
 
 
 def fix_variants() -> None:
-    for store, result in (_get("fix_variants") or {}).items():
-        if not isinstance(result, dict) or "cells" not in result:
-            continue
-        print(f"  {store} {result['version']}:")
-        for cell in result["cells"]:
-            print(f"    {cell['versioning']}, {cell['writers']} clients: " + ", ".join(
-                f"{variant} {cell[variant]['rounds_with_multiple_successful_deletes']}/{cell[variant]['rounds_evaluated']}"
-                for variant in ("versionid_single", "versionid_list")))
+    for key in ("fix_variants", "fix_variants_baremetal"):
+        for store, result in (_get(key) or {}).items():
+            if not isinstance(result, dict) or "cells" not in result:
+                continue
+            print(f"  {key} {store} {result['version']}:")
+            for cell in result["cells"]:
+                print(f"    {cell['versioning']}, {cell['writers']} clients: " + ", ".join(
+                    f"{variant} {cell[variant]['rounds_with_multiple_successful_deletes']}/{cell[variant]['rounds_evaluated']}"
+                    for variant in ("versionid_single", "versionid_list")))
 
 
 def others() -> None:
-    for key in ("cond_delete_versity_x86", "new_surfaces_versity_x86"):
+    for key in (k for k in manifest.SPEC if k.startswith(("cond_delete_versity_", "new_surfaces_versity_"))):
         d = _get(key)
         if d:
             print(f"  {key}: " + str({k: v for k, v in d.items() if k != "run"})[:1500])

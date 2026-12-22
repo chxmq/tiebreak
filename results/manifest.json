@@ -47,6 +47,18 @@
   "file": "results/aws_oracle/aws-oracle-1794597864.json",
   "sha256": "f82fe81ca887bdf5bcc59ff596c0ebc9e7f76059d398a30d04b4d6e5572c43eb"
  },
+ "aws_object_lock_races_trial2": {
+  "file": "results/aws_object_lock_races/aws-object-lock-races-ap-southeast-2-trial2-1797895212.json",
+  "sha256": "61389a1cdddee2b5ceea3f1aba03eda433c3b46cad126c6fcff49de6e132b337"
+ },
+ "aws_object_lock_races_trial3": {
+  "file": "results/aws_object_lock_races/aws-object-lock-races-ap-southeast-2-trial3-1797898995.json",
+  "sha256": "fbd673bb1d4e147c9dce16b0dacc2796fe5ee6b2e7b26aa235effdc61ee3278f"
+ },
+ "aws_object_lock_races_trial4": {
+  "file": "results/aws_object_lock_races/aws-object-lock-races-ap-southeast-2-trial4-1797900727.json",
+  "sha256": "6424a055df5b08552197eff96244c9fcd3775278d1bd1416ca7075f196e4a2f0"
+ },
  "window_seaweedfs_fix_arm": {
   "file": "results/timing_window/window-seaweedfs-fix-latest-cond_delete-1797867259.json",
   "sha256": "5c9a200dcdd0345499e4265c399d4351427a54029156b514c8118060669e4852"
@@ -74,6 +86,10 @@
  "new_surfaces_versity_x86": {
   "file": "results/new_surfaces/new-surfaces-linux-1797868925.json",
   "sha256": "afdcf885f080d1dc6f77e8166611715e938ed0b7a2f5626e014ae1c74ef5f359"
+ },
+ "fix_variants_baremetal": {
+  "file": "results/fix_verification/fix-variants-1797919624.json",
+  "sha256": "18117e798e5556f24212b02a34a610c387fe442bf18da660e3f022ea05653167"
  },
  "window_seaweedfs_arm": {
   "file": "results/timing_window/window-seaweedfs-cond_delete-1797867236.json",
@@ -223,6 +239,42 @@
   "file": "results/delete_vs_put/delete-vs-put-baremetal-1797869956.json",
   "sha256": "69910e5f64a53537ccb50b881380bc6af715e6a4a00e4ccb6c5748dc11cbba84"
  },
+ "delete_vs_put_baremetal_repeat1": {
+  "file": "results/delete_vs_put/delete-vs-put-baremetal-repeat1-1797920096.json",
+  "sha256": "3b42b958163dcdb6b9625fb0b89a89f2adcbcf10439bde1f228501c33cc51212"
+ },
+ "delete_vs_put_baremetal_repeat2": {
+  "file": "results/delete_vs_put/delete-vs-put-baremetal-repeat2-1797920161.json",
+  "sha256": "1f28af68008e29dbfd5c2996978851376ffaac6ecf86b0110cc4c18b2e2a5f92"
+ },
+ "delete_vs_put_baremetal_repeat3": {
+  "file": "results/delete_vs_put/delete-vs-put-baremetal-repeat3-1797920226.json",
+  "sha256": "c7d4aa54d4c325cae630094bc41d765ab7f5c86966494863ea177c967be75410"
+ },
+ "delete_vs_put_baremetal_repeat4": {
+  "file": "results/delete_vs_put/delete-vs-put-baremetal-repeat4-1797920291.json",
+  "sha256": "8529f45747b79dc11d758afe6e63c53fb2461a0395a657794418788c094d1f0c"
+ },
+ "delete_vs_put_baremetal_repeat5": {
+  "file": "results/delete_vs_put/delete-vs-put-baremetal-repeat5-1797920356.json",
+  "sha256": "6b2e604a17d9f6a1478cc2ab196ef7081bef9e8f02c1396d649a37bc877e69f6"
+ },
+ "cond_delete_versity_1.11.0_baremetal": {
+  "file": "results/conditional_delete/cond-delete-baremetal-1.11.0-1797920448.json",
+  "sha256": "98df2c95247d85aa1be32fbc8a3bd53cf243485e15863e52764941711d99ee0c"
+ },
+ "new_surfaces_versity_1.11.0_baremetal": {
+  "file": "results/new_surfaces/new-surfaces-baremetal-1.11.0-1797920466.json",
+  "sha256": "911df62c4f75b1126a325292804767323113c93578bf49923de2ff3b2c0fad6d"
+ },
+ "cond_delete_versity_1.12.0_baremetal": {
+  "file": "results/conditional_delete/cond-delete-baremetal-1.12.0-1797920474.json",
+  "sha256": "02c49b1abd9ad2ca30c74f24c370efa599987588bebfec4d073781b0859815be"
+ },
+ "new_surfaces_versity_1.12.0_baremetal": {
+  "file": "results/new_surfaces/new-surfaces-baremetal-1.12.0-1797920492.json",
+  "sha256": "eff1cfbb52148200383a7d7fc2468dfc51c258d4636400f41e50a6232e63e0ac"
+ },
  "matrix_minio": {
   "file": "results/concurrency/matrix-minio-1797870394.json",
   "sha256": "5b25f6e273f84aa5e64d47ad2c3f0ea96ea5f1f41e7f8dc164d1990847d3e99f"
@@ -266,17 +318,5 @@
  "matrix_ceph": {
   "file": "results/concurrency/matrix-ceph-1797867324.json",
   "sha256": "c97674528c18ef3456492e854e2907d518768b9142584f53fbeee2261a8ab5cd"
- },
- "aws_object_lock_races_trial2": {
-  "file": "results/aws_object_lock_races/aws-object-lock-races-ap-southeast-2-trial2-1797895212.json",
-  "sha256": "61389a1cdddee2b5ceea3f1aba03eda433c3b46cad126c6fcff49de6e132b337"
- },
- "aws_object_lock_races_trial3": {
-  "file": "results/aws_object_lock_races/aws-object-lock-races-ap-southeast-2-trial3-1797898995.json",
-  "sha256": "fbd673bb1d4e147c9dce16b0dacc2796fe5ee6b2e7b26aa235effdc61ee3278f"
- },
- "aws_object_lock_races_trial4": {
-  "file": "results/aws_object_lock_races/aws-object-lock-races-ap-southeast-2-trial4-1797900727.json",
-  "sha256": "6424a055df5b08552197eff96244c9fcd3775278d1bd1416ca7075f196e4a2f0"
  }
 }

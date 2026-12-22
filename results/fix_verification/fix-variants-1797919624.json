@@ -1,0 +1,703 @@
+{
+ "seaweedfs": {
+  "store": "seaweedfs",
+  "version": "4.53",
+  "build": {
+   "kind": "native",
+   "binary": "build/plain-seaweedfs-4.53/weed",
+   "sha256": "569a4b874d7e49fd3ee7ebfeed416658fe6c55c8767c9b923ec8ca930105b054"
+  },
+  "platform": {
+   "os": "Linux",
+   "kernel": "5.15.0-139-generic",
+   "machine": "x86_64",
+   "cpus": 48,
+   "python": "3.12.13",
+   "container": "none (bare-metal Lenovo ThinkStation P920, 2x Intel Xeon Gold 5118, 125 GB, Ubuntu 20.04; pinned to CPUs 0-11,24-35; load at start 0.92)",
+   "cpu_quota": "",
+   "image": "",
+   "sandbox": false,
+   "switch_interval_s": 0.005,
+   "power": {},
+   "libraries": {
+    "boto3": "1.43.62",
+    "botocore": "1.43.62",
+    "s3transfer": "0.19.2",
+    "urllib3": "2.7.0",
+    "hypothesis": "6.122.3"
+   },
+   "harness": {
+    "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+    "runner": "tiebreak/experiments/fix_verification.py",
+    "runner_sha256": "ab2eb61be5c6253b71d4c91ac47f68d2c49b3761f0fc91147608bc1dc08c0325"
+   }
+  },
+  "status": "complete",
+  "cells": [
+   {
+    "versioning": "enabled",
+    "writers": 2,
+    "no_versionid": 50,
+    "versionid_single": {
+     "rounds": 50,
+     "writers": 2,
+     "list_etag": false,
+     "rounds_with_multiple_successful_deletes": 50,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "2": 50
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.496,
+      "p25": 0.49,
+      "p75": 0.502,
+      "min": 0.416,
+      "max": 0.599
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0
+    },
+    "versionid_list": {
+     "rounds": 50,
+     "writers": 2,
+     "list_etag": true,
+     "rounds_with_multiple_successful_deletes": 50,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "2": 50
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.497,
+      "p25": 0.49,
+      "p75": 0.503,
+      "min": 0.463,
+      "max": 0.737
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0
+    }
+   },
+   {
+    "versioning": "enabled",
+    "writers": 8,
+    "no_versionid": 50,
+    "versionid_single": {
+     "rounds": 50,
+     "writers": 8,
+     "list_etag": false,
+     "rounds_with_multiple_successful_deletes": 48,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "1": 2,
+      "2": 38,
+      "3": 10
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 10.673,
+      "p25": 9.638,
+      "p75": 12.755,
+      "min": 6.73,
+      "max": 14.847
+     },
+     "rounds_with_a_late_send": 50,
+     "rounds_with_gate_broken": 0
+    },
+    "versionid_list": {
+     "rounds": 50,
+     "writers": 8,
+     "list_etag": true,
+     "rounds_with_multiple_successful_deletes": 49,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "1": 1,
+      "2": 44,
+      "3": 5
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 10.632,
+      "p25": 9.293,
+      "p75": 12.129,
+      "min": 4.414,
+      "max": 14.327
+     },
+     "rounds_with_a_late_send": 47,
+     "rounds_with_gate_broken": 0
+    }
+   },
+   {
+    "versioning": "suspended",
+    "writers": 2,
+    "no_versionid": 7,
+    "versionid_single": {
+     "rounds": 50,
+     "writers": 2,
+     "list_etag": false,
+     "rounds_with_multiple_successful_deletes": 43,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "2": 43,
+      "1": 7
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.483,
+      "p25": 0.472,
+      "p75": 0.49,
+      "min": 0.163,
+      "max": 0.677
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0
+    },
+    "versionid_list": {
+     "rounds": 50,
+     "writers": 2,
+     "list_etag": true,
+     "rounds_with_multiple_successful_deletes": 47,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "2": 47,
+      "1": 3
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.484,
+      "p25": 0.482,
+      "p75": 0.489,
+      "min": 0.382,
+      "max": 0.518
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0
+    }
+   },
+   {
+    "versioning": "suspended",
+    "writers": 8,
+    "no_versionid": 11,
+    "versionid_single": {
+     "rounds": 50,
+     "writers": 8,
+     "list_etag": false,
+     "rounds_with_multiple_successful_deletes": 43,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "5": 1,
+      "2": 42,
+      "1": 7
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 10.58,
+      "p25": 8.856,
+      "p75": 12.865,
+      "min": 5.165,
+      "max": 20.07
+     },
+     "rounds_with_a_late_send": 48,
+     "rounds_with_gate_broken": 0
+    },
+    "versionid_list": {
+     "rounds": 50,
+     "writers": 8,
+     "list_etag": true,
+     "rounds_with_multiple_successful_deletes": 45,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "1": 5,
+      "2": 42,
+      "3": 3
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 10.701,
+      "p25": 8.666,
+      "p75": 12.222,
+      "min": 3.582,
+      "max": 15.233
+     },
+     "rounds_with_a_late_send": 47,
+     "rounds_with_gate_broken": 0
+    }
+   }
+  ]
+ },
+ "seaweedfs-4.54": {
+  "store": "seaweedfs-4.54",
+  "version": "4.54 [4.54 @ 5ef99c1d8]",
+  "build": {
+   "kind": "native",
+   "binary": "build/bin-seaweedfs-4.54/weed",
+   "sha256": "8078a578076ae6808c75e484cfba95dc3924a42571d6a87b75b9711b7fb5ed52"
+  },
+  "platform": {
+   "os": "Linux",
+   "kernel": "5.15.0-139-generic",
+   "machine": "x86_64",
+   "cpus": 48,
+   "python": "3.12.13",
+   "container": "none (bare-metal Lenovo ThinkStation P920, 2x Intel Xeon Gold 5118, 125 GB, Ubuntu 20.04; pinned to CPUs 0-11,24-35; load at start 0.92)",
+   "cpu_quota": "",
+   "image": "",
+   "sandbox": false,
+   "switch_interval_s": 0.005,
+   "power": {},
+   "libraries": {
+    "boto3": "1.43.62",
+    "botocore": "1.43.62",
+    "s3transfer": "0.19.2",
+    "urllib3": "2.7.0",
+    "hypothesis": "6.122.3"
+   },
+   "harness": {
+    "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+    "runner": "tiebreak/experiments/fix_verification.py",
+    "runner_sha256": "ab2eb61be5c6253b71d4c91ac47f68d2c49b3761f0fc91147608bc1dc08c0325"
+   }
+  },
+  "status": "complete",
+  "cells": [
+   {
+    "versioning": "enabled",
+    "writers": 2,
+    "no_versionid": 0,
+    "versionid_single": {
+     "rounds": 50,
+     "writers": 2,
+     "list_etag": false,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.498,
+      "p25": 0.478,
+      "p75": 0.502,
+      "min": 0.238,
+      "max": 0.515
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0
+    },
+    "versionid_list": {
+     "rounds": 50,
+     "writers": 2,
+     "list_etag": true,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.5,
+      "p25": 0.484,
+      "p75": 0.505,
+      "min": 0.417,
+      "max": 1.741
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0
+    }
+   },
+   {
+    "versioning": "enabled",
+    "writers": 8,
+    "no_versionid": 0,
+    "versionid_single": {
+     "rounds": 50,
+     "writers": 8,
+     "list_etag": false,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 11.016,
+      "p25": 8.977,
+      "p75": 12.928,
+      "min": 6.485,
+      "max": 26.823
+     },
+     "rounds_with_a_late_send": 47,
+     "rounds_with_gate_broken": 0
+    },
+    "versionid_list": {
+     "rounds": 50,
+     "writers": 8,
+     "list_etag": true,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 11.138,
+      "p25": 9.536,
+      "p75": 12.808,
+      "min": 4.025,
+      "max": 17.863
+     },
+     "rounds_with_a_late_send": 48,
+     "rounds_with_gate_broken": 0
+    }
+   },
+   {
+    "versioning": "suspended",
+    "writers": 2,
+    "no_versionid": 0,
+    "versionid_single": {
+     "rounds": 50,
+     "writers": 2,
+     "list_etag": false,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.485,
+      "p25": 0.482,
+      "p75": 0.487,
+      "min": 0.184,
+      "max": 0.497
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0
+    },
+    "versionid_list": {
+     "rounds": 50,
+     "writers": 2,
+     "list_etag": true,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.484,
+      "p25": 0.476,
+      "p75": 0.487,
+      "min": 0.438,
+      "max": 0.703
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0
+    }
+   },
+   {
+    "versioning": "suspended",
+    "writers": 8,
+    "no_versionid": 0,
+    "versionid_single": {
+     "rounds": 50,
+     "writers": 8,
+     "list_etag": false,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 11.359,
+      "p25": 9.334,
+      "p75": 12.416,
+      "min": 5.772,
+      "max": 15.977
+     },
+     "rounds_with_a_late_send": 49,
+     "rounds_with_gate_broken": 0
+    },
+    "versionid_list": {
+     "rounds": 50,
+     "writers": 8,
+     "list_etag": true,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 11.269,
+      "p25": 9.74,
+      "p75": 12.77,
+      "min": 8.101,
+      "max": 25.175
+     },
+     "rounds_with_a_late_send": 49,
+     "rounds_with_gate_broken": 0
+    }
+   }
+  ]
+ },
+ "seaweedfs-4.59": {
+  "store": "seaweedfs-4.59",
+  "version": "4.59 [4.59 @ 60e76eee9]",
+  "build": {
+   "kind": "native",
+   "binary": "build/bin-seaweedfs-4.59/weed",
+   "sha256": "a8cb85fffcb7cee02df912625505386986e14923d0f7669f938365b196ee3b52"
+  },
+  "platform": {
+   "os": "Linux",
+   "kernel": "5.15.0-139-generic",
+   "machine": "x86_64",
+   "cpus": 48,
+   "python": "3.12.13",
+   "container": "none (bare-metal Lenovo ThinkStation P920, 2x Intel Xeon Gold 5118, 125 GB, Ubuntu 20.04; pinned to CPUs 0-11,24-35; load at start 0.92)",
+   "cpu_quota": "",
+   "image": "",
+   "sandbox": false,
+   "switch_interval_s": 0.005,
+   "power": {},
+   "libraries": {
+    "boto3": "1.43.62",
+    "botocore": "1.43.62",
+    "s3transfer": "0.19.2",
+    "urllib3": "2.7.0",
+    "hypothesis": "6.122.3"
+   },
+   "harness": {
+    "core_sha256": "fe03ecfe38f750091e0dae66471b3f4d4a18c4724d38a06c5db70085c913464b",
+    "runner": "tiebreak/experiments/fix_verification.py",
+    "runner_sha256": "ab2eb61be5c6253b71d4c91ac47f68d2c49b3761f0fc91147608bc1dc08c0325"
+   }
+  },
+  "status": "complete",
+  "cells": [
+   {
+    "versioning": "enabled",
+    "writers": 2,
+    "no_versionid": 0,
+    "versionid_single": {
+     "rounds": 50,
+     "writers": 2,
+     "list_etag": false,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.503,
+      "p25": 0.487,
+      "p75": 0.508,
+      "min": 0.396,
+      "max": 0.738
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0
+    },
+    "versionid_list": {
+     "rounds": 50,
+     "writers": 2,
+     "list_etag": true,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.504,
+      "p25": 0.494,
+      "p75": 0.51,
+      "min": 0.373,
+      "max": 0.758
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0
+    }
+   },
+   {
+    "versioning": "enabled",
+    "writers": 8,
+    "no_versionid": 0,
+    "versionid_single": {
+     "rounds": 50,
+     "writers": 8,
+     "list_etag": false,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 10.774,
+      "p25": 9.168,
+      "p75": 12.504,
+      "min": 7.11,
+      "max": 17.886
+     },
+     "rounds_with_a_late_send": 49,
+     "rounds_with_gate_broken": 0
+    },
+    "versionid_list": {
+     "rounds": 50,
+     "writers": 8,
+     "list_etag": true,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 11.481,
+      "p25": 9.335,
+      "p75": 13.977,
+      "min": 6.784,
+      "max": 58.168
+     },
+     "rounds_with_a_late_send": 48,
+     "rounds_with_gate_broken": 0
+    }
+   },
+   {
+    "versioning": "suspended",
+    "writers": 2,
+    "no_versionid": 0,
+    "versionid_single": {
+     "rounds": 50,
+     "writers": 2,
+     "list_etag": false,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.48,
+      "p25": 0.465,
+      "p75": 0.485,
+      "min": 0.409,
+      "max": 0.707
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0
+    },
+    "versionid_list": {
+     "rounds": 50,
+     "writers": 2,
+     "list_etag": true,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 0.485,
+      "p25": 0.481,
+      "p75": 0.49,
+      "min": 0.425,
+      "max": 0.708
+     },
+     "rounds_with_a_late_send": 0,
+     "rounds_with_gate_broken": 0
+    }
+   },
+   {
+    "versioning": "suspended",
+    "writers": 8,
+    "no_versionid": 0,
+    "versionid_single": {
+     "rounds": 50,
+     "writers": 8,
+     "list_etag": false,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 12.065,
+      "p25": 10.68,
+      "p75": 13.855,
+      "min": 6.89,
+      "max": 58.364
+     },
+     "rounds_with_a_late_send": 48,
+     "rounds_with_gate_broken": 0
+    },
+    "versionid_list": {
+     "rounds": 50,
+     "writers": 8,
+     "list_etag": true,
+     "rounds_with_multiple_successful_deletes": 0,
+     "rounds_evaluated": 50,
+     "rounds_with_error": 0,
+     "successes_per_round_histogram": {
+      "1": 50
+     },
+     "send_spread_ms": {
+      "n": 50,
+      "median": 10.794,
+      "p25": 8.97,
+      "p75": 12.672,
+      "min": 5.977,
+      "max": 17.595
+     },
+     "rounds_with_a_late_send": 48,
+     "rounds_with_gate_broken": 0
+    }
+   }
+  ]
+ },
+ "run": {
+  "schema": 3,
+  "status": "complete",
+  "started": "2026-12-22T06:07:04+00:00",
+  "ended": "2026-12-22T06:14:55+00:00",
+  "experiment": "fix_verification",
+  "argv": [
+   "--stores",
+   "seaweedfs",
+   "seaweedfs-4.54",
+   "seaweedfs-4.59",
+   "--rounds",
+   "50"
+  ],
+  "suspended_s": 0.0
+ }
+}

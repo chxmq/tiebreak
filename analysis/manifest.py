@@ -112,6 +112,7 @@ SPEC: dict[str, tuple] = {
     "rep_lost_seaweedfs_arm": ("replication/lost_version-seaweedfs-linux-*.json", _replication("arm")),
     "cond_delete_versity_x86": ("conditional_delete/cond-delete-*.json", _platform("x86", "versity")),
     "new_surfaces_versity_x86": ("new_surfaces/new-surfaces-*.json", _platform("x86", "versity")),
+    "fix_variants_baremetal": ("fix_verification/fix-variants-*.json", _platform("baremetal")),
 }
 
 for host in PLATFORMS:
@@ -131,7 +132,16 @@ for host in PLATFORMS:
         for trial in range(1, 6):
             SPEC[f"object_lock_races_{host}_trial{trial}"] = (
                 f"object_lock_races/object-lock-races-{tag}-trial{trial}-*.json", _platform(host))
-    SPEC[f"delete_vs_put_{host}"] = (f"delete_vs_put/delete-vs-put-{tag}-*.json", _platform(host))
+    SPEC[f"delete_vs_put_{host}"] = (f"delete_vs_put/delete-vs-put-{tag}-[0-9]*.json", _platform(host))
+
+for trial in range(1, 6):
+    SPEC[f"delete_vs_put_baremetal_repeat{trial}"] = (
+        f"delete_vs_put/delete-vs-put-baremetal-repeat{trial}-*.json", _platform("baremetal"))
+for version in ("1.11.0", "1.12.0"):
+    SPEC[f"cond_delete_versity_{version}_baremetal"] = (
+        f"conditional_delete/cond-delete-baremetal-{version}-*.json", _platform("baremetal", "versity"))
+    SPEC[f"new_surfaces_versity_{version}_baremetal"] = (
+        f"new_surfaces/new-surfaces-baremetal-{version}-*.json", _platform("baremetal", "versity"))
 
 for store in STORES:
     SPEC[f"matrix_{store}"] = (f"concurrency/matrix-{store}-*.json",

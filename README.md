@@ -16,7 +16,8 @@ Every number comes from a file in `results/`; `results/manifest.json` pins the e
 one. Every result in the repository was measured on
 2026-12-21 with the code frozen (core hash `fe03ecfe...913464b`), on three Linux platforms: two Google Compute Engine VMs
 (Arm `c4a-standard-8`, the primary one, and Intel `n2-standard-8`) and a physical Lenovo ThinkStation P920 (2x Xeon
-Gold 5118) for the timing runs. The exceptions are the Amazon S3 reference runs (2026-11-14, and the Object Lock race trials of 2026-12-21 and 22).
+Gold 5118) for the timing runs. The exceptions are the Amazon S3 reference runs (2026-11-14, and the Object Lock race trials of 2026-12-21 and 22)
+and the follow-up runs on the ThinkStation (2026-12-22).
 
 * **New:** SeaweedFS [#12619](https://github.com/seaweedfs/seaweedfs/issues/12619). Two concurrent conditional deletes
   of the same version on a versioned bucket can both succeed. Fixed upstream in
@@ -31,7 +32,10 @@ Gold 5118) for the timing runs. The exceptions are the Amazon S3 reference runs 
   and opened a fix ([#14169](https://github.com/seaweedfs/seaweedfs/pull/14169), under review).
   Reproduce with `repro/object_lock_vs_delete.py`.
 * **New:** SeaweedFS 4.59 still showed 4 rounds (of 1,620) of the conditional-delete-versus-upload race of
-  [#14025](https://github.com/seaweedfs/seaweedfs/issues/14025) after its upstream fix.
+  [#14025](https://github.com/seaweedfs/seaweedfs/issues/14025) after its upstream fix, and again 19 of 1,500 versioned
+  rounds in five repeat trials (each trial had some).
+* **New:** Versity Gateway 1.12.0 no longer lets several conditional deletes succeed on versioned and suspended buckets,
+  but still does on unversioned ones (20, 8 and 4 of 50 rounds with 2, 4 and 8 clients).
 * **Known:** SeaweedFS [#12208](https://github.com/seaweedfs/seaweedfs/issues/12208). Concurrent conditional multipart
   completions can both win (found in 4.51; 4.53 does not show it).
 * **Known:** Versity Gateway [#2200](https://github.com/versity/versitygw/issues/2200). An upload racing a delete on a
@@ -162,7 +166,8 @@ file.
 * Rates depend on the machine, the operating system and the load: the same race gave 1 of 250 rounds on one of our
   platforms and 63 of 250 on another. Compare builds on the same machine.
 * All results from the stores we ran ourselves are from Linux: two cloud VMs (Arm and x86) and one physical server (timing runs only, no Docker, so no
-  RustFS, Ceph or CloudServer there), each measured once on 2026-12-21. The harness also runs on macOS, and the
+  RustFS, Ceph or CloudServer there), measured on 2026-12-21, with follow-up runs of
+  SeaweedFS and Versity Gateway on the physical server on 2026-12-22. The harness also runs on macOS, and the
   Amazon S3 runs were driven from a Mac over the internet. No other result comes from macOS.
 
 ## Reproducing the results
