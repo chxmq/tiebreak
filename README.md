@@ -29,7 +29,7 @@ and the follow-up runs on the ThinkStation (2026-12-22).
   after the lock). Each store refuses either request after the other when they are sent one at a time. MinIO and
   RustFS showed no such outcome. No already protected version is deleted: the lock request gets a false "ok".
   Reported to AWS, Ceph, Versity and SeaweedFS on 2026-12-22. SeaweedFS's maintainer reproduced it the same day
-  and opened a fix ([#14169](https://github.com/seaweedfs/seaweedfs/pull/14169), under review).
+  and merged a fix ([#14169](https://github.com/seaweedfs/seaweedfs/pull/14169), not yet in a release; not tested here).
   Reproduce with `repro/object_lock_vs_delete.py`.
 * **New:** SeaweedFS 4.59 still showed 4 rounds (of 1,620) of the conditional-delete-versus-upload race of
   [#14025](https://github.com/seaweedfs/seaweedfs/issues/14025) after its upstream fix, and again 19 of 1,500 versioned
